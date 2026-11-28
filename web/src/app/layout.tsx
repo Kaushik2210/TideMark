@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to main content
         </a>
         <SiteHeader lakes={[...getLakes().map(x => ({ id: x.id, name: x.name, name_kn: x.name_kn })),
-          ...getCityLakes().map(x => ({ id: x.id, name: x.name, name_kn: x.name_kn, mapped: true }))]} />
+          ...getCityLakes().map(x => ({ id: x.id, name: x.name, name_kn: x.name_kn, aliases: x.aliases, mapped: true }))]} />
         <main id="main" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>

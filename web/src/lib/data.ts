@@ -2,6 +2,7 @@ import type { EventItem, Health, LakeIndex, Row, Source, Validation } from "./ty
 
 export const REPO = "https://github.com/Kaushik2210/TideMark";
 export const REPO_REF = "main";
+export const LAKE_CUSTODIAN_SOURCE = "https://citizenmatters.in/wp-content/uploads/2022/07/Bengaluru-Lakes-Custdians-List-5.pdf";
 /** Set for hosts that serve the site under a sub-path (GitHub Pages project sites), e.g. "/TideMark". */
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 /** Prefix a root-absolute path for plain fetch/img/anchor use (next/link adds it by itself). */

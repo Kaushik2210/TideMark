@@ -36,3 +36,7 @@ The monthly images and contact-sheet thumbnails under `web/public/data/scenes/` 
 Copernicus Sentinel data from the acquisition year in each filename. The source scene is identified
 in `index.json`. The separate `web/public/data/city-lakes.geojson` directory is derived from
 OpenStreetMap contributors and retains the ODbL 1.0 licence.
+
+`web/public/data/lake-custodians.json` contains factual fields transcribed from the published
+custodian list cited in [DATA_SOURCES.md](DATA_SOURCES.md#published-lake-custodian-records).
+The upstream PDF is available from the linked publisher.

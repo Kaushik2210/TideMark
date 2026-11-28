@@ -111,4 +111,22 @@ export interface RainResponse {
 
 export interface OpticalScene { date: string; item: string; file: string; sceneCloud: number }
 export interface SceneArchive { bbox: [number, number, number, number]; months: Record<string, OpticalScene> }
-export interface CityLake { id: string; name: string; name_kn: string | null; osm: string; bbox: [number, number, number, number] }
+export interface CityLake {
+  id: string;
+  name: string;
+  name_kn: string | null;
+  osm: string;
+  bbox: [number, number, number, number];
+  kind: string | null;
+  named: boolean;
+  aliases: string[];
+}
+
+export interface LakeCustodian {
+  id: string;
+  name: string;
+  alternate: string | null;
+  agency: "BBMP" | "BDA" | "KFD" | "BMRCL";
+  zone: string | null;
+  ward: string | null;
+}

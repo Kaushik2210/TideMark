@@ -1,0 +1,1650 @@
+[
+  {
+    "id": "bbmp-1",
+    "name": "Abbigere Kere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Dasarahalli",
+    "ward": "Shettihalli"
+  },
+  {
+    "id": "bbmp-2",
+    "name": "Agrahara Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Jakkuru"
+  },
+  {
+    "id": "bbmp-7",
+    "name": "Alahalli Kere",
+    "alternate": "Anjanapura Lake",
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Anjanapura"
+  },
+  {
+    "id": "bbmp-3",
+    "name": "Allasandra Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Yelahanka"
+  },
+  {
+    "id": "bbmp-4",
+    "name": "Ambalipura Kelagina ere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Bellanduru"
+  },
+  {
+    "id": "bbmp-5",
+    "name": "Amblipura melina Kere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Bellanduru"
+  },
+  {
+    "id": "bda-1",
+    "name": "Amruthahalli Lake",
+    "alternate": null,
+    "agency": "BDA",
+    "zone": "Byatarayanapura",
+    "ward": "Byatarayanapura"
+  },
+  {
+    "id": "bbmp-6",
+    "name": "Anche ramana kere",
+    "alternate": "Gangondanahalli kere",
+    "agency": "BBMP",
+    "zone": "West",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "bbmp-8",
+    "name": "Annappanakere",
+    "alternate": "Yelchenahalli Lake",
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "RajaRajeshwari Nagar"
+  },
+  {
+    "id": "bbmp-9",
+    "name": "Arehalli 2& 3",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Uttarahalli"
+  },
+  {
+    "id": "bda-2",
+    "name": "Arekere Govt. lake",
+    "alternate": null,
+    "agency": "BDA",
+    "zone": "Bommanahall",
+    "ward": "Arakere"
+  },
+  {
+    "id": "bbmp-10",
+    "name": "Attur Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Atturu"
+  },
+  {
+    "id": "bbmp-11",
+    "name": "Avalahalli",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "bda-3",
+    "name": "B.Narayanapura kere",
+    "alternate": null,
+    "agency": "BDA",
+    "zone": "East",
+    "ward": "A Narayanapura"
+  },
+  {
+    "id": "bbmp-12",
+    "name": "Bagalgunte Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Dasarahalli",
+    "ward": "Bagalakunte"
+  },
+  {
+    "id": "bbmp-13",
+    "name": "Balaiahna lake",
+    "alternate": "Malgalu lake",
+    "agency": "BBMP",
+    "zone": "Bangalore south",
+    "ward": "Kaveripura"
+  },
+  {
+    "id": "bda-4",
+    "name": "Banaswadi Kere-1",
+    "alternate": "B. Channasandra lake",
+    "agency": "BDA",
+    "zone": "East",
+    "ward": "Benniganahalli"
+  },
+  {
+    "id": "bbmp-14",
+    "name": "Basapura Lake-1",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Begur"
+  },
+  {
+    "id": "bbmp-15",
+    "name": "Basapura Lake-2",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Begur"
+  },
+  {
+    "id": "bbmp-16",
+    "name": "Basavanapura Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Basavanapura"
+  },
+  {
+    "id": "bbmp-17",
+    "name": "Bayyapanapalya kunte",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Hemigepura"
+  },
+  {
+    "id": "bbmp-18",
+    "name": "Begur Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Begur"
+  },
+  {
+    "id": "bbmp-19",
+    "name": "Belakahalli Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Belakahalli"
+  },
+  {
+    "id": "bbmp-20",
+    "name": "Bellahalli",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Jakkuru"
+  },
+  {
+    "id": "bda-5",
+    "name": "Bellanduru Kere",
+    "alternate": null,
+    "agency": "BDA",
+    "zone": "Mahadevapura",
+    "ward": null
+  },
+  {
+    "id": "bbmp-21",
+    "name": "Bettahalli lake",
+    "alternate": "Dodda bettahalli",
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Atturu"
+  },
+  {
+    "id": "bbmp-22",
+    "name": "Bhattarahalli Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "bbmp-23",
+    "name": "Bheemana Katte",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "bbmp-24",
+    "name": "Bhimana kuppe",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Outside BBMP",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "bbmp-25",
+    "name": "Bhoganahalli Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Bellanduru"
+  },
+  {
+    "id": "bbmp-26",
+    "name": "Bovimaranahalli",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Raja Rajeshawari Nagar"
+  },
+  {
+    "id": "bbmp-27",
+    "name": "Byatagunte Playa",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "East",
+    "ward": "Kammanahalli"
+  },
+  {
+    "id": "bda-6",
+    "name": "Byrasandra kere",
+    "alternate": null,
+    "agency": "BDA",
+    "zone": "South",
+    "ward": "Jayanagar"
+  },
+  {
+    "id": "bbmp-28",
+    "name": "Byraweshwara nagara Chunchaghatta Kere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Konankunte"
+  },
+  {
+    "id": "bbmp-29",
+    "name": "Challakere Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Horamavu"
+  },
+  {
+    "id": "bda-7",
+    "name": "Chanasandra Kere",
+    "alternate": null,
+    "agency": "BDA",
+    "zone": "East",
+    "ward": null
+  },
+  {
+    "id": "bbmp-30",
+    "name": "Chikka Begur Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Begur"
+  },
+  {
+    "id": "bda-8",
+    "name": "Chikkabanavara kere",
+    "alternate": null,
+    "agency": "BDA",
+    "zone": "Outside BBMP limit",
+    "ward": "Shettihalli"
+  },
+  {
+    "id": "bbmp-31",
+    "name": "Chikkabasthi Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": null
+  },
+  {
+    "id": "bda-9",
+    "name": "Chikkabellanduru kere",
+    "alternate": null,
+    "agency": "BDA",
+    "zone": "Mahadevapura",
+    "ward": "Varthuru"
+  },
+  {
+    "id": "bda-10",
+    "name": "Chikkagowodana Kere",
+    "alternate": null,
+    "agency": "BDA",
+    "zone": "Raja Rajeswari Nagar",
+    "ward": "Hemmigepura"
+  },
+  {
+    "id": "bbmp-32",
+    "name": "Chikkalsandra Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Padmanabha Nagar"
+  },
+  {
+    "id": "bbmp-33",
+    "name": "Chikkammanahalli Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Begur"
+  },
+  {
+    "id": "bbmp-34",
+    "name": "Chinnappanahalli",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Dodda Nekkundi"
+  },
+  {
+    "id": "bbmp-35",
+    "name": "Chokkanahalli Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Jakkur"
+  },
+  {
+    "id": "bbmp-36",
+    "name": "Chowdeshwari layout Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Begur"
+  },
+  {
+    "id": "bbmp-37",
+    "name": "Cikkabasavanapura Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Basavanapura"
+  },
+  {
+    "id": "bbmp-38",
+    "name": "Dasarahalli Lake",
+    "alternate": "Chokkasandra Lake",
+    "agency": "BBMP",
+    "zone": "Dasarahalli",
+    "ward": "Chokkasandra"
+  },
+  {
+    "id": "bbmp-39",
+    "name": "Deepanjali Lake",
+    "alternate": "Deevatigeramnahalli kere",
+    "agency": "BBMP",
+    "zone": "Bangalore south",
+    "ward": "Deepanjali Nagar"
+  },
+  {
+    "id": "bbmp-40",
+    "name": "Devarabeesanahalli lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Bellanduru"
+  },
+  {
+    "id": "bbmp-41",
+    "name": "Devarakere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Vasanthpura"
+  },
+  {
+    "id": "bbmp-42",
+    "name": "Devasandra Lake",
+    "alternate": "Krishnaraja puram kere/Gangashetti ker",
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Devasandra"
+  },
+  {
+    "id": "bbmp-43",
+    "name": "Doddabommasandra lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Dodda Bommasandra"
+  },
+  {
+    "id": "bbmp-44",
+    "name": "Doddakallasandra Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Vasanthpura"
+  },
+  {
+    "id": "bbmp-45",
+    "name": "Doddakanenahalli kere",
+    "alternate": "Doddakanneli Gramadakere",
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Bellanduru"
+  },
+  {
+    "id": "bda-11",
+    "name": "Doddanekundi kere",
+    "alternate": null,
+    "agency": "BDA",
+    "zone": "Mahadevapura",
+    "ward": "Dodda Nekkundi"
+  },
+  {
+    "id": "bbmp-46",
+    "name": "Dorekere lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Uttarahalli"
+  },
+  {
+    "id": "bbmp-47",
+    "name": "Doresani palya",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Sarakki"
+  },
+  {
+    "id": "bbmp-48",
+    "name": "Gandhinagar Hosakerehalli",
+    "alternate": "Muppatu Kavalu Hosa Kere",
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "bbmp-49",
+    "name": "Garudachar Palya Lake",
+    "alternate": "Yekkalagatta kere,Mahadevepura Kere",
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Garudachar Playa"
+  },
+  {
+    "id": "bda-12",
+    "name": "Garudacharya palya lake (Goshala)",
+    "alternate": null,
+    "agency": "BDA",
+    "zone": "Mahadevapura",
+    "ward": "Garudachar Playa"
+  },
+  {
+    "id": "bbmp-50",
+    "name": "Geddalahalli",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "East",
+    "ward": "Radhakrishna Temple Ward"
+  },
+  {
+    "id": "bbmp-51",
+    "name": "Gottigere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Gottigere"
+  },
+  {
+    "id": "bda-13",
+    "name": "Govt. Gangashetty kere",
+    "alternate": "konasandra kere",
+    "agency": "BDA",
+    "zone": "East",
+    "ward": "Hemmigepura"
+  },
+  {
+    "id": "bbmp-52",
+    "name": "Gowdana Palya Lake",
+    "alternate": "Gulaganjanahalli Kere",
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "bbmp-53",
+    "name": "Gubbalalu Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Hemmigepura"
+  },
+  {
+    "id": "bbmp-54",
+    "name": "Gundopanth Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Varthuru"
+  },
+  {
+    "id": "bda-14",
+    "name": "Gunjur kelaginakere",
+    "alternate": "Carmelarm",
+    "agency": "BDA",
+    "zone": "Mahadevapura",
+    "ward": "Varthuru"
+  },
+  {
+    "id": "bbmp-55",
+    "name": "Gunjur mouji Kere",
+    "alternate": "Hado shiddapura kere",
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Varthuru"
+  },
+  {
+    "id": "bbmp-56",
+    "name": "Gunjur Palya Kere",
+    "alternate": "Gunjur kere",
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Varthuru"
+  },
+  {
+    "id": "bbmp-57",
+    "name": "H Gollahalli kere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "bbmp-58",
+    "name": "Halage vaderahalli lake",
+    "alternate": "O.B.Chudanahalli lake",
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "bbmp-59",
+    "name": "Handrahalli Kere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Dodda Bidarakallu"
+  },
+  {
+    "id": "bbmp-60",
+    "name": "Haralakunte Lake",
+    "alternate": "Sommasandra Kere",
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Mangammana palaya"
+  },
+  {
+    "id": "bbmp-61",
+    "name": "Haraluru Kere",
+    "alternate": "Lakedew Appartment lake",
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Bellanduru"
+  },
+  {
+    "id": "bbmp-62",
+    "name": "Harohalli Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Bellanduru"
+  },
+  {
+    "id": "kfd-1",
+    "name": "Hennur Lake",
+    "alternate": null,
+    "agency": "KFD",
+    "zone": "Kasaba",
+    "ward": "HBR Layout"
+  },
+  {
+    "id": "bbmp-63",
+    "name": "Herohalli Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bangalore North",
+    "ward": "Herohalli"
+  },
+  {
+    "id": "bda-16",
+    "name": "Hongasandra Govt. Lake",
+    "alternate": "Garvebhavipalya lake",
+    "agency": "BDA",
+    "zone": "Bommanahall",
+    "ward": "Mangammanapalya"
+  },
+  {
+    "id": "bbmp-64",
+    "name": "Hoodi Giddanakere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Hoodi"
+  },
+  {
+    "id": "bbmp-65",
+    "name": "Hoodi kere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Hoodi"
+  },
+  {
+    "id": "bda-15",
+    "name": "Horamavu kere",
+    "alternate": null,
+    "agency": "BDA",
+    "zone": "Mahadevapura",
+    "ward": "Horamavu"
+  },
+  {
+    "id": "bbmp-66",
+    "name": "Hormavu Agara Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Horamavu"
+  },
+  {
+    "id": "bda-17",
+    "name": "Hosakerehalli Kere",
+    "alternate": null,
+    "agency": "BDA",
+    "zone": "Raja Rajeswari Nagar",
+    "ward": "Raja Rajeswari Nagar"
+  },
+  {
+    "id": "bbmp-67",
+    "name": "Hulimavu Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Arakere"
+  },
+  {
+    "id": "bbmp-68",
+    "name": "Ibblur Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "HSR Layout"
+  },
+  {
+    "id": "bbmp-69",
+    "name": "Ittmadu",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Chikkakallasandra"
+  },
+  {
+    "id": "kfd-2",
+    "name": "J.B.Kaval Tank",
+    "alternate": null,
+    "agency": "KFD",
+    "zone": null,
+    "ward": null
+  },
+  {
+    "id": "bbmp-70",
+    "name": "J.P Park",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Mathikere"
+  },
+  {
+    "id": "bbmp-71",
+    "name": "Jakkur lake",
+    "alternate": "Sampighehalli Lake",
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Jakkuru"
+  },
+  {
+    "id": "bbmp-72",
+    "name": "Jimkenahalli Lake",
+    "alternate": "JinkeTimmasandra Kere",
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Hudi"
+  },
+  {
+    "id": "bbmp-73",
+    "name": "Jogi kere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "bbmp-74",
+    "name": "Junnasandra Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Bellanduru"
+  },
+  {
+    "id": "bbmp-75",
+    "name": "K R Puram",
+    "alternate": "BEML",
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "A Narayanapura"
+  },
+  {
+    "id": "bbmp-76",
+    "name": "Kaggadasapura Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "C V Raman Nagar"
+  },
+  {
+    "id": "bbmp-77",
+    "name": "Kaigondanahalli Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Bellanduru"
+  },
+  {
+    "id": "bbmp-78",
+    "name": "Kalena Agrahara Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Begur"
+  },
+  {
+    "id": "bbmp-79",
+    "name": "Kalkere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Horamavu"
+  },
+  {
+    "id": "bbmp-80",
+    "name": "Kalkere Rampura kere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "bda-18",
+    "name": "Kalyani Kunte",
+    "alternate": null,
+    "agency": "BDA",
+    "zone": "Bommanahalli Zone",
+    "ward": "Near Sai Baba Temple"
+  },
+  {
+    "id": "bbmp-81",
+    "name": "Kamakshi palya Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "West",
+    "ward": "Kamakshi palya"
+  },
+  {
+    "id": "bbmp-82",
+    "name": "Kamgondanahalli Kere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Dasarahalli",
+    "ward": "Shettihalli"
+  },
+  {
+    "id": "bbmp-83",
+    "name": "Kammanahalli Lake",
+    "alternate": "meenakshi lake",
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "bbmp-84",
+    "name": "Kannali Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "bbmp-85",
+    "name": "Karisandra Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bangalore south",
+    "ward": "Kari sandra"
+  },
+  {
+    "id": "kfd-4",
+    "name": "Kasaba Kengeri Kere",
+    "alternate": null,
+    "agency": "KFD",
+    "zone": null,
+    "ward": "Kengeri"
+  },
+  {
+    "id": "bbmp-86",
+    "name": "Kasavanahalli Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Bellanduru"
+  },
+  {
+    "id": "bbmp-87",
+    "name": "Kattigenahalli Kere",
+    "alternate": "palanahalli Lake",
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Jakkuru"
+  },
+  {
+    "id": "bbmp-88",
+    "name": "Kattigenahalli Kere-31",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Jakkuru"
+  },
+  {
+    "id": "bbmp-89",
+    "name": "Kelagina Kere",
+    "alternate": "Byrasandra kere",
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "New Tippasandara"
+  },
+  {
+    "id": "bda-19",
+    "name": "Kembathahali kere",
+    "alternate": null,
+    "agency": "BDA",
+    "zone": "Bommanahall",
+    "ward": "Anjanapura"
+  },
+  {
+    "id": "bbmp-90",
+    "name": "Kempambudhi Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bangalore south",
+    "ward": "Hanumanth Nagar"
+  },
+  {
+    "id": "bbmp-91",
+    "name": "Kenchanapura lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "bbmp-92",
+    "name": "Kenchenhalli Lake",
+    "alternate": "Pattanagere lake",
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "RajaRajeshwari Nagar"
+  },
+  {
+    "id": "bbmp-93",
+    "name": "Kodige Singasandra Lake",
+    "alternate": "Govt. Jungu Kere",
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Singasandra"
+  },
+  {
+    "id": "bbmp-94",
+    "name": "Kodigehalli lake",
+    "alternate": "Hoskere/Subbanna kere",
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "bbmp-95",
+    "name": "Kogilu lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Jakkuru"
+  },
+  {
+    "id": "bda-20",
+    "name": "Kommaghatta Gokatte",
+    "alternate": "Masekatte",
+    "agency": "BDA",
+    "zone": "Outside BBMP limit",
+    "ward": null
+  },
+  {
+    "id": "bbmp-96",
+    "name": "Konanakunte Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Vasanthpura"
+  },
+  {
+    "id": "bbmp-97",
+    "name": "Konappana Agrahara Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "bbmp-98",
+    "name": "Konasandra Lake",
+    "alternate": "Govt. Gangashetty kere",
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Hemmigepura"
+  },
+  {
+    "id": "bbmp-99",
+    "name": "Konena Agrahara lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "East",
+    "ward": "Konena Agrahara"
+  },
+  {
+    "id": "bbmp-100",
+    "name": "Kothanuru lake",
+    "alternate": "Krishna nagar kere",
+    "agency": "BBMP",
+    "zone": "Bangalore south",
+    "ward": "Gottigere"
+  },
+  {
+    "id": "bbmp-101",
+    "name": "Kowdenhalli lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "K R Puram"
+  },
+  {
+    "id": "bbmp-102",
+    "name": "Kudlu Chikka kere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Singasandra"
+  },
+  {
+    "id": "bbmp-103",
+    "name": "Kudlu doddakere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": null
+  },
+  {
+    "id": "bbmp-104",
+    "name": "Kundalahalli Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Dodda Nekkundi"
+  },
+  {
+    "id": "bbmp-105",
+    "name": "Lakshmipura Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "bbmp-106",
+    "name": "Lingadeeranahalli Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Dodda Bidarakallu"
+  },
+  {
+    "id": "bbmp-107",
+    "name": "Lingadeeranahalli lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "bbmp-108",
+    "name": "Lingarajapura Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "East",
+    "ward": "Kammanahalli"
+  },
+  {
+    "id": "bda-21",
+    "name": "Madavara Kere",
+    "alternate": "Jindal Lake, Thirumalapura kere",
+    "agency": "BDA",
+    "zone": "Raja Rajeswari Nagar",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "kfd-3",
+    "name": "Madiwala Lake",
+    "alternate": null,
+    "agency": "KFD",
+    "zone": "Begur",
+    "ward": "Bilekhalli"
+  },
+  {
+    "id": "bbmp-109",
+    "name": "Mahadevapura Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": null
+  },
+  {
+    "id": "bbmp-110",
+    "name": "Mahadevapura Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Vijnana Nagar"
+  },
+  {
+    "id": "bda-22",
+    "name": "Mallasandra Lake-1",
+    "alternate": "Mallasandra Gudde lake",
+    "agency": "BDA",
+    "zone": "Byatarayanapura",
+    "ward": "Mallasandra"
+  },
+  {
+    "id": "bbmp-111",
+    "name": "Mallathahalli Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Herohalli"
+  },
+  {
+    "id": "bbmp-112",
+    "name": "Mangammana Palya kere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": null
+  },
+  {
+    "id": "bda-23",
+    "name": "Manganahalli Kere",
+    "alternate": "Avarnakatte",
+    "agency": "BDA",
+    "zone": "Raja Rajeswari Nagar",
+    "ward": "Ullalu"
+  },
+  {
+    "id": "bda-24",
+    "name": "Medi Agrahara Kere",
+    "alternate": null,
+    "agency": "BDA",
+    "zone": "Outside BBMP limit",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "bbmp-113",
+    "name": "Mesthripalya Lake",
+    "alternate": "Jakkasandra lake",
+    "agency": "BBMP",
+    "zone": "Bangalore south",
+    "ward": "Koramangala"
+  },
+  {
+    "id": "bbmp-114",
+    "name": "Munnekolalu kere",
+    "alternate": "Acchanakere",
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Dodda Nekkundi"
+  },
+  {
+    "id": "kfd-5",
+    "name": "Mylasandra Buddagana katte",
+    "alternate": "Gumaiahanakere",
+    "agency": "KFD",
+    "zone": "Bangalore south",
+    "ward": "Mylasandra"
+  },
+  {
+    "id": "bbmp-115",
+    "name": "Nagarabhavi Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Kottegepalya"
+  },
+  {
+    "id": "bbmp-116",
+    "name": "Nagasandra Lake",
+    "alternate": "Doddabidarakallu lake",
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Chokkasandra"
+  },
+  {
+    "id": "bbmp-117",
+    "name": "Nagenahalli Lake",
+    "alternate": "Nagareswara Lake",
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Horamavu"
+  },
+  {
+    "id": "bbmp-118",
+    "name": "Nalluralli tank",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "íHagadur"
+  },
+  {
+    "id": "bbmp-119",
+    "name": "Nandi shettappa Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bangalore south",
+    "ward": "Yelchenahalli"
+  },
+  {
+    "id": "bbmp-120",
+    "name": "Narasappanahalli Kere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": null
+  },
+  {
+    "id": "bbmp-121",
+    "name": "Narasipura-20",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Vidyaranyapura"
+  },
+  {
+    "id": "bbmp-122",
+    "name": "Narasipura-26",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Vidyaranyapura"
+  },
+  {
+    "id": "bbmp-123",
+    "name": "Nayadanahalli Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bangalore south zone",
+    "ward": "Nayandahalli"
+  },
+  {
+    "id": "bda-25",
+    "name": "Nelagadiranahalli Hosakere",
+    "alternate": "Valagere",
+    "agency": "BDA",
+    "zone": "Dasarahalli",
+    "ward": "Peenya Industrial Area"
+  },
+  {
+    "id": "bbmp-124",
+    "name": "Nyanappanahalli Lake",
+    "alternate": "Akashaya nagar Kere",
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Arakere"
+  },
+  {
+    "id": "bbmp-125",
+    "name": "Panathur Lake",
+    "alternate": "Govt. Dinnekere",
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Varthuru"
+  },
+  {
+    "id": "bda-26",
+    "name": "Panatthur kere",
+    "alternate": "Govt. Dinnekere",
+    "agency": "BDA",
+    "zone": "Mahadevapura",
+    "ward": "Varthuru"
+  },
+  {
+    "id": "bbmp-126",
+    "name": "Parappana Agrahara",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Singasandra"
+  },
+  {
+    "id": "bda-27",
+    "name": "Pattaduru Agrahara kere-1",
+    "alternate": null,
+    "agency": "BDA",
+    "zone": "Mahadevapura",
+    "ward": "Kadugodi"
+  },
+  {
+    "id": "bda-28",
+    "name": "Pattaduru Agrahara kere-2",
+    "alternate": null,
+    "agency": "BDA",
+    "zone": "Mahadevapura",
+    "ward": "Garudachar Playa"
+  },
+  {
+    "id": "bbmp-127",
+    "name": "Puttenahalli Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": null
+  },
+  {
+    "id": "bbmp-128",
+    "name": "Rachenahalli Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Thanisandra"
+  },
+  {
+    "id": "bbmp-129",
+    "name": "Ramagondanahalli",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "bda-29",
+    "name": "Ramasandra Kere",
+    "alternate": null,
+    "agency": "BDA",
+    "zone": "Outside BBMP limit",
+    "ward": null
+  },
+  {
+    "id": "bbmp-130",
+    "name": "Sadaramangala Lake",
+    "alternate": "Kodigehalli lake",
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Hudi"
+  },
+  {
+    "id": "bbmp-131",
+    "name": "Sanigoruvahalli",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "West",
+    "ward": "Basaveshwara Nagar"
+  },
+  {
+    "id": "bbmp-132",
+    "name": "Sankey tank",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bangalore west",
+    "ward": "Aramane Nagara"
+  },
+  {
+    "id": "bbmp-133",
+    "name": "Sarakki",
+    "alternate": "Jaraganahalli/Puttenahalli Lake",
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Jaraganahalli"
+  },
+  {
+    "id": "bbmp-134",
+    "name": "Shilavanthana kere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Hagadur"
+  },
+  {
+    "id": "bbmp-135",
+    "name": "Shivanahalli",
+    "alternate": "Agrahara Dasarahalli lake",
+    "agency": "BBMP",
+    "zone": "West",
+    "ward": "Yelahanka Satellite Town"
+  },
+  {
+    "id": "bbmp-136",
+    "name": "Shivanahalli lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Yelahanka"
+  },
+  {
+    "id": "bbmp-137",
+    "name": "Siddapura Lake",
+    "alternate": "Thubarahalli lake",
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Hagadur"
+  },
+  {
+    "id": "bbmp-138",
+    "name": "Sigehalli Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Basavanapura"
+  },
+  {
+    "id": "bbmp-139",
+    "name": "Singapura Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Kuvempu Nagar"
+  },
+  {
+    "id": "bbmp-140",
+    "name": "Singasandra Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Singasandra"
+  },
+  {
+    "id": "bbmp-141",
+    "name": "Sitaram Palya",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": null
+  },
+  {
+    "id": "bda-30",
+    "name": "Sompura Govt.lake",
+    "alternate": "Gattigerepalaya Kere",
+    "agency": "BDA",
+    "zone": "Raja Rajeswari Nagar",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "bbmp-142",
+    "name": "Sompura Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Hemmgipura"
+  },
+  {
+    "id": "bbmp-143",
+    "name": "Soolikere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": null
+  },
+  {
+    "id": "bbmp-144",
+    "name": "Sowl kere",
+    "alternate": "Bellandure Gramadakere",
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Bellanduru"
+  },
+  {
+    "id": "bbmp-145",
+    "name": "Srigandadakaval",
+    "alternate": "Srigandhakavalu Karabu Katte",
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Jnana Bharathi ward"
+  },
+  {
+    "id": "bbmp-146",
+    "name": "Srinivasapura kere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "bda-31",
+    "name": "Subarayanakere",
+    "alternate": "RBI layout kere",
+    "agency": "BDA",
+    "zone": "Bommanahall",
+    "ward": "Gottigere"
+  },
+  {
+    "id": "bbmp-147",
+    "name": "Subedaranakere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Begur"
+  },
+  {
+    "id": "bbmp-148",
+    "name": "Subramanyapura lake",
+    "alternate": "Subramanya kere",
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Uttarahalli"
+  },
+  {
+    "id": "bbmp-149",
+    "name": "Swarnakunte gudda Kere",
+    "alternate": "Chandrashekarapura Kere",
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Begur"
+  },
+  {
+    "id": "bbmp-150",
+    "name": "Thalagattapura lake",
+    "alternate": "Gowdarakere",
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Hemmigepura"
+  },
+  {
+    "id": "bbmp-151",
+    "name": "Thavarekare",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bangalore south",
+    "ward": "Suddagunte Palya"
+  },
+  {
+    "id": "bbmp-152",
+    "name": "Thirumenahalli",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Outside BBMP limit"
+  },
+  {
+    "id": "bbmp-153",
+    "name": "Ullala lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Ullala"
+  },
+  {
+    "id": "bbmp-154",
+    "name": "Ulsoor",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bangalore east",
+    "ward": "Halsoor"
+  },
+  {
+    "id": "bbmp-155",
+    "name": "Uttarahalli Lake",
+    "alternate": "Moge kere",
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": "Uttarahalli"
+  },
+  {
+    "id": "bbmp-156",
+    "name": "Vaderahalli",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Atturu"
+  },
+  {
+    "id": "bda-32",
+    "name": "Valagerehalli kere",
+    "alternate": "Dubasipalya lake",
+    "agency": "BDA",
+    "zone": "Raja Rajeswari Nagar",
+    "ward": "Ullalu"
+  },
+  {
+    "id": "bbmp-157",
+    "name": "Varahasandra Lake",
+    "alternate": "Narasapanakere",
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Hemmigepura"
+  },
+  {
+    "id": "bda-33",
+    "name": "Varathuru Kere",
+    "alternate": null,
+    "agency": "BDA",
+    "zone": "Mahadevapura",
+    "ward": "HAL Airport"
+  },
+  {
+    "id": "bbmp-158",
+    "name": "Vasanthapura kere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": null
+  },
+  {
+    "id": "bbmp-159",
+    "name": "Veerasagara lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Atturu"
+  },
+  {
+    "id": "bmrcl-1",
+    "name": "Veerasandra lake",
+    "alternate": null,
+    "agency": "BMRCL",
+    "zone": "Bommanahalli Zone",
+    "ward": null
+  },
+  {
+    "id": "bbmp-160",
+    "name": "Venkatehpura Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Jakkuru"
+  },
+  {
+    "id": "bbmp-161",
+    "name": "Vibhuthipura kere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": "Vijnana Nagar"
+  },
+  {
+    "id": "bbmp-162",
+    "name": "Vijanapura kere",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": null
+  },
+  {
+    "id": "bbmp-163",
+    "name": "Vijanapura Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Mahadevpura Zone",
+    "ward": null
+  },
+  {
+    "id": "bbmp-164",
+    "name": "Vishwaneedum Lake",
+    "alternate": "Herohalli Thotadakere",
+    "agency": "BBMP",
+    "zone": "RajaRajeshwari Nagar Zone",
+    "ward": "Herohalli"
+  },
+  {
+    "id": "bbmp-165",
+    "name": "Yediyur Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bangalore south",
+    "ward": "Yediyur"
+  },
+  {
+    "id": "bbmp-166",
+    "name": "Yelahanka kere",
+    "alternate": "Kasaba Amanikere",
+    "agency": "BBMP",
+    "zone": "Yelahanka Zone",
+    "ward": "Kempegowda Ward"
+  },
+  {
+    "id": "bbmp-167",
+    "name": "Yelenahalli Lake",
+    "alternate": null,
+    "agency": "BBMP",
+    "zone": "Bommanahalli Zone",
+    "ward": null
+  }
+]

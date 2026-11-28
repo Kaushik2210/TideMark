@@ -340,6 +340,7 @@ export function MapExplorer({ archive, places }: { archive: SceneArchive; places
               <optgroup label="Monthly measurements">{lakes.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}</optgroup>
               <optgroup label="Satellite imagery and mapped outline">{places.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}</optgroup>
             </select>
+            <Link href="/lakes/#atlas" className="tap mb-2 inline-flex items-center text-sm text-accent underline underline-offset-2">Search the Bengaluru lake atlas</Link>
             {place && <p className="mb-3 text-sm text-muted">Satellite imagery and <a className="underline" href={place.osm}>mapped outline</a>. Monthly area and health estimates are unavailable for this lake.</p>}
             <p className="text-sm text-muted" id="focus-h">Focus the map</p>
             <div role="group" aria-labelledby="focus-h" className="mt-1 flex flex-wrap gap-2">
