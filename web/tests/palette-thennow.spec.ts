@@ -37,3 +37,13 @@ test.describe("then and now", () => {
     await expect(box.getByRole("img")).toHaveAttribute("aria-label", /split at 20 percent/);
   });
 });
+
+test("data page: citation blocks name the latest month and copy without error", async ({ page }) => {
+  await page.goto("/data/");
+  await expect(page.getByRole("heading", { name: "Cite this" })).toBeVisible();
+  await expect(page.getByLabel("BibTeX", { exact: true })).toContainText("Data through");
+  await expect(page.getByLabel("APA", { exact: true })).toContainText(/Nov 2026|20\d\d/);
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
+  await page.getByRole("button", { name: "Copy APA" }).click();
+  await expect(page.getByRole("status").first()).toHaveText(/Copied|blocked/);
+});

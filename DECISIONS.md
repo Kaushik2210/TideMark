@@ -329,3 +329,8 @@ mapped lakes. A local overview and contact sheet accompany on-demand detail tile
 The 2025 cloudless mosaic remains an explicit reference option. City directory entries support map
 selection and sharing independently of the intensive per-lake measurement pipeline. Only monitored
 lakes with published measurements appear in the area and health comparisons.
+
+## D-047 A way to cite it
+The data page has a "Cite this" section (APA and BibTeX, with copy buttons) and the repo has a `CITATION.cff`. The
+author is "Tidemark contributors" rather than a named person, there is no DOI yet and the text says so, and the
+citation names the month the data run through so a reader knows which version was used.

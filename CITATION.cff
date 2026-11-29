@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use Tidemark data or code, please cite it as below. Figures are satellite-derived research estimates, not official measurements."
+title: "Tidemark: Bengaluru lakes from space"
+type: software
+authors:
+  - name: "Tidemark contributors"
+repository-code: "https://github.com/Kaushik2210/TideMark"
+url: "https://kaushik2210.github.io/TideMark/"
+license: MIT
+abstract: "Open research tracking the water extent, health indicators and change of Bengaluru's lakes from free Sentinel-1 and Sentinel-2 satellite data, 2016 to present. Derived data are released under CC BY 4.0."
+keywords:
+  - lakes
+  - Bengaluru
+  - Sentinel-2
+  - Sentinel-1
+  - remote sensing

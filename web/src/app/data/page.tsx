@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { REPO, repoFile, withBase } from "@/lib/data";
-import { getLakes } from "@/lib/server-data";
+import { CopyBlock } from "@/components/CopyBlock";
+import { formatMonth } from "@/lib/data";
+import { getLakes, getSeries } from "@/lib/server-data";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Data downloads" };
 
@@ -23,6 +26,16 @@ export default function DataPage() {
     { file: "ghost_lakes.geojson", what: "Lost lakes: approximate points with the use today", licence: "CC BY-SA 4.0" },
     { file: "ground_truth.csv", what: "26 dated, sourced events used for validation", licence: "CC BY 4.0 (facts and our wording)" },
   ];
+  const rows = getSeries(lakes[0].id);
+  const last = formatMonth(rows[rows.length - 1].month);
+  const apa = `Tidemark contributors. (2026). Tidemark: Bengaluru lakes from space (data through ${last}) [Data set and software]. ${SITE_URL}/`;
+  const bib = `@misc{tidemark,
+  author = {{Tidemark contributors}},
+  title = {Tidemark: Bengaluru lakes from space},
+  year = {2026},
+  note = {Data through ${last}. Satellite-derived research estimates.},
+  url = {${SITE_URL}/}
+}`;
   return (
     <div className="mx-auto max-w-4xl space-y-10 px-4 py-10 sm:px-6">
       <header className="space-y-2">
@@ -62,6 +75,16 @@ export default function DataPage() {
           More (Parquet time series, per-date optical extents, monthly fused extents as GeoJSON, rainfall,
           health and encroachment results) is in the <a className="underline" href={REPO}>repository&apos;s data folder</a>.
         </p>
+      </section>
+
+      <section aria-labelledby="cite-h" className="space-y-4">
+        <h2 id="cite-h" className="font-serif text-2xl font-semibold">Cite this</h2>
+        <p className="max-w-2xl text-muted">
+          No DOI has been minted yet, so cite the address and the month the data run through. A <code>CITATION.cff</code> in the
+          repository gives the same details to reference managers. The year is when this citation was written, not a publication date.
+        </p>
+        <CopyBlock label="APA" text={apa} />
+        <CopyBlock label="BibTeX" text={bib} />
       </section>
 
       <section aria-labelledby="lic-h" className="space-y-3">
