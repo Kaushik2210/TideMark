@@ -31,6 +31,8 @@ export function SiteFooter() {
           <Link className="underline" href="/updates/">Monthly updates</Link>
           {" · "}
           <Link className="underline" href="/story/">The story</Link>
+          {" · "}
+          <Link className="underline" href="/moment/">Your month</Link>
         </p>
       </div>
     </footer>

@@ -342,3 +342,10 @@ with no usable scene is drawn empty and labelled, never filled in from its neigh
 (optical, fused, radar), which define water slightly differently. A month that has a recorded area but no outline file
 is drawn empty and the page says how many. The frames can be saved as a WebM video using the browser's own canvas
 recording; the button only appears where that is supported. No dependency was added.
+
+## D-049 "The lakes in your month"
+`/moment/` lets anyone pick a month since 2016 and see each lake as the record has it then: outline, area with its
+uncertainty, sensor, how usual it was for that calendar month, and how it compares with the latest month (a difference
+inside the combined uncertainty is called "about the same"). A month with no usable scene says so and notes that this is
+not the same as dry. The month lives in the URL hash so a link shows the same moment; an out-of-range or malformed hash
+falls back to the latest month. It is linked from the home panel, the footer and the Ctrl+K box.

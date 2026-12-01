@@ -10,6 +10,7 @@ interface Item { id: string; label: string; hint: string; href: string; keys: st
 const PAGES: Omit<Item, "id" | "keys">[] = [
   { label: "Map", hint: "Page", href: "/" },
   { label: "Lakes: compare all", hint: "Page", href: "/lakes/" },
+  { label: "The lakes in your month", hint: "Pick any month since 2016", href: "/moment/" },
   { label: "The story so far", hint: "Guided tour", href: "/story/" },
   { label: "Updates", hint: "Monthly changes", href: "/updates/" },
   { label: "Method and validation", hint: "How it works, where it fails", href: "/methodology/" },
