@@ -334,3 +334,11 @@ lakes with published measurements appear in the area and health comparisons.
 The data page has a "Cite this" section (APA and BibTeX, with copy buttons) and the repo has a `CITATION.cff`. The
 author is "Tidemark contributors" rather than a named person, there is no DOI yet and the text says so, and the
 citation names the month the data run through so a reader knows which version was used.
+
+## D-048 Time-lapse of a lake's monthly outlines
+Each lake page can play its real monthly open-water outlines in order, one frame per month in one fixed frame, with
+a speed control and a keyboard-operable scrubber. Nothing is fetched until Play, Save or the scrubber is used. A month
+with no usable scene is drawn empty and labelled, never filled in from its neighbours, and colour follows the sensor
+(optical, fused, radar), which define water slightly differently. A month that has a recorded area but no outline file
+is drawn empty and the page says how many. The frames can be saved as a WebM video using the browser's own canvas
+recording; the button only appears where that is supported. No dependency was added.
