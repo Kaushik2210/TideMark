@@ -26,8 +26,12 @@ test("your month: a nonsense or out-of-range hash falls back to the latest month
 
 test("your month: reachable from the palette", async ({ page }) => {
   await page.goto("/");
+  await expect(page.getByTestId("lake-map")).toHaveAttribute("data-ready", "true");
   await page.keyboard.press("Control+k");
-  await page.keyboard.type("your month");
-  await page.keyboard.press("Enter");
+  const search = page.getByRole("combobox", { name: "Search pages and lakes" });
+  await expect(search).toBeFocused();
+  await search.fill("your month");
+  await expect(page.getByRole("option", { name: /The lakes in your month/ })).toBeVisible();
+  await search.press("Enter");
   await expect(page).toHaveURL(/moment\/$/);
 });
