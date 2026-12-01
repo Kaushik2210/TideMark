@@ -64,10 +64,11 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - name: Build the site and run the smoke tests on the new data
         working-directory: web
+        env:
+          TIDEMARK_PLAYWRIGHT_CHANNEL: chrome
         run: |
           npm ci
           npm run build
-          npx playwright install --with-deps chromium
           npm run test:e2e
 
       - name: Open a pull request if anything changed

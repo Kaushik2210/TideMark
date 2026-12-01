@@ -8,7 +8,10 @@ export default defineConfig({
   timeout: 30_000,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? "github" : "list",
-  use: { baseURL: `http://127.0.0.1:${PORT}` },
+  use: {
+    baseURL: `http://127.0.0.1:${PORT}`,
+    channel: process.env.TIDEMARK_PLAYWRIGHT_CHANNEL || undefined,
+  },
   webServer: {
     command: `node scripts/serve-out.mjs ${PORT}`,
     url: `http://127.0.0.1:${PORT}/`,
