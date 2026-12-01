@@ -4,12 +4,12 @@ import { withBase } from "@/lib/data";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-export interface PaletteLake { id: string; name: string; name_kn: string | null; mapped?: boolean }
+export interface PaletteLake { id: string; name: string; name_kn: string | null; mapped?: boolean; aliases?: string[] }
 interface Item { id: string; label: string; hint: string; href: string; keys: string }
 
 const PAGES: Omit<Item, "id" | "keys">[] = [
   { label: "Map", hint: "Page", href: "/" },
-  { label: "Lakes: compare all", hint: "Page", href: "/lakes/" },
+  { label: "Lakes", hint: "Bengaluru lake atlas and measurements", href: "/lakes/" },
   { label: "The lakes in your month", hint: "Pick any month since 2016", href: "/moment/" },
   { label: "The story so far", hint: "Guided tour", href: "/story/" },
   { label: "Updates", hint: "Monthly changes", href: "/updates/" },
@@ -36,7 +36,7 @@ export function CommandPalette({ lakes }: { lakes: PaletteLake[] }) {
       label: l.name,
       hint: l.mapped ? "Satellite map" : "Lake",
       href: l.mapped ? `/#lake=${l.id}&base=monthly` : `/lakes/${l.id}/`,
-      keys: `${l.name} ${l.name_kn ?? ""} lake`.toLowerCase(),
+      keys: [l.name, l.name_kn, ...(l.aliases ?? []), "lake"].join(" ").toLowerCase(),
     }));
     const rnd = lakes.length
       ? [{ id: "random", label: "Surprise me: a random lake", hint: "Action", href: "", keys: "random surprise lake" }]

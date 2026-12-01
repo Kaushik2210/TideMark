@@ -9,6 +9,7 @@ export const metadata: Metadata = { title: "Data downloads" };
 
 interface Item {
   file: string;
+  path?: string;
   what: string;
   licence: string;
 }
@@ -22,7 +23,9 @@ export default function DataPage() {
       licence: "CC BY 4.0",
     })),
     { file: "events.csv", what: "All flagged candidate events, with rain context", licence: "CC BY 4.0" },
-    { file: "lakes.geojson", what: "Lake outlines from OpenStreetMap with area and provenance", licence: "ODbL 1.0" },
+    { file: "lakes.geojson", what: "Three monitored lake outlines with area and provenance", licence: "ODbL 1.0" },
+    { file: "city-lakes.geojson", path: "/data/city-lakes.geojson", what: "Additional atlas outlines, names, aliases and OpenStreetMap references", licence: "ODbL 1.0" },
+    { file: "lake-custodians.json", path: "/data/lake-custodians.json", what: "Published custodian records with names, agencies, zones and wards", licence: "Source facts" },
     { file: "ghost_lakes.geojson", what: "Lost lakes: approximate points with the use today", licence: "CC BY-SA 4.0" },
     { file: "ground_truth.csv", what: "26 dated, sourced events used for validation", licence: "CC BY 4.0 (facts and our wording)" },
   ];
@@ -62,7 +65,7 @@ export default function DataPage() {
               {items.map((i) => (
                 <tr key={i.file} className="border-t border-border align-top">
                   <th scope="row" className="py-2 pr-3 font-normal">
-                    <a className="tap inline-flex items-center underline" href={withBase(`/downloads/${i.file}`)} download>{i.file}</a>
+                    <a className="tap inline-flex items-center underline" href={withBase(i.path ?? `/downloads/${i.file}`)} download>{i.file}</a>
                   </th>
                   <td className="py-2 pr-3">{i.what}</td>
                   <td className="py-2">{i.licence}</td>

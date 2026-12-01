@@ -61,11 +61,30 @@ Contains modified Copernicus Sentinel data. [Planetary Computer collection](http
 
 `web/public/data/city-lakes.geojson` is a separate OpenStreetMap-derived directory (ODbL 1.0),
 built from the [Karnataka extract](https://download.openstreetmap.fr/extracts/asia/india/karnataka.osm.pbf).
-The extract was published on 25 November 2026. Each feature links to its source way or relation.
-The directory includes named mapped water polygons with representative points inside the configured
-study rectangle. It includes tanks and ponds. Features overlapping a monitored outline by more than 80%
-of the smaller polygon are omitted to avoid duplicate listings. This is a map inventory, not an official
-citywide census. Geometry is simplified for display; it does not describe historical shorelines.
+The extract was published on 27 November 2026. Each feature links to its source way or relation.
+The directory includes 595 additional polygons with representative points inside the study rectangle
+(77.4°E to 77.8°E, 12.7°N to 13.2°N). It includes named lakes, tanks, reservoirs, ponds and basins.
+An unnamed feature is included when tagged as a lake, tank or reservoir, including the legacy
+`landuse=reservoir` tag. English names, Kannada names and aliases depend on what contributors supplied.
+Features overlapping a monitored outline by more than 80% of the smaller polygon are omitted.
+The atlas also links to the three monitored lakes. Coverage follows the rectangle and available
+OSM tagging. The simplified outlines are for display and do not represent historical shorelines or
+official boundaries.
 
 To refresh the directory, install `pipeline[directory]` and run
 `python pipeline/scripts/city_lakes.py path/to/karnataka.osm.pbf`.
+The 27 November input PBF has SHA-256
+`ad166a6c7b24e863f4c6b230bb6e000563567ed047056ae07f1221752ace8f55`.
+
+## Published lake custodian records
+
+`web/public/data/lake-custodians.json` transcribes factual fields from the seven-page
+[Bengaluru lakes custodian table archived by Citizen Matters](https://citizenmatters.in/wp-content/uploads/2022/07/Bengaluru-Lakes-Custdians-List-5.pdf).
+All 206 numbered source rows are included (167 BBMP, 33 BDA, 5 KFD, 1 BMRCL). Records use the
+agency and source row number as their ID. Lake names, alternate names, zones and wards retain
+the source spellings with whitespace normalized. Missing fields are null.
+The list reflects the agencies and jurisdictions at publication and contains entries outside the
+then-BBMP limits. It overlaps the map inventory and supplies no verified coordinates. These
+records should not be added to the polygon count or treated as current custodianship.
+The source PDF has SHA-256
+`5421c9608489221b8c556c60ead51e19e0eb7b0a66d5a7b27474121aac5f2101`.

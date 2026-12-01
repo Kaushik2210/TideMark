@@ -3,11 +3,16 @@
 Open-source tracking of the extent, health and encroachment of Bengaluru's lakes from free
 satellite data (Sentinel-1/-2, 2016 to present).
 
-> **Research project, not an official assessment.** Every number on the site is produced by the
-> pipeline in this repo and carries its source and uncertainty. Bloom and foam outputs are
-> *candidates* only, never confirmed detections. Nothing here is a legal boundary determination.
+> **Research project, not an official assessment.** The site identifies its published sources and
+> reports uncertainty for satellite estimates. Bloom and foam outputs are *candidates*.
+> Lake outlines are for research and exploration.
 
-**Status: Phase 9 of 9 built, plus a 3D seasonal view and scroll motion (website, citizen photo upload, report card and monthly automation, see [docs/automation.md](docs/automation.md); the workflow has not yet run on GitHub, though its updater was trialled locally with a cold cache; uploads need a Supabase project, see [docs/moderation.md](docs/moderation.md); see [VALIDATION.md](VALIDATION.md) for what is and is not validated).** Water extent is broadly supported; the foam, floating-mat and chlorophyll candidates are not validated.
+The [live site](https://kaushik2210.github.io/TideMark/) includes the lake atlas, dated satellite
+imagery, time-lapses, and monthly water-extent records for three lakes. The
+[monthly workflow](docs/automation.md) prepares data changes for review in a pull request.
+Citizen photo uploads require a [configured Supabase project](docs/moderation.md).
+See [validation results](VALIDATION.md) for water extent and limitations of the experimental
+foam, floating-mat and chlorophyll indicators.
 
 ## What it will do
 
@@ -70,5 +75,8 @@ Code: MIT. Derived data: CC BY 4.0, with OpenStreetMap-derived geometry remainin
 or use **Find a mapped lake** to choose another water body. Monthly imagery shows one actual
 Sentinel-2 acquisition, including any clouds, with a link to the source scene. The time slider
 and contact sheet change the image. The separate 2025 mosaic is available for geographic context.
-The wider directory provides imagery and mapped outlines. Bellandur, Varthur and Ulsoor also have
-published monthly measurements. See [data provenance](DATA_SOURCES.md).
+The [Bengaluru lake atlas](https://kaushik2210.github.io/TideMark/lakes/#atlas) searches mapped names
+and aliases in English and Kannada where available. It includes 598 mapped water bodies and a
+published list of 206 custodian records that overlaps the map inventory. Monthly water measurements
+and experimental health scores are available for Bellandur, Varthur and Ulsoor. See
+[coverage and provenance](DATA_SOURCES.md#mapped-water-bodies).
