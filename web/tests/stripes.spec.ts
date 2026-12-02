@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { lastMonth } from "./latest";
 import { describeAnomaly, monthlyAnomalies, stripeColor } from "../src/lib/anomaly";
 import type { Row } from "../src/lib/types";
 
@@ -54,7 +55,7 @@ test("stripes: keyboard moves through months and lakes, and the image downloads"
   await group.scrollIntoViewIfNeeded();
   await group.focus();
   const readout = page.locator('[data-testid="stripes"] p[aria-live="polite"]');
-  await expect(readout).toContainText("Nov 2026, Bellandur");
+  await expect(readout).toContainText(`${lastMonth}, Bellandur`);
   await page.keyboard.press("ArrowDown");
   await expect(readout).toContainText("Varthur");
   await page.keyboard.press("Home");

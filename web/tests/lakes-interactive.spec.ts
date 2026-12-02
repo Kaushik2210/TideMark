@@ -1,10 +1,11 @@
 import { expect, test } from "@playwright/test";
+import { largestNow, lastArea, lastMonth } from "./latest";
 
 const readout = (page: import("@playwright/test").Page) => page.locator('p[aria-live="polite"]').filter({ hasText: /\d{4}:/ }).first();
 
 test("lakes: measure, range and lake toggles update the chart and the readout", async ({ page }) => {
   await page.goto("/lakes/");
-  await expect(readout(page)).toContainText("Bellandur 9.0 ha");
+  await expect(readout(page)).toContainText(`Bellandur ${lastArea("bellandur")}`);
 
   await page.getByRole("button", { name: "Share of outline" }).click();
   await expect(readout(page)).toContainText("% of outline");
@@ -34,7 +35,7 @@ test("lakes: arrow keys scrub months and the cards follow", async ({ page }) => 
   await expect(readout(page)).toContainText("Jan 2016");
   await expect(page.getByText("Open water, Jan 2016").first()).toBeVisible();
   await page.keyboard.press("End");
-  await expect(readout(page)).toContainText("Nov 2026");
+  await expect(readout(page)).toContainText(lastMonth);
 });
 
 test("lakes: sorting reorders the cards and dragging a card's trend line moves the shared month", async ({ page }) => {
@@ -42,7 +43,7 @@ test("lakes: sorting reorders the cards and dragging a card's trend line moves t
   const titles = page.locator("main h3, ul h3");
   await expect(titles.first()).toContainText("Bellandur");
   await page.getByRole("button", { name: "Open water", exact: true }).click();
-  await expect(titles.first()).toContainText("Varthur"); // 77.6 ha is the largest right now
+  await expect(titles.first()).toContainText(largestNow()); // whichever has the most open water in the newest month
   await page.getByRole("button", { name: "Name", exact: true }).click();
   await expect(titles.first()).toContainText("Bellandur");
 

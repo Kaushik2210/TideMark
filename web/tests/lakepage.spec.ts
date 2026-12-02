@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { latestExtent } from "./latest";
 
 test("lake page: no sideways page scroll, events are collapsed until expanded", async ({ page }) => {
   await page.goto("/lakes/bellandur/");
@@ -42,5 +43,5 @@ test("scroll reveals end fully visible, and with reduced motion nothing is ever 
 
 test("count-up numbers settle on the real values", async ({ page }) => {
   await page.goto("/lakes/bellandur/");
-  await expect(page.getByText("Latest open water").locator("..").locator("dd").first()).toContainText("9.0 ha", { timeout: 5000 });
+  await expect(page.getByText("Latest open water").locator("..").locator("dd").first()).toContainText(latestExtent("bellandur"), { timeout: 5000 });
 });

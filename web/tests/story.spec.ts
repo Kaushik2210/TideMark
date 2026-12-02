@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { lastMonth } from "./latest";
 import { parseCsv } from "../src/lib/csv";
 import { buildStory } from "../src/lib/story";
 
@@ -62,10 +63,10 @@ test("story page: the pinned map follows the chapter in view", async ({ page }) 
   await expect(month).toHaveText("Jan 2016");
   await page.locator("#today").scrollIntoViewIfNeeded();
   await page.mouse.wheel(0, 150);
-  await expect(month).toHaveText("Nov 2026", { timeout: 8000 });
+  await expect(month).toHaveText(lastMonth, { timeout: 8000 });
   await page.locator("#bellandur-peak").scrollIntoViewIfNeeded();
   await page.mouse.wheel(0, 150);
-  await expect(month).not.toHaveText("Nov 2026", { timeout: 8000 });
+  await expect(month).not.toHaveText(lastMonth, { timeout: 8000 });
 });
 
 test("story page: reads fully without the map, and source links are safe external links", async ({ page }) => {
