@@ -1,6 +1,6 @@
 """Monthly refresh: re-process only the most recent months, then rebuild everything downstream.
 
-    tidemark-update                 # last 3 months through the current month
+    tidemark-update                 # the last 3 complete months
     tidemark-update --months 6
 
 Why this is not just "run every stage again":
@@ -33,12 +33,12 @@ CACHE_DIRS = ("s2_rows", "s1_months", "s2_cand")
 
 
 def window(today: date, n: int) -> tuple[str, str]:
-    """(start, end) as YYYY-MM covering the current month and the n-1 before it."""
+    """(start, end) as YYYY-MM for the last ``n`` complete months (not the current one)."""
     if n < 1:
         raise ValueError("months must be at least 1")
-    idx = today.year * 12 + (today.month - 1)
-    s = idx - (n - 1)
-    return f"{s // 12:04d}-{s % 12 + 1:02d}", f"{today.year:04d}-{today.month:02d}"
+    end = today.year * 12 + (today.month - 1) - 1
+    start = end - (n - 1)
+    return tuple(f"{i // 12:04d}-{i % 12 + 1:02d}" for i in (start, end))
 
 
 def month_range(start: str, end: str) -> list[str]:

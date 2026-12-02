@@ -354,3 +354,8 @@ falls back to the latest month. It is linked from the home panel, the footer and
 The pipeline writes no polygon for a month measured at 0 ha. The outline views now treat that as an empty outline
 rather than a failed download (it had made "Then and now" show a load error, and D-048's note about "a recorded area
 but no outline file" was wrong: every such case was 0 ha).
+
+## D-051 The monthly update stops at the last complete month
+It used to include the current month. A run on 1 December 2026 therefore added a December with no scenes for any lake,
+and the site tests failed (so no pull request was opened). An unfinished month would otherwise be published as a partial
+figure or as "no usable scene", so the window now ends at the previous month.

@@ -6,10 +6,11 @@ import pytest
 from tidemark import update
 
 
-def test_window_covers_current_and_previous_months_across_year_end():
-    assert update.window(date(2026, 11, 23), 3) == ("2026-09", "2026-11")
-    assert update.window(date(2027, 1, 5), 3) == ("2026-11", "2027-01")
-    assert update.window(date(2026, 5, 1), 1) == ("2026-05", "2026-05")
+def test_window_stops_at_the_last_complete_month_across_year_end():
+    # An unfinished month would be published as a partial figure or as "no usable scene".
+    assert update.window(date(2026, 12, 1), 3) == ("2026-09", "2026-11")
+    assert update.window(date(2027, 1, 5), 3) == ("2026-10", "2026-12")
+    assert update.window(date(2026, 5, 31), 1) == ("2026-04", "2026-04")
     with pytest.raises(ValueError):
         update.window(date(2026, 5, 1), 0)
 

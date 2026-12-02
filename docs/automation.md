@@ -3,7 +3,7 @@
 [`.github/workflows/monthly.yml`](../.github/workflows/monthly.yml) runs on the 5th of each month (and on
 demand from the Actions tab). It:
 
-1. re-processes the last 3 months (`tidemark-update --months 3`): Sentinel-2 water, Sentinel-1 radar,
+1. re-processes the last 3 complete months, never the unfinished current one (`tidemark-update --months 3`): Sentinel-2 water, Sentinel-1 radar,
    fusion, bloom/foam candidates, rainfall, anomalies, health score, web export;
 2. runs ruff and pytest, builds the website and runs the Playwright smoke tests on the new data;
 3. opens a **pull request** with the changed `data/` and `web/public/` files. It never pushes to `main`.
