@@ -14,12 +14,18 @@ Citizen photo uploads require a [configured Supabase project](docs/moderation.md
 See [validation results](VALIDATION.md) for water extent and limitations of the experimental
 foam, floating-mat and chlorophyll indicators.
 
-## What it will do
+## What is on the site
 
-1. Map of Bengaluru lakes with a 2016 to now time slider and before/after comparison.
-2. Per-lake pages: health score, trend charts, rainfall overlay, anomaly events, report-card image.
-3. "Ghost Lakes" layer: historic water bodies now built over (only where open geometry exists).
-4. Citizen photo submissions matched to the nearest cloud-free satellite date (moderated, never auto-published).
+- **Map** with a 2016-to-now time slider, before/after comparison and a layer of lost ("ghost") lakes.
+- **Lake pages:** experimental health score, area and rainfall charts, flagged candidate events, a report-card image,
+  [Then and now](https://kaushik2210.github.io/TideMark/lakes/bellandur/#tn-h) swipe, a time-lapse you can save as
+  video, a seasonal 3D landscape, a play-it-as-sound view and a rain-response analysis
+  ([method](docs/rain-response.md)).
+- **[Your month](https://kaushik2210.github.io/TideMark/moment/):** every monitored lake in any month since 2016.
+- **[The story](https://kaushik2210.github.io/TideMark/story/):** a guided tour built from the data, failures included.
+- **Open data:** downloads, an Atom feed of monthly changes, embeddable panels and a [citation](CITATION.cff).
+- **Ctrl+K** jumps to any page or lake.
+- **Citizen photos** (moderated, never auto-published) need a [configured Supabase project](docs/moderation.md).
 
 ## Preview
 
@@ -43,9 +49,9 @@ present now, against built-up references. No lake shows water replaced by buildi
 | `pipeline/config/lakes.yaml` | Lake list. Adding a lake is a config change |
 | `data/` | Derived outputs (CC BY 4.0, see `LICENSE-DATA.md`) |
 | `validation/` | Ground-truth events and validation results |
-| `web/` | Next.js site (Phase 7) |
+| `web/` | Next.js static site |
 | `docs/` | Methodology notes |
-| `.github/workflows/` | CI and monthly data refresh (Phase 8) |
+| `.github/workflows/` | CI, deploy and monthly data refresh |
 
 Key documents: [DATA_SOURCES.md](DATA_SOURCES.md), [DECISIONS.md](DECISIONS.md),
 [LICENSE](LICENSE) (MIT, code), [LICENSE-DATA.md](LICENSE-DATA.md) (CC BY 4.0, data).
