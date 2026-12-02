@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { describeAnomaly, monthlyAnomalies } from "@/lib/anomaly";
-import { formatMonth, getJson, hasExtent } from "@/lib/data";
+import { formatMonth, hasExtent, loadOutline } from "@/lib/data";
 import type { Row } from "@/lib/types";
 import { ShareButton } from "./ShareButton";
 
@@ -21,15 +21,15 @@ function rings(f: Feat | null): Ring[] {
   return [];
 }
 
-function Outline({ lake, month }: { lake: L; month: string }) {
+function Outline({ lake, month, row }: { lake: L; month: string; row: Row | undefined }) {
   const [feat, setFeat] = useState<Feat | null | undefined>(undefined);
   useEffect(() => {
     let live = true;
-    getJson<Feat>(`/data/extents/${lake.id}/${month}.geojson`)
+    (hasExtent(row) ? loadOutline<Feat>(lake.id, row) : Promise.resolve(null))
       .then((f) => { if (live) setFeat(f); })
       .catch(() => { if (live) setFeat(null); });
     return () => { live = false; };
-  }, [lake.id, month]);
+  }, [lake.id, row]);
   const [w, s, e, n] = lake.bbox;
   const k = Math.cos(((s + n) / 2) * Math.PI / 180);
   const sx = (e - w) * k, sy = n - s;
@@ -48,7 +48,7 @@ function Outline({ lake, month }: { lake: L; month: string }) {
       {d ? (
         <path d={d} fill="var(--optical)" fillOpacity="0.9" fillRule="evenodd" />
       ) : (
-        <text x="150" y="104" textAnchor="middle" fill="var(--muted)" fontSize="14">{feat === undefined ? "Loading…" : "No outline for this month"}</text>
+        <text x="150" y="104" textAnchor="middle" fill="var(--muted)" fontSize="14">{feat === undefined ? "Loading…" : row?.area_ha === 0 ? "No open water mapped (0 ha)" : "No outline for this month"}</text>
       )}
     </svg>
   );
@@ -115,7 +115,7 @@ export function MomentPicker({ lakes, series }: { lakes: L[]; series: Record<str
               <h2 className="font-serif text-xl font-semibold">
                 <Link className="underline-offset-4 hover:underline" href={`/lakes/${l.id}/`}>{l.name}</Link>
               </h2>
-              <Outline lake={l} month={month} />
+              <Outline key={month} lake={l} month={month} row={r} />
               {hasExtent(r) ? (
                 <div className="space-y-1 text-sm">
                   <p className="num text-2xl font-semibold">

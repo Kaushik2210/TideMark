@@ -25,6 +25,13 @@ export function getJson<T>(path: string): Promise<T> {
   return hit as Promise<T>;
 }
 
+/**
+ * One month's open-water outline. A month measured at 0 ha has no polygon, so no file is written for it: that is a
+ * dry month, not a failed download, and is returned as an empty geometry without a request.
+ */
+export const loadOutline = <T>(lakeId: string, row: Row): Promise<T> =>
+  row.area_ha === 0 ? Promise.resolve({ geometry: null } as T) : getJson<T>(`/data/extents/${lakeId}/${row.month}.geojson`);
+
 export const loadLakes = () => getJson<LakeIndex[]>("/data/lakes.json");
 export const loadSeries = (id: string) => getJson<Row[]>(`/data/series/${id}.json`);
 export const loadEvents = (id: string) => getJson<EventItem[]>(`/data/events/${id}.json`);

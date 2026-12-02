@@ -349,3 +349,8 @@ uncertainty, sensor, how usual it was for that calendar month, and how it compar
 inside the combined uncertainty is called "about the same"). A month with no usable scene says so and notes that this is
 not the same as dry. The month lives in the URL hash so a link shows the same moment; an out-of-range or malformed hash
 falls back to the latest month. It is linked from the home panel, the footer and the Ctrl+K box.
+
+## D-050 A month with no outline file is a dry month
+The pipeline writes no polygon for a month measured at 0 ha. The outline views now treat that as an empty outline
+rather than a failed download (it had made "Then and now" show a load error, and D-048's note about "a recorded area
+but no outline file" was wrong: every such case was 0 ha).

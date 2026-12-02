@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { formatMonth, getJson, hasExtent } from "@/lib/data";
+import { formatMonth, hasExtent, loadOutline } from "@/lib/data";
 import type { Row } from "@/lib/types";
 
 type Ring = [number, number][];
@@ -33,11 +33,11 @@ export function ThenNow({ rows, bbox, lakeId, name }: { rows: Row[]; bbox: [numb
   useEffect(() => {
     let live = true;
     setState("loading");
-    Promise.all([getJson<Feat>(`/data/extents/${lakeId}/${a}.geojson`), getJson<Feat>(`/data/extents/${lakeId}/${b}.geojson`)])
+    Promise.all([a, b].map((m) => loadOutline<Feat>(lakeId, months.find((r) => r.month === m)!)))
       .then(([x, y]) => { if (live) { setFa(x); setFb(y); setState("ready"); } })
       .catch(() => { if (live) setState("error"); });
     return () => { live = false; };
-  }, [lakeId, a, b]);
+  }, [lakeId, a, b, months]);
 
   // Equirectangular fit of the lake's bounding box into a 600x400 frame, padded so outlines never touch the edge.
   const [w, s, e, n] = bbox;

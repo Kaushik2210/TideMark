@@ -31,6 +31,21 @@ test("time-lapse: the dry month is stated as such, not filled in", async ({ page
   await expect(page.locator("label[for=tl-pos]")).toContainText("Month:");
 });
 
+test("dry months are dry, not failed downloads", async ({ page }) => {
+  const failed: string[] = [];
+  page.on("response", (r) => { if (r.url().includes("/data/extents/") && !r.ok()) failed.push(r.url()); });
+  await page.goto("/lakes/bellandur/");
+  await page.locator("#tn-b").selectOption("2021-03");
+  await expect(page.getByTestId("thennow")).not.toContainText("could not be loaded");
+  const box = page.getByTestId("timelapse");
+  await box.getByRole("button", { name: "Play" }).click();
+  await expect(box.getByRole("button", { name: "Pause" })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByTestId("timelapse-status")).toHaveText("");
+  await page.goto("/moment/#2021-03");
+  await expect(page.getByText("No open water mapped (0 ha)").first()).toBeVisible();
+  expect(failed).toEqual([]);
+});
+
 test("time-lapse: saving produces a WebM download", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium");
   await page.goto("/lakes/ulsoor/");

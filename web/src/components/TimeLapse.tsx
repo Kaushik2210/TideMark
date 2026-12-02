@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { formatMonth, getJson, hasExtent } from "@/lib/data";
+import { formatMonth, hasExtent, loadOutline } from "@/lib/data";
 import type { Row } from "@/lib/types";
 
 type Ring = [number, number][];
@@ -99,7 +99,7 @@ export function TimeLapse({ rows, bbox, lakeId, name }: { rows: Row[]; bbox: [nu
       await Promise.all(Array.from({ length: 6 }, async () => {
         for (let r = queue.shift(); r; r = queue.shift()) {
           try {
-            feats.current.set(r.month, await getJson<Feat>(`/data/extents/${lakeId}/${r.month}.geojson`));
+            feats.current.set(r.month, await loadOutline<Feat>(lakeId, r));
           } catch {
             feats.current.set(r.month, null); // a month whose outline file is absent is drawn empty, and said so below
             missing++;
@@ -108,7 +108,7 @@ export function TimeLapse({ rows, bbox, lakeId, name }: { rows: Row[]; bbox: [nu
           setMsg(`Loading outlines… ${done} of ${todo.length}`);
         }
       }));
-      setMsg(missing ? `${missing} month${missing > 1 ? "s have" : " has"} a recorded area but no outline file, so ${missing > 1 ? "they are" : "it is"} drawn empty.` : "");
+      setMsg(missing ? `${missing} month outline${missing > 1 ? "s" : ""} could not be loaded and ${missing > 1 ? "are" : "is"} drawn empty.` : "");
       setLoad("ready");
       return true;
     } catch {
