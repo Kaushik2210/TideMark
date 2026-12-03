@@ -40,18 +40,18 @@ export function EventTimeline({ events, lakeName }: { events: EventItem[]; lakeN
   };
 
   if (events.length === 0) {
-    return <p className="rounded-md border border-border bg-surface p-4 text-sm">No candidate events were flagged for {lakeName}.</p>;
+    return <p className="note text-sm">No candidate events were flagged for {lakeName}.</p>;
   }
   return (
     <div className="space-y-4">
-      <div role="group" aria-label="Filter events by type" className="flex flex-wrap gap-2">
+      <div role="group" aria-label="Filter events by type" className="chip-row flex flex-wrap gap-2.5">
         {types.map((t) => (
           <button
             key={t}
             type="button"
             aria-pressed={active.has(t)}
             onClick={() => toggle(t)}
-            className={`tap rounded-full border px-3 text-sm transition-colors ${active.has(t) ? "border-accent bg-surface-2 text-fg" : "border-border text-muted hover:text-fg"}`}
+            className="chip"
           >
             {TYPES[t]?.label ?? t}
             <span className="num ml-1.5 text-muted">{events.filter((e) => e.type === t).length}</span>
@@ -67,7 +67,7 @@ export function EventTimeline({ events, lakeName }: { events: EventItem[]; lakeN
         not found to differ from ordinary months.
       </p>
 
-      <details className="max-w-3xl rounded-md border border-border bg-surface px-4 py-3 text-sm">
+      <details className="note max-w-3xl text-sm">
         <summary className="tap cursor-pointer py-2 font-medium">What do the evidence labels mean?</summary>
         <dl className="mt-3 space-y-3">
           {types.map((t) => (
@@ -82,7 +82,7 @@ export function EventTimeline({ events, lakeName }: { events: EventItem[]; lakeN
         </dl>
       </details>
 
-      <ol id={listId} className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface">
+      <ol id={listId} className="panel divide-y-2 divide-dashed divide-border overflow-hidden p-0">
         {visible.map((e, k) => {
           const t = TYPES[e.type];
           const st = t?.status ?? "unvalidated";
@@ -107,7 +107,7 @@ export function EventTimeline({ events, lakeName }: { events: EventItem[]; lakeN
         })}
       </ol>
       {shown.length > INITIAL ? (
-        <button type="button" aria-expanded={all} aria-controls={listId} onClick={() => setAll(!all)} className="tap rounded-md border border-border bg-surface px-4 text-sm font-medium hover:bg-surface-2">
+        <button type="button" aria-expanded={all} aria-controls={listId} onClick={() => setAll(!all)} className="chip chip-square">
           {all ? "Show fewer" : `Show all ${shown.length} events`}
         </button>
       ) : null}

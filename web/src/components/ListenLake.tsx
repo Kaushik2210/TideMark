@@ -105,7 +105,7 @@ export function ListenLake({ rows, name }: { rows: Row[]; name: string }) {
 
   const cur = plan[shown];
   return (
-    <section aria-labelledby={`${uid}-h`} className="space-y-3 rounded-xl border border-border bg-surface p-5" data-testid="listen">
+    <section aria-labelledby={`${uid}-h`} className="panel tone-lilac space-y-3 p-5" data-testid="listen">
       <h3 id={`${uid}-h`} className="font-serif text-xl font-semibold">Listen to {name}</h3>
       <p className="max-w-3xl text-sm text-muted">
         The same record as sound, about 14 seconds long. Higher pitch means more open water (scaled to this lake&apos;s own
@@ -117,7 +117,7 @@ export function ListenLake({ rows, name }: { rows: Row[]; name: string }) {
           type="button"
           onClick={state === "playing" ? stop : play}
           aria-pressed={state === "playing"}
-          className="tap inline-flex items-center gap-2 rounded-md bg-accent px-5 font-medium text-bg"
+          className="chip chip-square chip-primary"
         >
           {state === "playing" ? "Stop" : "Play the record"}
         </button>

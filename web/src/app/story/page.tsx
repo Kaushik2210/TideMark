@@ -15,9 +15,10 @@ export default function StoryPage() {
   const chapters = buildStory();
   return (
     <div>
-      <header className="mx-auto max-w-[1400px] px-4 pb-4 pt-8 sm:px-8">
-        <h1 className="font-serif text-4xl font-semibold">The story so far</h1>
-        <p className="mt-2 max-w-2xl text-muted">
+      <header className="page-hero mx-auto mb-6 max-w-[1400px] space-y-4 px-4 pt-8 sm:px-8">
+        <p><span className="stamp">Guided tour · 2016 → now</span></p>
+        <h1 className="font-serif">The story <em>so far</em></h1>
+        <p className="lede">
           A short guided tour of the record. The map follows as you scroll. Prefer to explore on your own?{" "}
           <Link className="underline" href="/">Go straight to the map</Link>.
         </p>

@@ -64,7 +64,7 @@ export function ThenNow({ rows, bbox, lakeId, name }: { rows: Row[]; bbox: [numb
   const select = (id: string, label: string, v: string, set: (m: string) => void) => (
     <div>
       <label htmlFor={id} className="block text-sm text-muted">{label}</label>
-      <select id={id} value={v} onChange={(e) => set(e.target.value)} className="tap rounded-md border border-border bg-surface px-3 text-base">
+      <select id={id} value={v} onChange={(e) => set(e.target.value)} className="field field-inline mt-1">
         {months.map((r) => <option key={r.month} value={r.month}>{formatMonth(r.month)}</option>)}
       </select>
     </div>
@@ -78,7 +78,7 @@ export function ThenNow({ rows, bbox, lakeId, name }: { rows: Row[]; bbox: [numb
         {select("tn-a", "Left side", a, setA)}
         {select("tn-b", "Right side", b, setB)}
       </div>
-      <div className="relative overflow-hidden rounded-lg border border-border bg-surface">
+      <div className="frame">
         <svg viewBox="0 0 600 400" role="img" aria-label={`${name}: open-water outline in ${formatMonth(a)} on the left and ${formatMonth(b)} on the right, split at ${pos} percent`} className="block w-full">
           <defs>
             <clipPath id="tn-l"><rect x="0" y="0" width={6 * pos} height="400" /></clipPath>

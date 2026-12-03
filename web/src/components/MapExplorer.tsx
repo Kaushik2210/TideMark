@@ -64,9 +64,9 @@ function Switch({ id, checked, onChange, label, hint }: { id: string; checked: b
         aria-checked={checked}
         aria-describedby={hint ? `${id}-hint` : undefined}
         onClick={() => onChange(!checked)}
-        className={`tap relative mt-0.5 h-8 w-14 shrink-0 rounded-full border transition-colors ${checked ? "border-accent bg-accent" : "border-border bg-surface-2"}`}
+        className={`tap relative mt-0.5 h-8 w-14 shrink-0 rounded-full border-2 border-fg shadow-[3px_3px_0_var(--lilac)] transition-colors ${checked ? "bg-sun" : "bg-surface-2"}`}
       >
-        <span className={`absolute top-1 h-5 w-5 rounded-full bg-bg transition-transform ${checked ? "translate-x-7" : "translate-x-1"}`} />
+        <span className={`absolute left-1 top-1/2 h-5 w-5 -translate-y-1/2 rounded-full border-2 border-ink transition-transform ${checked ? "translate-x-6 bg-ink" : "translate-x-0 bg-fg"}`} />
         <span className="sr-only">{label}</span>
       </button>
       <label htmlFor={id} className="cursor-pointer text-sm">
@@ -227,14 +227,14 @@ export function MapExplorer({ archive, places }: { archive: SceneArchive; places
       <div role="alert" className="mx-auto max-w-xl p-6">
         <h1 className="font-serif text-2xl font-semibold">The lake data could not be loaded</h1>
         <p className="mt-2 text-muted">Check your connection and try again. The same figures are available as downloads on the <Link className="underline" href="/data/">data page</Link>.</p>
-        <button type="button" onClick={() => { setPhase("loading"); setReloadKey((k) => k + 1); }} className="tap mt-4 rounded-md bg-accent px-5 font-medium text-bg">Try again</button>
+        <button type="button" onClick={() => { setPhase("loading"); setReloadKey((k) => k + 1); }} className="chip chip-square chip-primary mt-4">Try again</button>
       </div>
     );
   }
 
   return (
-    <div className="mx-auto grid max-w-[1600px] lg:grid-cols-[minmax(0,1fr)_26rem]">
-      <div className="flex flex-col lg:h-[calc(100dvh-3.5rem)]">
+    <div className="mx-auto grid max-w-[1600px] lg:grid-cols-[minmax(0,1fr)_27rem]">
+      <div className="flex flex-col lg:h-[calc(100dvh-var(--header-h))]">
         {mode === "time" ? (
           <>
             <div className="relative h-[54dvh] min-h-80 lg:h-auto lg:flex-1">
@@ -269,11 +269,11 @@ export function MapExplorer({ archive, places }: { archive: SceneArchive; places
                 </div>
               ) : null}
             </div>
-            <div className="border-t border-border bg-surface px-4 py-2">
+            <div className="border-t-2 border-fg bg-surface px-4 py-2">
               {place ? <p className="text-sm text-muted"><a className="underline" href={place.osm}>Mapped outline · OpenStreetMap contributors</a></p> : <SourceLegend />}
               {basemap === "satellite" && mapStatus !== "unsupported" && <SatelliteCredit />}
             </div>
-            <div className="scene-console border-t border-border bg-surface px-4 py-3 sm:px-6">
+            <div className="scene-console border-t-2 border-dashed border-border px-4 py-3 sm:px-6">
               {basemap === "monthly" && <SceneStrip archive={archive} months={months} index={idx} select={i => { setPlaying(false); setIdx(i); }} />}
               <TimeSlider months={months} idx={idx} onIdx={(i) => { setPlaying(false); setIdx(i); }} lakes={lakes} series={series} playing={playing} onTogglePlay={() => setPlaying((p) => !p)} />
             </div>
@@ -287,38 +287,49 @@ export function MapExplorer({ archive, places }: { archive: SceneArchive; places
         )}
       </div>
 
-      <aside ref={asideRef} aria-label="Details and controls" className="space-y-6 border-t border-border p-4 sm:p-6 lg:h-[calc(100dvh-3.5rem)] lg:overflow-y-auto lg:border-l lg:border-t-0">
-        <div>
-          <h1 className="font-serif text-4xl font-medium leading-[1.03] tracking-tight sm:text-5xl">Bengaluru&apos;s lakes, seen from space</h1>
-          <p className="mt-2 text-sm text-muted">
+      <aside ref={asideRef} aria-label="Details and controls" className="space-y-7 border-t-2 border-fg p-4 pb-8 sm:p-6 lg:h-[calc(100dvh-var(--header-h))] lg:overflow-y-auto lg:border-l-2 lg:border-t-0">
+        <div className="relative">
+          <p className="flex flex-wrap items-center gap-3">
+            <span className="stamp">Est. 2016 · Sentinel-1 &amp; 2</span>
+            <span className="stamp stamp-alt">Research · not official</span>
+          </p>
+          <h1 className="display mt-4">
+            Bengaluru&apos;s <span className="swash">lakes</span>, <em>seen from space</em>
+          </h1>
+          <p className="mt-4 border-l-4 border-hot pl-3 text-[0.95rem] leading-relaxed text-muted">
             Browse dated satellite imagery of Bengaluru’s lakes since 2016. Three monitored lakes also have monthly water measurements.
             Estimates carry uncertainty and are not an official assessment.
           </p>
-          <div className="mt-3">
+          <div className="mt-4">
             <ShareButton
+              className="chip tone-peacock"
               title="Tidemark: Bengaluru lakes from space"
               text={(focus === "all" ? "Bengaluru's lakes" : (place?.name ?? lakes.find((l) => l.id === focus)?.name.replace(" (Halasuru Kere)", "") ?? "Lake")) + " in " + formatMonth(month) + ", from Sentinel satellite data (research estimate, not official)."}
               label="Share this view"
             />
           </div>
-          <p className="mt-3 text-sm"><Link className="underline underline-offset-4" href="/story/">New here? Take the short guided story <span aria-hidden="true">&rarr;</span></Link>{" · "}<Link className="underline underline-offset-4" href="/moment/">See the lakes in your month</Link></p>
+          <p className="mt-4 flex flex-col gap-1 text-sm font-semibold">
+            <Link className="underline decoration-hot decoration-wavy decoration-2 underline-offset-4 hover:text-accent" href="/story/">New here? Take the short guided story <span aria-hidden="true">&rarr;</span></Link>
+            <Link className="underline decoration-peacock decoration-wavy decoration-2 underline-offset-4 hover:text-accent" href="/moment/">See the lakes in your month <span aria-hidden="true">&rarr;</span></Link>
+          </p>
         </div>
 
-        <div role="group" aria-label="View mode" className="grid grid-cols-2 gap-2">
+        <div role="group" aria-label="View mode" className="grid grid-cols-2 gap-3">
           {(["time", "compare"] as const).map((m) => (
             <button key={m} type="button" aria-pressed={mode === m} onClick={() => { setMode(m); setPlaying(false);
               if (m === "compare" && focus !== "all") {
                 setCmpLake(focus);
                 setCmpB(month);
                 setCmpA(months[Math.max(0, idx - 12)]);
-              } }} className={`tap rounded-md border px-3 text-sm font-medium ${mode === m ? "border-accent bg-surface-2" : "border-border text-muted"}`}>
+              } }} className={`chip chip-square ${m === "time" ? "tone-hot" : "tone-peacock"}`}>
               {m === "time" ? "Time slider" : "Compare dates"}
             </button>
           ))}
         </div>
 
         {mode === "compare" ? (
-          <div>
+          <div className="panel tone-peacock">
+            <p className="eyebrow mb-3" aria-hidden="true"><b>01</b>Compare</p>
             <label htmlFor="cmp-lake" className="block text-sm text-muted">Lake to compare</label>
             <select id="cmp-lake" value={cmpLake} onChange={(e) => {
               const l = lakes.find((x) => x.id === e.target.value);
@@ -327,25 +338,26 @@ export function MapExplorer({ archive, places }: { archive: SceneArchive; places
               setCmpA(rows.find((r) => r.source === "optical")?.month ?? months[0]);
               setCmpB(rows[rows.length - 1]?.month ?? months[months.length - 1]);
               setFocus(l?.id ?? e.target.value);
-            }} className="tap w-full rounded-md border border-border bg-surface px-3 text-base">
+            }} className="field mt-1">
               {lakes.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
               <optgroup label="Satellite imagery and mapped outline">{places.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}</optgroup>
             </select>
           </div>
         ) : (
-          <div>
-            <label className="mb-1 block text-sm font-medium" htmlFor="city-lake">Find a mapped lake</label>
-            <select id="city-lake" className="tap mb-2 w-full rounded-lg border border-border bg-surface px-3" value={focus} onChange={e => setFocus(e.target.value)}>
+          <div className="panel tone-hot">
+            <p className="eyebrow mb-3" aria-hidden="true"><b>01</b>Explore</p>
+            <label className="mb-1 block text-sm font-semibold" htmlFor="city-lake">Find a mapped lake</label>
+            <select id="city-lake" className="field mb-2" value={focus} onChange={e => setFocus(e.target.value)}>
               <option value="all">Monitored lakes overview</option>
               <optgroup label="Monthly measurements">{lakes.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}</optgroup>
               <optgroup label="Satellite imagery and mapped outline">{places.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}</optgroup>
             </select>
-            <Link href="/lakes/#atlas" className="tap mb-2 inline-flex items-center text-sm text-accent underline underline-offset-2">Search the Bengaluru lake atlas</Link>
+            <Link href="/lakes/#atlas" className="tap mb-2 inline-flex items-center text-sm font-semibold text-accent underline decoration-wavy decoration-2 underline-offset-4">Search the Bengaluru lake atlas <span aria-hidden="true" className="ml-1">&rarr;</span></Link>
             {place && <p className="mb-3 text-sm text-muted">Satellite imagery and <a className="underline" href={place.osm}>mapped outline</a>. Monthly area and health estimates are unavailable for this lake.</p>}
-            <p className="text-sm text-muted" id="focus-h">Focus the map</p>
-            <div role="group" aria-labelledby="focus-h" className="mt-1 flex flex-wrap gap-2">
+            <p className="text-sm font-semibold" id="focus-h">Focus the map</p>
+            <div role="group" aria-labelledby="focus-h" className="chip-row mt-2 flex flex-wrap gap-2.5">
               {[{ id: "all", name: "All lakes" }, ...lakes].map((l) => (
-                <button key={l.id} type="button" aria-pressed={focus === l.id} onClick={() => setFocus(l.id)} className={`tap rounded-full border px-3 text-sm ${focus === l.id ? "border-accent bg-surface-2" : "border-border text-muted"}`}>
+                <button key={l.id} type="button" aria-pressed={focus === l.id} onClick={() => setFocus(l.id)} className="chip">
                   {l.name.replace(" (Halasuru Kere)", "")}
                 </button>
               ))}
@@ -353,17 +365,18 @@ export function MapExplorer({ archive, places }: { archive: SceneArchive; places
           </div>
         )}
 
-        <div className="space-y-3">
+        <div className="panel tone-peacock space-y-4">
+          <p className="eyebrow tone-peacock" aria-hidden="true"><b>02</b>Layers</p>
           <div>
-            <p className="text-sm font-medium" id="base-h">Base map</p>
-            <div role="group" aria-labelledby="base-h" aria-describedby="base-hint" className="mt-1 flex flex-wrap gap-2">
+            <p className="text-sm font-semibold" id="base-h">Base map</p>
+            <div role="group" aria-labelledby="base-h" aria-describedby="base-hint" className="chip-row mt-2 flex flex-wrap gap-2.5">
               {([["monthly", "Monthly imagery"], ["satellite", "2025 mosaic"], ["map", "Streets"], ["none", "No basemap"]] as const).map(([v, label]) => (
-                <button key={v} type="button" aria-pressed={basemap === v} onClick={() => setBasemap(v)} data-testid={`base-${v}`} className={`tap rounded-full border px-4 text-sm ${basemap === v ? "border-accent bg-surface-2" : "border-border"}`}>
+                <button key={v} type="button" aria-pressed={basemap === v} onClick={() => setBasemap(v)} data-testid={`base-${v}`} className="chip">
                   {label}
                 </button>
               ))}
             </div>
-            <p id="base-hint" className="mt-1 text-sm text-muted">
+            <p id="base-hint" className="mt-3 text-sm text-muted">
               {basemap === "monthly"
                 ? "One Sentinel-2 overpass per month. Clouds remain visible. Monthly water estimates may use another acquisition. Contains modified Copernicus Sentinel data."
                 : basemap === "satellite"
@@ -377,33 +390,34 @@ export function MapExplorer({ archive, places }: { archive: SceneArchive; places
         </div>
 
         {mode === "time" ? (
-          <section aria-labelledby="sel-h" data-testid="readout">
-            <h2 id="sel-h" className="font-serif text-xl font-semibold">{formatMonth(month)}</h2>
-            <table className="num mt-2 w-full text-left text-sm">
+          <section aria-labelledby="sel-h" data-testid="readout" className="panel tone-sun">
+            <p className="eyebrow tone-sun mb-2" aria-hidden="true"><b>03</b>Water readout</p>
+            <h2 id="sel-h" className="font-serif text-3xl font-extrabold italic leading-none tracking-tight">{formatMonth(month)}</h2>
+            <table className="num mt-3 w-full text-left text-sm">
               <caption className="sr-only">Open-water area of each lake in {formatMonth(month)}</caption>
               <thead>
-                <tr className="text-muted">
-                  <th scope="col" className="py-1 pr-2 font-medium">Lake</th>
-                  <th scope="col" className="py-1 pr-2 font-medium">Water area</th>
-                  <th scope="col" className="py-1 font-medium">Source</th>
+                <tr className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted">
+                  <th scope="col" className="py-1 pr-2 font-semibold">Lake</th>
+                  <th scope="col" className="py-1 pr-2 font-semibold">Water area</th>
+                  <th scope="col" className="py-1 font-semibold">Source</th>
                 </tr>
               </thead>
               <tbody>
                 {sel.map(({ lake, row }) => (
                   <Fragment key={lake.id}>
                     <tr
-                      className={`border-t border-border align-top transition-colors ${hoverLake === lake.id ? "bg-surface-2" : ""}`}
+                      className={`border-t-2 border-dashed border-border align-top transition-colors ${hoverLake === lake.id ? "bg-surface-2" : ""}`}
                       onMouseEnter={() => setHoverLake(lake.id)}
                       onMouseLeave={() => setHoverLake(null)}
                       onFocus={() => setHoverLake(lake.id)}
                       onBlur={() => setHoverLake(null)}
                     >
-                      <th scope="row" className="py-2 pr-2 font-normal">
-                        <Link className="underline decoration-border underline-offset-4 hover:decoration-fg" href={`/lakes/${lake.id}/`}>{lake.name.replace(" (Halasuru Kere)", "")}</Link>
+                      <th scope="row" className="py-2 pr-2 font-semibold">
+                        <Link className="underline decoration-hot decoration-2 underline-offset-4 hover:decoration-wavy" href={`/lakes/${lake.id}/`}>{lake.name.replace(" (Halasuru Kere)", "")}</Link>
                       </th>
                       {hasExtent(row) ? (
                         <>
-                          <td className="py-2 pr-2"><AnimatedNumber value={row.area_ha ?? 0} /> ha <span className="text-muted">± {fmtHa(row.unc_ha)}</span></td>
+                          <td className="py-2 pr-2 font-mono"><span className="text-base font-bold"><AnimatedNumber value={row.area_ha ?? 0} /></span> ha <span className="text-muted">± {fmtHa(row.unc_ha)}</span></td>
                           <td className="py-2"><SourceMark source={row.source} label={false} /></td>
                         </>
                       ) : (
@@ -420,7 +434,7 @@ export function MapExplorer({ archive, places }: { archive: SceneArchive; places
               </tbody>
             </table>
             {missing > 0 && missing < lakes.length ? (
-              <p className="mt-2 rounded-md border border-border p-2 text-sm text-muted">Partial data: {missing} of {lakes.length} lakes have no usable scene this month.</p>
+              <p className="mt-2 rounded-lg border-2 border-dashed border-zest p-2 text-sm text-muted">Partial data: {missing} of {lakes.length} lakes have no usable scene this month.</p>
             ) : null}
             <p className="mt-3 text-sm text-muted">
               Only open water is counted. Dry lakebed, and water hidden under floating plants, is not.
@@ -430,21 +444,22 @@ export function MapExplorer({ archive, places }: { archive: SceneArchive; places
         ) : null}
 
         {mode === "time" && moments.length > 0 ? (
-          <section aria-labelledby="moments-h" data-testid="moments">
-            <h2 id="moments-h" className="font-serif text-xl font-semibold">Jump to a reported event</h2>
+          <section aria-labelledby="moments-h" data-testid="moments" className="panel tone-zest">
+            <p className="eyebrow tone-zest mb-2" aria-hidden="true"><b>04</b>From the news</p>
+            <h2 id="moments-h" className="font-serif text-2xl font-extrabold leading-tight tracking-tight">Jump to a reported event</h2>
             <p className="mt-1 text-sm text-muted">
               Events from news reports that the satellite record also shows. Each button opens the month with the
               lowest or highest water inside the reported window.
             </p>
-            <ul className="mt-3 flex flex-wrap gap-2">
+            <ul className="chip-row mt-3 flex flex-wrap gap-2.5">
               {moments.map((m) => (
                 <li key={m.id}>
                   <button
                     type="button"
                     onClick={() => { setPlaying(false); setFocus(m.lake); setIdx(Math.max(0, months.indexOf(m.month))); }}
-                    className="tap rounded-full border border-border px-3 text-left text-sm hover:bg-surface-2"
+                    className="chip chip-square justify-start text-left"
                   >
-                    {m.label} <span className="text-muted">({formatMonth(m.month)}{m.outcome === "partial" ? ", partly matched" : ""})</span>
+                    <span>{m.label} <span className="font-mono text-xs text-muted">({formatMonth(m.month)}{m.outcome === "partial" ? ", partly matched" : ""})</span></span>
                   </button>
                 </li>
               ))}
@@ -453,14 +468,15 @@ export function MapExplorer({ archive, places }: { archive: SceneArchive; places
         ) : null}
 
         {ghost ? (
-          <section aria-labelledby="ghost-h">
-            <h2 id="ghost-h" className="font-serif text-xl font-semibold">Lost lakes</h2>
+          <section aria-labelledby="ghost-h" className="panel tone-lilac">
+            <p className="eyebrow tone-hot mb-2" aria-hidden="true"><b>05</b>Built over</p>
+            <h2 id="ghost-h" className="font-serif text-2xl font-extrabold italic leading-tight tracking-tight">Lost lakes</h2>
             <p className="mt-1 text-sm text-muted">
               Approximate points from a Wikipedia table (CC BY-SA); the table is not exhaustive and no
               outlines are implied. WorldCover shows the share of built-up land within 300 m.
             </p>
             {ghostSel ? (
-              <div className="mt-3 rounded-lg border border-ghost p-3 text-sm" role="status">
+              <div className="mt-3 border-l-4 border-ghost bg-surface-2 py-2 pl-3 pr-2 text-sm" role="status">
                 <p className="font-medium">{ghostSel.name}</p>
                 <p>{ghostSel.occupied_today_by ?? "Use today not stated."}</p>
                 {typeof ghostSel.worldcover_2021_builtup_frac === "number" ? (
@@ -473,7 +489,7 @@ export function MapExplorer({ archive, places }: { archive: SceneArchive; places
             <ul className="mt-3 grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-1" aria-label="Lost lakes list">
               {ghostList.map((g) => (
                 <li key={g.properties.name}>
-                  <button type="button" className="tap w-full rounded-md border border-border px-3 py-1 text-left text-sm hover:bg-surface-2" onClick={() => { setGhostSel(g.properties); setFlyTo({ center: g.geometry.coordinates, zoom: 15, key: Date.now() }); }}>
+                  <button type="button" className="tap w-full rounded-lg border-2 border-dashed border-border px-3 py-1 text-left text-sm font-medium hover:border-solid hover:border-ghost hover:bg-surface-2" onClick={() => { setGhostSel(g.properties); setFlyTo({ center: g.geometry.coordinates, zoom: 15, key: Date.now() }); }}>
                     {g.properties.name}
                   </button>
                 </li>
@@ -482,9 +498,9 @@ export function MapExplorer({ archive, places }: { archive: SceneArchive; places
           </section>
         ) : null}
 
-        <p className="text-sm text-muted">
+        <p className="rounded-xl border-2 border-dashed border-border bg-surface p-3 text-sm text-muted">
           Want the numbers behind a lake? See its page for charts, rainfall, flagged events and the
-          health index, or read <Link className="underline" href="/methodology/">how it works and what failed validation</Link>.
+          health index, or read <Link className="font-semibold text-fg underline decoration-sun decoration-2 underline-offset-4" href="/methodology/">how it works and what failed validation</Link>.
         </p>
       </aside>
     </div>

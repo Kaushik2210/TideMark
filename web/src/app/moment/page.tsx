@@ -12,9 +12,10 @@ export default function MomentPage() {
   const series = Object.fromEntries(lakes.map((l) => [l.id, getSeries(l.id)]));
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-10 sm:px-6">
-      <header className="space-y-2">
-        <h1 className="font-serif text-4xl font-semibold">The lakes in your month</h1>
-        <p className="max-w-2xl text-muted">
+      <header className="page-hero space-y-4">
+        <p><span className="stamp">Any month since 2016</span></p>
+        <h1 className="font-serif">The lakes in <em>your month</em></h1>
+        <p className="lede">
           Pick a month, a birthday month or the month you moved here, and see each lake as the satellite record has it. Figures are estimates
           with an uncertainty; a month without a usable scene says so instead of guessing.
         </p>

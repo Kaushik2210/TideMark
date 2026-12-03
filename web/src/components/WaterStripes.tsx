@@ -153,7 +153,7 @@ export function WaterStripes({ lakes, series }: { lakes: LakeIndex[]; series: Re
   return (
     <div className="space-y-3" data-testid="stripes">
       <div className="flex flex-wrap items-center gap-3">
-        <button type="button" onClick={download} disabled={busy} className="tap rounded-md border border-border bg-surface px-4 text-sm font-medium hover:bg-surface-2">
+        <button type="button" onClick={download} disabled={busy} className="chip chip-square">
           {busy ? "Preparing…" : "Save as image (PNG)"}
         </button>
         <ShareButton title="Tidemark water stripes" text="Bengaluru's lakes month by month since 2016: orange is drier than usual for the time of year, blue is wetter (satellite estimates, not official)." url={undefined} />
@@ -165,7 +165,7 @@ export function WaterStripes({ lakes, series }: { lakes: LakeIndex[]; series: Re
         aria-label="Water stripes: each stripe is a month. Use the arrow keys to move between months and lakes; hold Shift to jump a year."
         aria-describedby={`${uid}-r`}
         onKeyDown={onKey}
-        className="overflow-x-auto rounded-xl border border-border bg-surface p-3"
+        className="panel overflow-x-auto p-3"
       >
         <div className="flex min-w-[560px] gap-3">
           <ul className="flex flex-col text-sm text-muted" style={{ gap: GAP * SC }} aria-hidden="true">

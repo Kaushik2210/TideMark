@@ -20,7 +20,7 @@ export function RainResponseChart({ data, lake }: { data: RainResponse; lake: st
         <p className="font-medium">{headline}</p>
         <p className="mt-1 max-w-3xl text-sm text-muted">{detail}</p>
       </figcaption>
-      <div tabIndex={0} role="group" aria-label="Chart (scrolls sideways on small screens)" className="overflow-x-auto rounded-xl border border-border bg-surface p-2">
+      <div tabIndex={0} role="group" aria-label="Chart (scrolls sideways on small screens)" className="panel overflow-x-auto p-2">
         <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[520px]" role="img" aria-label={`Correlation between regional rain and ${lake}'s water area at lags of 0 to 3 months, each with a 95% interval. ${headline}`}>
           {ticks.map((t) => (
             <g key={t}>
@@ -52,7 +52,7 @@ export function RainResponseChart({ data, lake }: { data: RainResponse; lake: st
         Dot = rank correlation; bar = 95% interval. A filled dot means the interval excludes zero (a clear link); a hollow dot
         means it does not. Left of zero: wetter-than-usual months are followed by <em>less</em> water; right of zero: more.
       </p>
-      <details className="max-w-2xl rounded-md border border-border bg-surface px-4 py-3 text-sm">
+      <details className="note max-w-2xl text-sm">
         <summary className="tap cursor-pointer py-2 font-medium">View the numbers</summary>
         <table className="num mt-2 w-full text-left">
           <caption className="sr-only">Correlation between regional rain and water area by lag, with 95% interval</caption>
@@ -78,7 +78,7 @@ export function RainResponseChart({ data, lake }: { data: RainResponse; lake: st
           </tbody>
         </table>
       </details>
-      <details className="max-w-3xl rounded-md border border-border bg-surface px-4 py-3 text-sm">
+      <details className="note max-w-3xl text-sm">
         <summary className="tap cursor-pointer py-2 font-medium">How this was worked out, and what it cannot say</summary>
         <p className="mt-2 text-muted">
           Both rain and water area are turned into seasonal anomalies (each month minus that lake&apos;s usual for the calendar

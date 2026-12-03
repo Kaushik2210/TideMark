@@ -24,7 +24,7 @@ function MonthSelect({ id, label, value, months, rows, archive, onChange }: { ar
   return (
     <div className="flex-1">
       <label htmlFor={id} className="block text-sm text-muted">{label}</label>
-      <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className="tap w-full rounded-md border border-border bg-surface px-3 text-base">
+      <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className="field">
         {[...months].reverse().map((m) => {
           const r = by.get(m);
           const ok = hasExtent(r);
@@ -70,10 +70,10 @@ export function CompareView({ archive, lake, rows, months, a, b, onA, onB, basem
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <MonthSelect archive={basemap === "monthly" || places ? archive : undefined} id="cmp-a" label="Before" value={a} months={months} rows={rows} onChange={onA} />
         <MonthSelect archive={basemap === "monthly" || places ? archive : undefined} id="cmp-b" label="After" value={b} months={months} rows={rows} onChange={onB} />
-        {have.length > 0 && <button type="button" onClick={preset} className="tap rounded-md border border-border px-3 text-sm">Largest vs smallest</button>}
+        {have.length > 0 && <button type="button" onClick={preset} className="chip chip-square">Largest vs smallest</button>}
       </div>
 
-      <div className="relative h-[52dvh] min-h-72 overflow-hidden rounded-xl border border-border" data-testid="compare">
+      <div className="frame h-[52dvh] min-h-72" data-testid="compare">
         <LakeMap {...mapProps} month={a} className="absolute inset-0" ariaLabel={`Map of ${lake.name} water extent, before date ${formatMonth(a)}`} />
         <div className="absolute inset-0" style={{ clipPath: `inset(0 0 0 ${pos}%)` }}>
           <LakeMap {...mapProps} month={b} className="absolute inset-0" ariaLabel={`Map of ${lake.name} water extent, after date ${formatMonth(b)}`} />
@@ -108,7 +108,7 @@ export function CompareView({ archive, lake, rows, months, a, b, onA, onB, basem
         </p>
       </div>}
       {ra && rb && ra.source !== rb.source ? (
-        <p className="rounded-md border border-radar p-3 text-sm">
+        <p className="note text-sm [--tone:var(--radar)]">
           These two months come from different sensors ({ra.source} vs {rb.source}). Radar and optical
           define water differently, so part of the difference can be a measurement artifact.
         </p>

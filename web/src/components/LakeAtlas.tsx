@@ -8,7 +8,7 @@ import type { CityLake, LakeCustodian, LakeIndex } from "@/lib/types";
 type Inventory = "mapped" | "custodians";
 
 const PAGE_SIZE = 24;
-const control = "tap w-full rounded-md border border-border bg-bg px-3 text-base";
+const control = "field";
 
 interface AtlasEntry {
   id: string;
@@ -54,7 +54,7 @@ export function LakeAtlas({ places, monitored, custodians }: {
   });
 
   return (
-    <section id="atlas" aria-labelledby="atlas-title" className="space-y-4 rounded-xl border border-border bg-surface p-4 sm:p-6">
+    <section id="atlas" aria-labelledby="atlas-title" className="panel tone-peacock space-y-4 p-4 sm:p-6">
       <div>
         <h2 id="atlas-title" className="font-serif text-2xl font-semibold">Bengaluru lake atlas</h2>
         <p className="mt-1 text-sm text-muted">
@@ -108,7 +108,7 @@ export function LakeAtlas({ places, monitored, custodians }: {
         </ul>
       )}
       {matches.length > PAGE_SIZE && (
-        <button className="tap rounded-md border border-border px-4 text-sm font-medium hover:bg-surface-2"
+        <button className="chip chip-square"
           aria-disabled={matches.length <= limit} type="button" onClick={() => setLimit(Math.min(limit + PAGE_SIZE, matches.length))}>
           {matches.length > limit ? "Show more lakes" : "All results shown"}
         </button>

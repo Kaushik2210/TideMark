@@ -85,13 +85,13 @@ export function MomentPicker({ lakes, series }: { lakes: L[]; series: Record<str
       <div className="flex flex-wrap items-end gap-3">
         <div>
           <label htmlFor="mo-m" className="block text-sm text-muted">Month</label>
-          <select id="mo-m" value={mo} onChange={(e) => choose(`${y}-${String(e.target.value).padStart(2, "0")}`)} className="tap rounded-md border border-border bg-surface px-3 text-base">
+          <select id="mo-m" value={mo} onChange={(e) => choose(`${y}-${String(e.target.value).padStart(2, "0")}`)} className="field field-inline mt-1">
             {MONTHS.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
           </select>
         </div>
         <div>
           <label htmlFor="mo-y" className="block text-sm text-muted">Year</label>
-          <select id="mo-y" value={y} onChange={(e) => choose(`${e.target.value}-${String(mo).padStart(2, "0")}`)} className="tap rounded-md border border-border bg-surface px-3 text-base">
+          <select id="mo-y" value={y} onChange={(e) => choose(`${e.target.value}-${String(mo).padStart(2, "0")}`)} className="field field-inline mt-1">
             {years.map((v) => <option key={v}>{v}</option>)}
           </select>
         </div>
@@ -111,7 +111,7 @@ export function MomentPicker({ lakes, series }: { lakes: L[]; series: Record<str
           const u = r && now ? Math.hypot(r.unc_ha ?? 0, now.unc_ha ?? 0) : 0;
           const diff = hasExtent(r) && hasExtent(now) ? (now.area_ha ?? 0) - (r.area_ha ?? 0) : null;
           return (
-            <li key={l.id} className="space-y-3 rounded-lg border border-border bg-surface p-4" data-testid="moment-card">
+            <li key={l.id} className="panel space-y-3" data-testid="moment-card">
               <h2 className="font-serif text-xl font-semibold">
                 <Link className="underline-offset-4 hover:underline" href={`/lakes/${l.id}/`}>{l.name}</Link>
               </h2>
