@@ -43,7 +43,7 @@ export function StoryScroller({ chapters, lakes, series }: { chapters: Chapter[]
 
   return (
     <div className="mx-auto grid max-w-[1400px] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-      <div className="sticky top-14 z-10 h-[42dvh] border-b border-border lg:h-[calc(100dvh-3.5rem)] lg:border-b-0 lg:border-r">
+      <div className="sticky top-[var(--header-h)] z-10 h-[42dvh] border-b-2 border-fg bg-surface lg:h-[calc(100dvh-var(--header-h))] lg:border-b-0 lg:border-r-2">
         <LakeMap
           month={cur.month}
           lakes={lakes}
@@ -55,10 +55,10 @@ export function StoryScroller({ chapters, lakes, series }: { chapters: Chapter[]
           ariaLabel={`Map of the lakes in ${formatMonth(cur.month)}, following the story`}
           className="absolute inset-0"
         />
-        <div aria-hidden="true" className="pointer-events-none absolute left-3 top-3 rounded-md bg-surface/90 px-3 py-1.5">
-          <p className="num font-serif text-2xl font-semibold" data-testid="story-month">{formatMonth(cur.month)}</p>
+        <div aria-hidden="true" className="pointer-events-none absolute left-3 top-3 -rotate-1 rounded-xl border-2 border-fg bg-surface px-3 py-1.5 shadow-[4px_4px_0_var(--sun)]">
+          <p className="num font-serif text-2xl font-extrabold italic" data-testid="story-month">{formatMonth(cur.month)}</p>
         </div>
-        <div aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 rounded-md bg-surface/90 px-3 py-1.5 text-xs text-muted">
+        <div aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 rounded-lg border-2 border-fg bg-surface px-3 py-1.5 font-mono text-xs uppercase tracking-[0.12em] text-muted">
           Chapter {active + 1} of {chapters.length}
         </div>
       </div>
@@ -71,10 +71,11 @@ export function StoryScroller({ chapters, lakes, series }: { chapters: Chapter[]
             ref={(el) => { refs.current[i] = el; }}
             aria-labelledby={`${c.id}-h`}
             data-chapter={i}
-            className={`flex min-h-[70dvh] flex-col justify-center border-l-4 py-12 pl-5 transition-colors duration-500 motion-reduce:transition-none ${i === active ? "border-accent" : "border-transparent"}`}
+            className="flex min-h-[70dvh] flex-col justify-center py-12"
           >
-            <p className="text-sm font-medium uppercase tracking-wide text-accent">{c.kicker}</p>
-            <h2 id={`${c.id}-h`} className="mt-1 font-serif text-3xl font-semibold leading-tight">{c.title}</h2>
+            <div className={`panel p-5 transition-[box-shadow,translate] duration-500 motion-reduce:transition-none sm:p-6 ${i === active ? "-translate-y-1" : "shadow-none"}`}>
+            <p className="eyebrow"><b>{String(i + 1).padStart(2, "0")}</b>{c.kicker}</p>
+            <h2 id={`${c.id}-h`} className="mt-3 font-serif text-3xl font-semibold leading-tight">{c.title}</h2>
             <div className="mt-4 max-w-xl space-y-3 text-[1.0625rem] leading-relaxed">
               {c.body.map((p) => <p key={p}>{p}</p>)}
             </div>
@@ -87,12 +88,13 @@ export function StoryScroller({ chapters, lakes, series }: { chapters: Chapter[]
               ))}
             </div>
             {i === chapters.length - 1 ? (
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/" className="tap inline-flex items-center rounded-md bg-accent px-5 font-medium text-bg">Explore the map</Link>
-                <Link href="/lakes/" className="tap inline-flex items-center rounded-md border border-border px-5 font-medium hover:bg-surface-2">Compare the lakes</Link>
-                <Link href="/contribute/" className="tap inline-flex items-center rounded-md border border-border px-5 font-medium hover:bg-surface-2">Help test it</Link>
+              <div className="chip-row mt-8 flex flex-wrap gap-3">
+                <Link href="/" className="chip chip-square chip-primary">Explore the map</Link>
+                <Link href="/lakes/" className="chip chip-square">Compare the lakes</Link>
+                <Link href="/contribute/" className="chip chip-square">Help test it</Link>
               </div>
             ) : null}
+            </div>
           </section>
         ))}
       </div>

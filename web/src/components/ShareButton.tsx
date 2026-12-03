@@ -41,7 +41,7 @@ export function ShareButton({ title, text, url, label = "Share", className }: Pr
       <button
         type="button"
         onClick={share}
-        className={className ?? "tap inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 text-sm font-medium hover:bg-surface-2"}
+        className={className ?? "chip chip-square tone-peacock"}
       >
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <circle cx="12" cy="3.5" r="2" />
@@ -60,7 +60,7 @@ export function ShareButton({ title, text, url, label = "Share", className }: Pr
           value={target()}
           aria-label="Link to copy"
           onFocus={(e) => e.currentTarget.select()}
-          className="tap w-64 max-w-full rounded-md border border-border bg-surface px-2 text-sm"
+          className="field field-inline w-64 max-w-full text-sm"
         />
       ) : null}
     </span>

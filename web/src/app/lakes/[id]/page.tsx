@@ -67,13 +67,14 @@ export default async function LakePage({ params }: { params: Params }) {
 
   return (
     <div className="mx-auto max-w-5xl space-y-12 px-4 py-10 sm:px-6">
-      <header className="space-y-3">
-        <nav aria-label="Breadcrumb" className="text-sm text-muted">
+      <header className="page-hero space-y-5">
+        <nav aria-label="Breadcrumb" className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
           <Link className="underline" href="/lakes/">Lakes</Link> / {name}
         </nav>
-        <h1 className="font-serif text-4xl font-semibold">{lake.name}</h1>
-        {lake.name_kn ? <p lang="kn" className="text-muted">{lake.name_kn}</p> : null}
-        <dl className="num grid grid-cols-2 gap-4 pt-2 text-sm sm:grid-cols-4">
+        <p className="flex flex-wrap gap-3"><span className="stamp">Monitored lake · Sentinel-1 &amp; 2</span><span className="stamp stamp-alt">Research estimate</span></p>
+        <h1 className="font-serif">{lake.name}</h1>
+        {lake.name_kn ? <p lang="kn" className="text-2xl font-bold text-accent">{lake.name_kn}</p> : null}
+        <dl className="stats num grid grid-cols-2 gap-x-5 gap-y-6 pt-2 text-sm sm:grid-cols-4">
           <div>
             <dt className="text-muted">Latest open water</dt>
             <dd className="text-2xl font-semibold">{latest?.area_ha != null ? <CountUp value={latest.area_ha} decimals={1} /> : "n/a"} ha</dd>
@@ -95,7 +96,7 @@ export default async function LakePage({ params }: { params: Params }) {
             <dd className="text-muted">monthly</dd>
           </div>
         </dl>
-        <p className="max-w-3xl rounded-md border border-border bg-surface p-3 text-sm text-muted">
+        <p className="note max-w-3xl text-sm text-muted">
           Estimates from Sentinel satellite data, not an official assessment. The area counts{" "}
           <strong className="text-fg">open water only</strong>: it excludes dry lakebed and water covered by floating plants.
         </p>
@@ -108,14 +109,14 @@ export default async function LakePage({ params }: { params: Params }) {
               lowCoverage: health.low_coverage,
             }}
           />
-          <a className="tap inline-flex items-center rounded-md border border-border bg-surface px-4 text-sm font-medium hover:bg-surface-2" href={withBase(`/downloads/${id}_monthly.csv`)} download>
+          <a className="chip chip-square tone-hot" href={withBase(`/downloads/${id}_monthly.csv`)} download>
             Download monthly data (CSV)
           </a>
           <ShareButton title={name + " | Tidemark"} text={name + ": " + (latest?.area_ha?.toFixed(1) ?? "n/a") + " ha of open water in " + (latest ? formatMonth(latest.month) : "") + ", from Sentinel satellite data (research estimate, not official)."} />
         </div>
-        <nav aria-label="On this page" className="flex flex-wrap gap-x-5 gap-y-1 border-t border-border pt-3 text-sm">
+        <nav aria-label="On this page" className="chip-row flex flex-wrap gap-2.5 pt-2">
           {[["#health-h", "Health index"], ["#extent-h", "Water area"], ["#tn-h", "Then and now"], ["#tl-h", "Time-lapse"], ["#landscape-h", "3D landscape"], ["#rain-h", "Rain response"], ["#bloom-h", "Bloom indicators"], ["#events-h", "Flagged events"], ["#val-h", "Validation"], ["#citizen-h", "Photos"]].map(([href, label]) => (
-            <a key={href} href={href} className="tap inline-flex items-center text-muted underline-offset-4 hover:text-fg hover:underline">{label}</a>
+            <a key={href} href={href} className="chip px-3.5 text-[0.8rem]">{label}</a>
           ))}
         </nav>
       </header>

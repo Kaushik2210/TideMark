@@ -340,7 +340,7 @@ export default function SeasonalScene({ rows, name }: { rows: Row[]; name: strin
         aria-labelledby={`${uid}-t`}
         aria-describedby={`${uid}-r`}
         onKeyDown={onKeyDown}
-        className="relative overflow-hidden rounded-xl border border-border bg-surface"
+        className="frame"
       >
         <div ref={host} className="h-[340px] w-full sm:h-[460px]" />
         {status !== "ready" ? (
@@ -353,14 +353,14 @@ export default function SeasonalScene({ rows, name }: { rows: Row[]; name: strin
       <p id={`${uid}-r`} aria-live="polite" className="num min-h-6 text-sm">{readout}</p>
 
       {status === "ready" ? (
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Camera view">
+        <div className="chip-row flex flex-wrap items-center gap-2.5" role="group" aria-label="Camera view">
           {([["angle", "Angled"], ["front", "Front (seasons)"], ["top", "Top (years)"]] as const).map(([v, label]) => (
             <button
               key={v}
               type="button"
               aria-pressed={view === v}
               onClick={() => { setView(v); api.current?.view(v); }}
-              className={`tap rounded-full border px-4 text-sm ${view === v ? "border-accent bg-surface-2" : "border-border text-muted hover:text-fg"}`}
+              className="chip"
             >
               {label}
             </button>

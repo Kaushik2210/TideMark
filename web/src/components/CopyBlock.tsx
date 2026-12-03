@@ -17,11 +17,11 @@ export function CopyBlock({ label, text }: { label: string; text: string }) {
     <div className="space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="font-medium">{label}</h3>
-        <button type="button" onClick={copy} className="tap rounded-md border border-border bg-surface px-4 text-sm font-medium hover:bg-surface-2">
+        <button type="button" onClick={copy} className="chip chip-square">
           Copy {label}
         </button>
       </div>
-      <pre tabIndex={0} aria-label={label} className="overflow-x-auto whitespace-pre-wrap rounded-md border border-border bg-surface p-3 text-sm">{text}</pre>
+      <pre tabIndex={0} aria-label={label} className="note overflow-x-auto whitespace-pre-wrap font-mono text-sm">{text}</pre>
       <p role="status" className="text-sm text-muted">{msg}</p>
     </div>
   );

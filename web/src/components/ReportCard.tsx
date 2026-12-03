@@ -108,7 +108,7 @@ export function ReportCard({ data }: { data: ReportCardData }) {
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <button type="button" onClick={download} disabled={busy} data-testid="report-card" className="tap rounded-md border border-border bg-surface px-4 text-sm font-medium">
+      <button type="button" onClick={download} disabled={busy} data-testid="report-card" className="chip chip-square tone-sun">
         {busy ? "Preparing…" : "Download report card (PNG)"}
       </button>
       {error ? <span role="alert" className="text-sm text-danger">The card could not be created in this browser.</span> : null}

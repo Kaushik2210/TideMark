@@ -43,7 +43,7 @@ export function CitizenPhotos({ lakeId, lakeName }: { lakeId: string; lakeName: 
     }
   }
 
-  const field = "w-full rounded-md border border-border bg-surface px-3 py-2 text-base text-fg";
+  const field = "field py-2";
   const err = (k: keyof Errors) =>
     errors[k] ? <p id={`${uid}-${k}-err`} role="alert" className="mt-1 text-sm text-danger">{errors[k]}</p> : null;
   const aria = (k: keyof Errors) => ({ "aria-invalid": errors[k] ? true : undefined, "aria-describedby": errors[k] ? `${uid}-${k}-err` : undefined });
@@ -66,7 +66,7 @@ export function CitizenPhotos({ lakeId, lakeName }: { lakeId: string; lakeName: 
       ) : (
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {photos.map((p) => (
-            <li key={p.id} className="overflow-hidden rounded-md border border-border bg-surface">
+            <li key={p.id} className="frame">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={publicPhotoUrl(p.public_path)} alt={p.caption} loading="lazy" className="aspect-[4/3] w-full object-cover" />
               <p className="p-2 text-sm"><span className="num text-muted">{p.taken_on}</span> · {p.caption}</p>
@@ -76,12 +76,12 @@ export function CitizenPhotos({ lakeId, lakeName }: { lakeId: string; lakeName: 
       )}
 
       {!UPLOADS_ENABLED ? (
-        <p className="max-w-3xl rounded-md border border-border bg-surface p-3 text-sm text-muted" data-testid="uploads-disabled">
+        <p className="note max-w-3xl text-sm text-muted" data-testid="uploads-disabled">
           Photo uploads are not switched on for this deployment (no Supabase project is configured). The code and
           database rules are in the repository.
         </p>
       ) : state === "done" ? (
-        <p role="status" className="max-w-3xl rounded-md border border-border bg-surface p-3 text-sm" data-testid="upload-done">
+        <p role="status" className="note max-w-3xl text-sm" data-testid="upload-done">
           Thank you. Your photo was received and is waiting for review. It will not appear on the site unless a
           moderator approves it.
         </p>
@@ -118,7 +118,7 @@ export function CitizenPhotos({ lakeId, lakeName }: { lakeId: string; lakeName: 
             </label>
             {err("consent")}
           </div>
-          <button type="submit" disabled={state === "sending"} className="tap rounded-md bg-accent px-5 font-medium text-bg disabled:opacity-60">
+          <button type="submit" disabled={state === "sending"} className="chip chip-square chip-primary">
             {state === "sending" ? "Sending…" : "Send for review"}
           </button>
           {state === "failed" ? <p role="alert" className="text-sm text-danger">{message}</p> : null}

@@ -152,7 +152,6 @@ export function LakesExplorer({ lakes, series }: { lakes: LakeIndex[]; series: R
       return t;
     });
 
-  const pill = (on: boolean) => `tap rounded-full border px-4 text-sm ${on ? "border-accent bg-surface-2" : "border-border text-muted hover:text-fg"}`;
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * yMax);
   const yearTicks = months.map((m, i) => ({ m, i })).filter(({ m, i }) => i >= start && m.endsWith("-01"));
   const readout = `${formatMonth(months[cur])}: ` + (visible
@@ -166,17 +165,17 @@ export function LakesExplorer({ lakes, series }: { lakes: LakeIndex[]; series: R
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <div role="group" aria-label="Measure" className="flex gap-2">
-            <button type="button" aria-pressed={metric === "ha"} onClick={() => setMetric("ha")} className={pill(metric === "ha")}>Hectares</button>
-            <button type="button" aria-pressed={metric === "pct"} onClick={() => setMetric("pct")} className={pill(metric === "pct")}>Share of outline</button>
+            <button type="button" aria-pressed={metric === "ha"} onClick={() => setMetric("ha")} className="chip">Hectares</button>
+            <button type="button" aria-pressed={metric === "pct"} onClick={() => setMetric("pct")} className="chip">Share of outline</button>
           </div>
           <div role="group" aria-label="Time range" className="flex gap-2">
             {([["all", "2016 on"], ["5y", "Last 5 years"], ["2y", "Last 2 years"]] as const).map(([v, label]) => (
-              <button key={v} type="button" aria-pressed={range === v} onClick={() => setRange(v)} className={pill(range === v)}>{label}</button>
+              <button key={v} type="button" aria-pressed={range === v} onClick={() => setRange(v)} className="chip">{label}</button>
             ))}
           </div>
         </div>
 
-        <div role="group" aria-label="Lakes shown" className="flex flex-wrap gap-2">
+        <div role="group" aria-label="Lakes shown" className="chip-row flex flex-wrap gap-2.5">
           {lakes.map((l, k) => (
             <button
               key={l.id}
@@ -185,7 +184,7 @@ export function LakesExplorer({ lakes, series }: { lakes: LakeIndex[]; series: R
               onClick={() => toggle(l.id)}
               onMouseEnter={() => setHover(l.id)}
               onMouseLeave={() => setHover(null)}
-              className={`${pill(shown.has(l.id))} inline-flex items-center gap-2`}
+              className="chip"
             >
               <svg width="30" height="10" aria-hidden="true">
                 <line x1="1" x2="29" y1="5" y2="5" stroke={STYLE[k].color} strokeWidth="2.4" strokeDasharray={STYLE[k].dash} strokeLinecap="round" opacity={shown.has(l.id) ? 1 : 0.35} />
@@ -201,7 +200,7 @@ export function LakesExplorer({ lakes, series }: { lakes: LakeIndex[]; series: R
           aria-label="Open water over time for the selected lakes. Use the left and right arrow keys to move through months; hold Shift to jump a year."
           aria-describedby={`${uid}-readout`}
           onKeyDown={onKey}
-          className="overflow-x-auto rounded-xl border border-border bg-surface p-2"
+          className="panel overflow-x-auto p-2"
         >
           <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[620px] touch-pan-y select-none" onPointerMove={scrub} onPointerDown={scrub} role="img" aria-label={`Line chart of ${metric === "ha" ? "open-water hectares" : "open water as a share of each lake's OpenStreetMap outline"} by month for ${visible.map(short).join(", ")}.`}>
             <defs>
@@ -241,7 +240,7 @@ export function LakesExplorer({ lakes, series }: { lakes: LakeIndex[]; series: R
           Gaps are months with no usable optical or radar scene. Hover or use the arrow keys to read a month.
         </p>
 
-        <details className="rounded-md border border-border bg-surface px-4 py-3 text-sm">
+        <details className="rounded-xl border-2 border-dashed border-border bg-surface px-4 py-3 text-sm">
           <summary className="tap cursor-pointer py-2 font-medium">View this chart as a table</summary>
           <div tabIndex={0} role="region" aria-label="Table (scrolls)" className="mt-2 max-h-96 overflow-auto rounded-md">
             <table className="num w-full text-left">
@@ -277,11 +276,11 @@ export function LakesExplorer({ lakes, series }: { lakes: LakeIndex[]; series: R
           <div role="group" aria-label="Sort lakes by" className="flex flex-wrap items-center gap-2">
             <span className="text-sm text-muted">Sort by</span>
             {([["name", "Name"], ["water", "Open water"], ["health", "Health index"], ["outline", "Outline size"]] as const).map(([v, label]) => (
-              <button key={v} type="button" aria-pressed={sort === v} onClick={() => changeSort(v)} className={pill(sort === v)}>{label}</button>
+              <button key={v} type="button" aria-pressed={sort === v} onClick={() => changeSort(v)} className="chip">{label}</button>
             ))}
           </div>
         </div>
-        <ul ref={list} className="grid gap-4 sm:grid-cols-3">
+        <ul ref={list} className="tone-cycle grid gap-5 sm:grid-cols-3">
           {ordered.map((l) => {
             const row = series[l.id]?.[cur];
             const k = lakes.indexOf(l);
@@ -292,7 +291,7 @@ export function LakesExplorer({ lakes, series }: { lakes: LakeIndex[]; series: R
                 onMouseLeave={() => setHover(null)}
                 onFocus={() => setHover(l.id)}
                 onBlur={() => setHover(null)}
-                className={`rounded-xl border bg-surface p-5 transition-colors ${hover === l.id ? "border-accent bg-surface-2" : "border-border"}`}
+                className={`panel p-5 transition-[background-color,translate] ${hover === l.id ? "-translate-y-1 bg-surface-2" : ""}`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>

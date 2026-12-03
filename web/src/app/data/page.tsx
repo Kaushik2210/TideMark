@@ -41,9 +41,10 @@ export default function DataPage() {
 }`;
   return (
     <div className="mx-auto max-w-4xl space-y-10 px-4 py-10 sm:px-6">
-      <header className="space-y-2">
-        <h1 className="font-serif text-4xl font-semibold">Data downloads</h1>
-        <p className="max-w-2xl text-muted">
+      <header className="page-hero space-y-4">
+        <p className="flex flex-wrap gap-3"><span className="stamp">Open data · CC BY 4.0</span><span className="stamp stamp-alt">Code · MIT</span></p>
+        <h1 className="font-serif">Data <em>downloads</em></h1>
+        <p className="lede">
           Everything on this site comes from these files. They are research outputs, unvalidated in the
           ways described on the <a className="underline" href={withBase("/methodology/")}>method page</a>.
         </p>
@@ -51,7 +52,7 @@ export default function DataPage() {
 
       <section aria-labelledby="files-h" className="space-y-3">
         <h2 id="files-h" className="font-serif text-2xl font-semibold">Files</h2>
-        <div className="overflow-x-auto rounded-md" tabIndex={0} role="region" aria-label="Table (scrolls sideways on small screens)">
+        <div className="panel overflow-x-auto p-3 sm:p-4" tabIndex={0} role="region" aria-label="Table (scrolls sideways on small screens)">
           <table className="w-full min-w-[32rem] text-left text-sm">
             <caption className="sr-only">Downloadable files and their licences</caption>
             <thead>

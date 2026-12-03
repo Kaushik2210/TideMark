@@ -79,7 +79,7 @@ export function ExtentChart({ rows, outlineHa, name }: { rows: Row[]; outlineHa:
   }, [rows, yMax]);
 
   return (
-    <figure className="space-y-2">
+    <figure className="panel space-y-2">
       <figcaption id={titleId} className="text-sm text-muted">
         Monthly open-water area of {name}, with a ±edge-uncertainty bar. Gaps are months with no usable
         optical or radar scene.
@@ -155,7 +155,7 @@ export function RainChart({ rows }: { rows: Row[] }) {
   const max = niceMax(Math.max(...rows.map((r) => r.rain_mm ?? 0)));
   const bw = Math.max(1.2, ((W - M.left - M.right) / n) * 0.8);
   return (
-    <figure className="space-y-1">
+    <figure className="panel space-y-1">
       <figcaption className="text-sm text-muted">
         Monthly rainfall (ERA5 reanalysis, about 28 km grid: regional rain, not what fell on the lake).
       </figcaption>
@@ -192,7 +192,7 @@ export function BloomChart({ rows }: { rows: Row[] }) {
   const { x, ih } = useScale(months, H);
   const y = (v: number) => M.top + ih - (Math.min(Math.max(v, 0), 0.8) / 0.8) * ih;
   return (
-    <figure className="space-y-2">
+    <figure className="panel space-y-2">
       <figcaption className="text-sm text-muted">
         Candidate chlorophyll proxy (median NDCI) on clean optical months. Filled points can be trusted
         more than hollow ones, which are hazy scenes that were excluded from every flag. Rings mark months
@@ -228,7 +228,7 @@ export function BloomChart({ rows }: { rows: Row[] }) {
 /** Screen-reader and keyboard friendly table alternative for the charts. */
 export function SeriesTable({ rows }: { rows: Row[] }) {
   return (
-    <details className="rounded-md border border-border bg-surface">
+    <details className="rounded-xl border-2 border-dashed border-border bg-surface">
       <summary className="tap cursor-pointer px-4 py-3 text-sm font-medium">View the monthly data as a table</summary>
       <div className="max-h-96 overflow-auto px-2 pb-3">
         <table className="num w-full min-w-[34rem] text-left text-sm">

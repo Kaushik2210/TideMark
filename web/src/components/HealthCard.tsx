@@ -34,7 +34,7 @@ export function HealthCard({ health, name }: { health: Health; name: string }) {
   const r = 52;
   const c = 2 * Math.PI * r;
   return (
-    <section aria-labelledby="health-h" className="rounded-xl border border-border bg-surface p-5 sm:p-6">
+    <section aria-labelledby="health-h" className="panel tone-hot p-5 sm:p-6">
       <h2 id="health-h" className="font-serif text-2xl font-semibold">
         Satellite health index <span className="text-base font-normal text-muted">(experimental)</span>
       </h2>
@@ -78,7 +78,7 @@ export function HealthCard({ health, name }: { health: Health; name: string }) {
         </ul>
       </div>
 
-      <details className="mt-5 rounded-md border border-border bg-bg">
+      <details className="mt-5 rounded-xl border-2 border-dashed border-border bg-bg">
         <summary className="tap cursor-pointer px-4 py-3 text-sm font-medium">How is this calculated?</summary>
         <div className="space-y-4 px-4 pb-4 text-sm">
           <p>

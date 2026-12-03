@@ -39,21 +39,22 @@ const WAYS = [
 export default function ContributePage() {
   return (
     <div className="mx-auto max-w-4xl space-y-12 px-4 py-10 sm:px-6">
-      <header className="space-y-3">
-        <h1 className="font-serif text-4xl font-semibold">Help test what the satellites show</h1>
-        <p className="max-w-2xl text-lg text-muted">
+      <header className="page-hero space-y-4">
+        <p className="flex flex-wrap gap-3"><span className="stamp">Reports · photos · corrections</span><span className="stamp stamp-alt">No expertise needed</span></p>
+        <h1 className="font-serif">Help test <em>what the satellites show</em></h1>
+        <p className="lede">
           Tidemark is only as trustworthy as the checks behind it. You do not need to be an expert: a dated,
           sourced report from a news article or an official order is enough to make the project better.
         </p>
       </header>
 
-      <Reveal as="ul" stagger className="grid gap-4 md:grid-cols-3">
+      <Reveal as="ul" stagger className="tone-cycle grid gap-5 md:grid-cols-3">
         {WAYS.map((w) => (
-          <li key={w.id} className="flex flex-col rounded-xl border border-border bg-surface p-5">
-            <h2 className="font-serif text-xl font-semibold">{w.title}</h2>
+          <li key={w.id} className="panel flex flex-col p-5">
+            <h2 className="font-serif text-2xl font-extrabold leading-tight">{w.title}</h2>
             <p className="mt-2 text-sm">{w.what}</p>
             <p className="mt-2 flex-1 text-sm text-muted">{w.why}</p>
-            <a href={w.href} className="tap mt-4 inline-flex items-center justify-center rounded-md bg-accent px-4 font-medium text-bg" rel="noopener">
+            <a href={w.href} className="chip chip-square chip-primary mt-4" rel="noopener">
               {w.cta}
             </a>
           </li>

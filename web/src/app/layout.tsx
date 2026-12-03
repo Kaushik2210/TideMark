@@ -1,10 +1,17 @@
 import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Fraunces, JetBrains_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getCityLakes, getLakes } from "@/lib/server-data";
 import { SITE_URL } from "@/lib/site";
+
+// Three faces, self-hosted at build time: a soft, wonky display serif for headlines, an
+// expressive grotesque for reading, and a mono for satellite telemetry (dates, coordinates, labels).
+const display = Fraunces({ subsets: ["latin"], axes: ["SOFT", "WONK", "opsz"], style: ["normal", "italic"], variable: "--font-display" });
+const text = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz", "wdth"], variable: "--font-text" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-code" });
 
 export const metadata: Metadata = {
   title: { default: "Tidemark: Bengaluru lakes from space", template: "%s | Tidemark" },
@@ -20,14 +27,14 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0b1220" },
-    { media: "(prefers-color-scheme: light)", color: "#f5f7fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0b26" },
+    { media: "(prefers-color-scheme: light)", color: "#fff1dc" },
   ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${display.variable} ${text.variable} ${mono.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

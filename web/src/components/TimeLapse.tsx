@@ -180,7 +180,7 @@ export function TimeLapse({ rows, bbox, lakeId, name }: { rows: Row[]; bbox: [nu
   const row = rows[idx];
   return (
     <div className="space-y-3" data-testid="timelapse">
-      <div className="relative overflow-hidden rounded-lg border border-border bg-surface">
+      <div className="frame">
         <canvas ref={canvas} width={W} height={H} role="img" aria-label={`${name} open-water outline for ${formatMonth(row.month)}`} className="block w-full" />
         {load === "idle" ? (
           <div className="absolute inset-0 grid place-items-center bg-surface/80 px-4 text-center text-sm text-muted">
@@ -189,17 +189,17 @@ export function TimeLapse({ rows, bbox, lakeId, name }: { rows: Row[]; bbox: [nu
         ) : null}
       </div>
       <div className="flex flex-wrap items-end gap-3">
-        <button type="button" onClick={play} disabled={saving} className="tap min-w-24 rounded-md bg-accent px-5 font-medium text-bg disabled:opacity-60">
+        <button type="button" onClick={play} disabled={saving} className="chip chip-square chip-primary min-w-24">
           {playing ? "Pause" : "Play"}
         </button>
         <div>
           <label htmlFor="tl-speed" className="block text-sm text-muted">Speed</label>
-          <select id="tl-speed" value={speed} onChange={(e) => setSpeed(e.target.value as keyof typeof SPEEDS)} className="tap rounded-md border border-border bg-surface px-3 text-base">
+          <select id="tl-speed" value={speed} onChange={(e) => setSpeed(e.target.value as keyof typeof SPEEDS)} className="field field-inline mt-1">
             {Object.keys(SPEEDS).map((s) => <option key={s}>{s}</option>)}
           </select>
         </div>
         {canRecord ? (
-          <button type="button" onClick={save} disabled={saving} className="tap rounded-md border border-border bg-surface px-4 text-sm font-medium hover:bg-surface-2 disabled:opacity-60">
+          <button type="button" onClick={save} disabled={saving} className="chip chip-square">
             {saving ? "Recording…" : "Save as video (WebM)"}
           </button>
         ) : null}

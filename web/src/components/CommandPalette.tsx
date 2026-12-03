@@ -94,7 +94,7 @@ export function CommandPalette({ lakes }: { lakes: PaletteLake[] }) {
       ref={dlg}
       aria-label="Jump to a page or lake"
       onClick={(e) => { if (e.target === dlg.current) close(); }}
-      className="m-auto mt-[12vh] w-[min(34rem,calc(100vw-2rem))] rounded-xl border border-border bg-surface p-0 text-fg shadow-2xl backdrop:bg-black/60"
+      className="m-auto mt-[12vh] w-[min(34rem,calc(100vw-2rem))] rounded-2xl border-2 border-fg bg-surface p-0 text-fg shadow-[8px_8px_0_var(--hot)] backdrop:bg-black/60"
       data-testid="palette"
     >
       <div className="border-b border-border p-3">
@@ -115,7 +115,7 @@ export function CommandPalette({ lakes }: { lakes: PaletteLake[] }) {
           aria-activedescendant={active ? `pal-${active.id}` : undefined}
           autoComplete="off"
           placeholder="Jump to a lake or page…"
-          className="tap w-full rounded-md border border-border bg-bg px-3 text-base"
+          className="field"
         />
       </div>
       <ul id="palette-list" role="listbox" aria-label="Results" className="max-h-[50vh] overflow-y-auto p-2">

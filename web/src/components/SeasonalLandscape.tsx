@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Row } from "@/lib/types";
 
 function Placeholder() {
-  return <div className="h-[340px] w-full animate-pulse rounded-xl border border-border bg-surface sm:h-[460px]" aria-hidden="true" />;
+  return <div className="frame h-[340px] w-full animate-pulse sm:h-[460px]" aria-hidden="true" />;
 }
 
 // three.js (~0.6 MB) is only fetched once this section is about to scroll into view.

@@ -26,21 +26,21 @@ export function TimeSlider({ months, idx, onIdx, lakes, series, playing, onToggl
   const frac = n > 1 ? idx / (n - 1) : 0;
   return (
     <div className="space-y-2" data-testid="time-slider">
-      <div className="flex items-center justify-between gap-2">
-        <p className="num font-serif text-2xl font-semibold" aria-live="polite" data-testid="month-label">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <p className="num whitespace-nowrap font-serif text-2xl font-extrabold italic tracking-tight sm:text-3xl" aria-live="polite" data-testid="month-label">
           {formatMonth(months[idx])}
         </p>
-        <div className="flex items-center gap-1">
-          <button type="button" className="tap rounded-md border border-border px-3 text-sm" onClick={() => onIdx(Math.max(0, idx - 1))} disabled={idx === 0} aria-label="Previous month">
-            ‹
+        <div className="chip-row flex items-center gap-2">
+          <button type="button" className="chip chip-square px-3" onClick={() => onIdx(Math.max(0, idx - 1))} disabled={idx === 0} aria-label="Previous month">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
-          <button type="button" className="tap rounded-md border border-border px-3 text-sm" onClick={() => onIdx(Math.min(n - 1, idx + 1))} disabled={idx === n - 1} aria-label="Next month">
-            ›
+          <button type="button" className="chip chip-square px-3" onClick={() => onIdx(Math.min(n - 1, idx + 1))} disabled={idx === n - 1} aria-label="Next month">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
-          <button type="button" className="tap rounded-md border border-border px-3 text-sm font-medium" onClick={onTogglePlay} aria-pressed={playing}>
+          <button type="button" className="chip chip-square" onClick={onTogglePlay} aria-pressed={playing}>
             {playing ? "Pause" : "Play"}
           </button>
-          <button type="button" className="tap rounded-md border border-border px-3 text-sm" onClick={() => onIdx(n - 1)} disabled={idx === n - 1}>
+          <button type="button" className="chip chip-square" onClick={() => onIdx(n - 1)} disabled={idx === n - 1}>
             Latest
           </button>
         </div>

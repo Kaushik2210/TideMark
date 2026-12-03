@@ -39,9 +39,10 @@ export default function MethodologyPage() {
   const v = getValidation();
   return (
     <div className="mx-auto max-w-5xl space-y-12 px-4 py-10 sm:px-6">
-      <header className="space-y-3">
-        <h1 className="font-serif text-4xl font-semibold">How this works, and what failed</h1>
-        <p className="max-w-3xl text-lg text-muted">
+      <header className="page-hero space-y-4">
+        <p className="flex flex-wrap gap-3"><span className="stamp">Method · validation</span><span className="stamp stamp-alt">Failures included</span></p>
+        <h1 className="font-serif">How this works, <em>and what failed</em></h1>
+        <p className="lede">
           Tidemark is a research project. It estimates how much open water each lake has every month
           and flags candidate signals. It is <strong className="text-fg">not an official assessment</strong>,
           not a legal boundary determination, and not a water-quality measurement.
@@ -49,7 +50,7 @@ export default function MethodologyPage() {
       </header>
 
       <Section id="status" title="What holds up, at a glance">
-        <div className="overflow-x-auto rounded-md" tabIndex={0} role="region" aria-label="Table (scrolls sideways on small screens)">
+        <div className="panel overflow-x-auto p-3 sm:p-4" tabIndex={0} role="region" aria-label="Table (scrolls sideways on small screens)">
           <table className="w-full min-w-[32rem] text-left text-sm">
             <caption className="sr-only">Validation status of each signal</caption>
             <thead>
