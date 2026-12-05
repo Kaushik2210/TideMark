@@ -16,8 +16,8 @@
    "follows_rain": 0.0
   },
   "rapid_change": {
-   "n": 7,
-   "follows_rain": 0.143
+   "n": 6,
+   "follows_rain": 0.167
   }
  }
 }

@@ -10,7 +10,7 @@
   "extent_heavy": 68.6
  },
  "components": {
-  "extent_stability": 74.4,
+  "extent_stability": 74.3,
   "bloom": 32.2,
   "encroachment": 100.0,
   "anomalies": 75.0
@@ -28,7 +28,7 @@
   ],
   "months_with_extent": 36,
   "months_in_span": 36,
-  "extent_cv": 0.256,
+  "extent_cv": 0.257,
   "clean_optical_months": 23,
   "floating_mat_share": 0.348,
   "ndci_median": 0.364,
