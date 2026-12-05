@@ -528,7 +528,7 @@
   "date_is_approx": false,
   "type": "chlorophyll_high_candidate",
   "value": 0.229,
-  "detail": "median NDCI 0.23 >= lake top-decile 0.22",
+  "detail": "median NDCI 0.23 >= lake top-decile 0.23",
   "confidence": 1.0,
   "source": "optical",
   "rain_prior_7d_mm": 58.0,
