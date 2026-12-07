@@ -166,22 +166,6 @@ export function LakeMap(props: Props) {
               const id = e.features?.[0]?.properties.id;
               if (id) latest.current.onSelectLake?.(id);
             });
-            m.addSource("reported-lakes", {
-              type: "geojson", data: withBase("/data/bbmp-lake-locations.geojson"),
-              attribution: "BBMP lake locations via OpenCity",
-            });
-            m.addLayer({
-              id: "reported-lake-point", type: "circle", source: "reported-lakes",
-              filter: ["==", ["get", "outline_id"], null],
-              paint: {
-                "circle-radius": 6, "circle-color": cs.optical,
-                "circle-stroke-color": cs.fg, "circle-stroke-width": 2,
-              },
-            });
-            m.on("click", "reported-lake-point", e => {
-              const id = e.features?.[0]?.properties.id;
-              if (id) latest.current.onSelectLake?.(id);
-            });
           }
           for (const l of latest.current.lakes) {
             m.addSource(`extent-${l.id}`, { type: "geojson", data: EMPTY as never });
@@ -262,6 +246,22 @@ export function LakeMap(props: Props) {
               "tap flex items-end justify-center rounded-md pb-1";
             el.addEventListener("click", () => latest.current.onSelectLake?.(l.id));
             markersRef.current.push(new maplibregl.Marker({ element: el, anchor: "bottom", offset: [0, -4] }).setLngLat(l.centroid).addTo(m));
+          }
+          for (const lake of latest.current.places ?? []) {
+            if (lake.osm) continue;
+            const el = document.createElement(interactive ? "button" : "span");
+            const dot = document.createElement("span");
+            dot.className = "size-4 rounded-full border-2 border-fg bg-optical shadow-md";
+            el.className = "tap grid place-items-center rounded-full";
+            el.append(dot);
+            el.setAttribute("aria-label", `Focus reported lake location: ${lake.name}`);
+            if (el instanceof HTMLButtonElement) {
+              el.type = "button";
+              el.title = lake.name;
+              el.addEventListener("click", () => latest.current.onSelectLake?.(lake.id));
+            }
+            const [lon, lat] = lake.bbox;
+            markersRef.current.push(new maplibregl.Marker({ element: el }).setLngLat([lon, lat]).addTo(m));
           }
 
           m.on("moveend", (e) => {
@@ -416,8 +416,6 @@ export function LakeMap(props: Props) {
     const other = latest.current.places?.find(p => p.id === focus);
     if (map.getLayer("place-line")) map.setPaintProperty("place-line", "line-width",
       ["case", ["==", ["get", "id"], focus], 3, 1]);
-    if (map.getLayer("reported-lake-point")) map.setPaintProperty("reported-lake-point", "circle-radius",
-      ["case", ["==", ["get", "id"], focus], 9, 6]);
     if (other) {
       const [w, s, e, n] = other.bbox;
       map.fitBounds([[w, s], [e, n]], { padding: 56, maxZoom: 15, duration: 0 });

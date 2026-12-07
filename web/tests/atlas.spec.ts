@@ -7,6 +7,7 @@ test("a BBMP location without a mapped outline opens as a reported point", async
   await atlas.getByRole("link", { name: /Malagala.*Reported location/ }).click();
   await expect(page.getByLabel("Find a mapped lake")).toHaveValue("bbmp-live-7");
   await expect(page.getByText("Reported location · BBMP lake list")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Focus reported lake location: Malagala" })).toBeVisible();
 });
 
 test("the atlas recognises a government lake name on an existing outline", async ({ page }) => {
