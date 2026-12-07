@@ -117,6 +117,16 @@ def run(lake_ids: list[str], start: str, end: str, workers: int = 3) -> None:
         list(ex.map(work, jobs))
 
 
+def rank_chlorophyll(df: pd.DataFrame) -> pd.DataFrame:
+    """Rank usable NDCI observations against the complete lake record supplied."""
+    usable = (df["status"] == "ok") & ~df["qc_contaminated"].fillna(False)
+    cut = df.loc[usable, "ndci_median"].quantile(NDCI_RELATIVE_QUANTILE)
+    return df.assign(
+        ndci_top_decile_cut=cut,
+        chlorophyll_high_candidate=usable & (df["ndci_median"] >= cut),
+    )
+
+
 def build_series() -> None:
     rows: dict[str, list[dict]] = {}
     for f in sorted(CAND_CACHE.glob("*.json")):
@@ -129,18 +139,14 @@ def build_series() -> None:
         # Contamination QC: "water" with high SWIR reflectance is cloud/haze, not water.
         df["qc_contaminated"] = ok_mask & (df["water_b11_median"] > indices.WATER_SWIR_CONTAMINATED)
         usable = ok_mask & ~df["qc_contaminated"]
-        # Relative chlorophyll flag: this month's median NDCI is in the lake's own top decile
-        # (computed over clean months only).
-        cut = float(df.loc[usable, "ndci_median"].quantile(NDCI_RELATIVE_QUANTILE))
-        df["ndci_top_decile_cut"] = cut
-        df["chlorophyll_high_candidate"] = usable & (df["ndci_median"] >= cut)
+        df = rank_chlorophyll(df)
         df.to_parquet(OUT / f"{lid}.parquet", index=False)
         mats = int((usable & (df["floating_mat_candidate"] == True)).sum())  # noqa: E712
         foam = int((usable & (df["foam_candidate_ha"] > 0)).sum())
         print(lid, df["status"].value_counts().to_dict(),
               "contaminated:", int(df["qc_contaminated"].sum()),
               "floating-mat months:", mats, "foam months:", foam,
-              "NDCI top-decile cut:", round(cut, 3))
+              "NDCI top-decile cut:", round(df["ndci_top_decile_cut"].iat[0], 3))
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -12,7 +12,8 @@ demand from the Actions tab). It:
 - **Cold cache cannot erase history.** Raw per-month caches are not in git. Tables are rebuilt from
   whatever is cached, so the updater merges back every previously published month it did not recompute
   and aborts (no PR) if any table still has fewer months than before.
-- **Recent months are recomputed**, older months are left alone.
+- **Recent observations are recomputed.** Older observations are retained. Rankings and
+  anomaly flags are recalculated against the restored history and can change for older months.
 - **A human merges.** The PR body asks for a skim of the changed months. Nothing is auto-merged.
 - Not refreshed monthly: encroachment, ghost lakes, validation (these change by editing data).
 

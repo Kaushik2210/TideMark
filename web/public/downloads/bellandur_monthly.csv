@@ -129,4 +129,4 @@ month,source,area_ha,unc_ha,confidence,optical_ha,radar_ha,ndci_median,fai_frac,
 2026-08,radar,25.76,2.115,0.7,,25.82,,,,,False,70.2
 2026-09,optical,27.83,2.28,0.408,27.83,21.26,0.081,0.593,True,0.0,True,61.2
 2026-10,optical,18.87,1.765,0.377,18.87,24.89,0.0954,0.02,False,0.0,False,137.4
-2026-11,optical,9.04,1.105,0.406,9.04,21.69,0.1275,0.047,False,0.0,False,20.4
+2026-11,optical,4.17,0.62,0.396,4.17,21.69,0.337,0.014,False,0.0,False,32.7
