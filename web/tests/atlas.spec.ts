@@ -1,5 +1,21 @@
 import { expect, test } from "@playwright/test";
 
+test("a BBMP location without a mapped outline opens as a reported point", async ({ page }) => {
+  await page.goto("/lakes/");
+  const atlas = page.getByRole("region", { name: "Bengaluru lake atlas" });
+  await atlas.getByLabel("Search lakes").fill("Malagala");
+  await atlas.getByRole("link", { name: /Malagala.*Reported location/ }).click();
+  await expect(page.getByLabel("Find a mapped lake")).toHaveValue("bbmp-live-7");
+  await expect(page.getByText("Reported location · BBMP lake list")).toBeVisible();
+});
+
+test("the atlas recognises a government lake name on an existing outline", async ({ page }) => {
+  await page.goto("/lakes/");
+  const atlas = page.getByRole("region", { name: "Bengaluru lake atlas" });
+  await atlas.getByLabel("Search lakes").fill("Nagavara");
+  await expect(atlas.getByRole("link", { name: /Nagawara Lake/ })).toHaveAttribute("href", /#lake=way-30414489/);
+});
+
 test("the atlas finds custodian records by alternate name and keeps mapped links", async ({ page }) => {
   await page.goto("/lakes/");
   const atlas = page.getByRole("region", { name: "Bengaluru lake atlas" });
