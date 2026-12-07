@@ -4,8 +4,8 @@
  "base_rate_follows_rain": 0.214,
  "by_type": {
   "chlorophyll_high_candidate": {
-   "n": 9,
-   "follows_rain": 0.111
+   "n": 8,
+   "follows_rain": 0.125
   },
   "extent_high": {
    "n": 2,

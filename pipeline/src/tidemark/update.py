@@ -113,8 +113,12 @@ def run(months_back: int, today: date | None = None) -> int:
 
     # Put back every older month the (possibly cold) cache could not rebuild.
     for key, path in _tables().items():
+        table = pd.read_parquet(path)
         if key in old:
-            merge_missing(pd.read_parquet(path), old[key]).to_parquet(path, index=False)
+            table = merge_missing(table, old[key])
+        if key.startswith("candidates/"):
+            table = candidates.rank_chlorophyll(table)
+        table.to_parquet(path, index=False)
     problems = check_not_shrunk(before, {k: len(pd.read_parquet(p)) for k, p in _tables().items()})
     if problems:
         print("ABORT: tables lost months:\n  " + "\n  ".join(problems), file=sys.stderr)

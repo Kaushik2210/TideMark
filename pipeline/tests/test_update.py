@@ -4,6 +4,7 @@ import pandas as pd
 import pytest
 
 from tidemark import update
+from tidemark.candidates import rank_chlorophyll
 
 
 def test_window_stops_at_the_last_complete_month_across_year_end():
@@ -30,6 +31,24 @@ def test_merge_keeps_old_months_and_new_wins():
 def test_merge_with_empty_old_returns_new_unchanged():
     new = pd.DataFrame({"month": ["2026-11"], "v": [1]})
     assert update.merge_missing(new, pd.DataFrame()).equals(new)
+
+
+def test_chlorophyll_ranking_includes_published_months_restored_after_a_cold_start():
+    old = pd.DataFrame({
+        "month": ["2026-07", "2026-08", "2026-09"],
+        "status": ["ok", "ok", "ok"],
+        "qc_contaminated": [False, False, True],
+        "ndci_median": [0.25, 0.55, 0.99],
+    })
+    new = pd.DataFrame({
+        "month": ["2026-10", "2026-11"],
+        "status": ["ok", "ok"],
+        "qc_contaminated": [False, False],
+        "ndci_median": [0.20, 0.34],
+    })
+    ranked = rank_chlorophyll(update.merge_missing(new, old))
+    assert ranked["ndci_top_decile_cut"].tolist() == pytest.approx([0.487] * 5)
+    assert ranked.loc[ranked["chlorophyll_high_candidate"], "month"].tolist() == ["2026-08"]
 
 
 def test_shrink_check_flags_lost_months_only():
