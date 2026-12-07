@@ -26,6 +26,7 @@ export function LakeAtlas({ places, monitored, custodians }: {
   const [inventory, setInventory] = useState<Inventory>("mapped");
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(PAGE_SIZE);
+  const reportedCount = places.filter(lake => !lake.osm).length;
 
   const mappedEntries: AtlasEntry[] = [
     ...monitored.map((lake) => ({
@@ -36,7 +37,7 @@ export function LakeAtlas({ places, monitored, custodians }: {
     })),
     ...places.map((lake) => ({
       id: lake.id, name: lake.name,
-      detail: [lake.name_kn === lake.name ? null : lake.name_kn, lake.kind],
+      detail: [lake.name_kn === lake.name ? null : lake.name_kn, lake.osm ? lake.kind : "Reported location"],
       keywords: [lake.name_kn, lake.kind, ...lake.aliases],
       href: `/#lake=${lake.id}&base=monthly`,
     })),
@@ -58,7 +59,7 @@ export function LakeAtlas({ places, monitored, custodians }: {
       <div>
         <h2 id="atlas-title" className="font-serif text-2xl font-semibold">Bengaluru lake atlas</h2>
         <p className="mt-1 text-sm text-muted">
-          Explore {mappedEntries.length} mapped water bodies and browse {custodians.length} records from a published lake custodian list. The inventories overlap.
+          Explore {mappedEntries.length - reportedCount} mapped water bodies and {reportedCount} reported lake locations. The published custodian list has {custodians.length} records.
         </p>
       </div>
       <div className="grid gap-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">

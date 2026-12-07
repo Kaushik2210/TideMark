@@ -247,6 +247,22 @@ export function LakeMap(props: Props) {
             el.addEventListener("click", () => latest.current.onSelectLake?.(l.id));
             markersRef.current.push(new maplibregl.Marker({ element: el, anchor: "bottom", offset: [0, -4] }).setLngLat(l.centroid).addTo(m));
           }
+          for (const lake of latest.current.places ?? []) {
+            if (lake.osm) continue;
+            const el = document.createElement(interactive ? "button" : "span");
+            const dot = document.createElement("span");
+            dot.className = "size-4 rounded-full border-2 border-fg bg-optical shadow-md";
+            el.className = "tap grid place-items-center rounded-full";
+            el.append(dot);
+            el.setAttribute("aria-label", `Focus reported lake location: ${lake.name}`);
+            if (el instanceof HTMLButtonElement) {
+              el.type = "button";
+              el.title = lake.name;
+              el.addEventListener("click", () => latest.current.onSelectLake?.(lake.id));
+            }
+            const [lon, lat] = lake.bbox;
+            markersRef.current.push(new maplibregl.Marker({ element: el }).setLngLat([lon, lat]).addTo(m));
+          }
 
           m.on("moveend", (e) => {
             // Only report user-driven moves, to avoid sync feedback loops between maps.

@@ -19,8 +19,24 @@ export const getRainResponse = (id: string) => read<RainResponse>("rain_response
 export const getArchive = () => read<SceneArchive>("scenes", "index.json");
 export const getLakeCustodians = () => read<LakeCustodian[]>("lake-custodians.json");
 export function getCityLakes() {
-  const places = read<{ features: { properties: CityLake }[] }>("city-lakes.geojson")
+  const outlines = read<{ features: { properties: CityLake }[] }>("city-lakes.geojson")
     .features.map(f => f.properties);
+  const locations = read<{ features: {
+    geometry: { coordinates: [number, number] };
+    properties: { id: string; name: string; outline_id: string | null };
+  }[] }>("bbmp-lake-locations.geojson").features;
+  const byId = new Map(outlines.map(place => [place.id, place]));
+  const points: CityLake[] = [];
+  for (const { geometry: { coordinates: [lon, lat] }, properties: { id, name, outline_id } } of locations) {
+    const outline = outline_id ? byId.get(outline_id) : undefined;
+    if (outline) {
+      const aliases = name.split(/[()/]/).map(part => part.trim()).filter(Boolean);
+      outline.aliases = [...new Set([...outline.aliases, name, ...aliases])];
+    } else if (!outline_id) {
+      points.push({ id, name, name_kn: null, osm: null, bbox: [lon, lat, lon, lat], kind: null, named: true, aliases: [] });
+    }
+  }
+  const places = [...outlines, ...points];
   const counts = new Map<string, number>();
   for (const p of places) counts.set(p.name, (counts.get(p.name) ?? 0) + 1);
   return places.map(p => {

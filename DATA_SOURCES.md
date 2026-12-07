@@ -88,3 +88,19 @@ then-BBMP limits. It overlaps the map inventory and supplies no verified coordin
 records should not be added to the polygon count or treated as current custodianship.
 The source PDF has SHA-256
 `5421c9608489221b8c556c60ead51e19e0eb7b0a66d5a7b27474121aac5f2101`.
+
+## BBMP active-list map cross-check
+
+`web/public/data/bbmp-lake-locations.geojson` records 44 cross-checks against the 183 lakes
+listed as active in annex 2 of the
+[Karnataka Legislative Council reply dated 13 March 2025](https://kla.kar.nic.in/council/Replies/unstarred/13032025/usq778%2813032025%29.pdf).
+The coordinates and source row numbers come from the
+[BBMP point data catalogued by OpenCity](https://data.opencity.in/dataset/bbmp-lakes/resource/b45946a5-026d-44f7-96c2-063810e54bb4),
+as republished in the [BBMP lake points CSV](https://acrenkey.com/blogs/assets/data/bengaluru-bbmp-lakes.csv).
+OpenCity lists the data as public domain and credits Ojas Shetty. Forty-two entries link to nearby
+OSM outlines whose identity was checked using the lake name, alternate name or inventory location.
+Two locations appear as point markers only. The point for Devsandra was checked against the
+[KSRSAC tanks layer](https://data.opencity.in/dataset/lakes-and-ponds-in-bengaluru-district).
+Source coordinates that were blank, conflicted with another lake, or appeared far from the
+expected zone were excluded from this batch. The register is a dated snapshot of BBMP's remit.
+It cannot establish the current status or a surveyed outline for every lake in Greater Bengaluru.

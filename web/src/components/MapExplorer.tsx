@@ -8,7 +8,7 @@ import { CompareView } from "./CompareView";
 import { LakeMap, type BaseMode, type FlyTo, type GhostProps } from "./LakeMap";
 import { SourceLegend, SourceMark } from "./SourceMark";
 import { TimeSlider } from "./TimeSlider";
-import { byMonth, fmtHa, formatMonth, hasExtent, loadLakes, loadSeries, loadValidation, monthRange, withBase } from "@/lib/data";
+import { BBMP_LOCATIONS_SOURCE, byMonth, fmtHa, formatMonth, hasExtent, loadLakes, loadSeries, loadValidation, monthRange, withBase } from "@/lib/data";
 import { AnimatedNumber } from "./AnimatedNumber";
 import { MiniTrend } from "./MiniTrend";
 import { MOTION_OK, registerGsap } from "@/lib/motion";
@@ -270,7 +270,7 @@ export function MapExplorer({ archive, places }: { archive: SceneArchive; places
               ) : null}
             </div>
             <div className="border-t-2 border-fg bg-surface px-4 py-2">
-              {place ? <p className="text-sm text-muted"><a className="underline" href={place.osm}>Mapped outline · OpenStreetMap contributors</a></p> : <SourceLegend />}
+              {place ? <p className="text-sm text-muted"><a className="underline" href={place.osm ?? BBMP_LOCATIONS_SOURCE}>{place.osm ? "Mapped outline · OpenStreetMap contributors" : "Reported location · BBMP lake list"}</a></p> : <SourceLegend />}
               {basemap === "satellite" && mapStatus !== "unsupported" && <SatelliteCredit />}
             </div>
             <div className="scene-console border-t-2 border-dashed border-border px-4 py-3 sm:px-6">
@@ -340,7 +340,7 @@ export function MapExplorer({ archive, places }: { archive: SceneArchive; places
               setFocus(l?.id ?? e.target.value);
             }} className="field mt-1">
               {lakes.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
-              <optgroup label="Satellite imagery and mapped outline">{places.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}</optgroup>
+              <optgroup label="Satellite map">{places.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}</optgroup>
             </select>
           </div>
         ) : (
@@ -350,10 +350,10 @@ export function MapExplorer({ archive, places }: { archive: SceneArchive; places
             <select id="city-lake" className="field mb-2" value={focus} onChange={e => setFocus(e.target.value)}>
               <option value="all">Monitored lakes overview</option>
               <optgroup label="Monthly measurements">{lakes.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}</optgroup>
-              <optgroup label="Satellite imagery and mapped outline">{places.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}</optgroup>
+              <optgroup label="Satellite map">{places.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}</optgroup>
             </select>
             <Link href="/lakes/#atlas" className="tap mb-2 inline-flex items-center text-sm font-semibold text-accent underline decoration-wavy decoration-2 underline-offset-4">Search the Bengaluru lake atlas <span aria-hidden="true" className="ml-1">&rarr;</span></Link>
-            {place && <p className="mb-3 text-sm text-muted">Satellite imagery and <a className="underline" href={place.osm}>mapped outline</a>. Monthly area and health estimates are unavailable for this lake.</p>}
+            {place && <p className="mb-3 text-sm text-muted">{place.osm ? "Satellite imagery and a mapped outline." : "The marker shows the approximate location reported by BBMP."} Monthly area and health estimates are unavailable for this lake.</p>}
             <p className="text-sm font-semibold" id="focus-h">Focus the map</p>
             <div role="group" aria-labelledby="focus-h" className="chip-row mt-2 flex flex-wrap gap-2.5">
               {[{ id: "all", name: "All lakes" }, ...lakes].map((l) => (
