@@ -40,3 +40,8 @@ OpenStreetMap contributors and retains the ODbL 1.0 licence.
 `web/public/data/lake-custodians.json` contains factual fields transcribed from the published
 custodian list cited in [DATA_SOURCES.md](DATA_SOURCES.md#published-lake-custodian-records).
 The upstream PDF is available from the linked publisher.
+
+The atlas supplement at `web/public/data/bbmp-lake-locations.geojson` includes BBMP points
+identified as public domain by OpenCity and reference points derived from OpenStreetMap outlines
+under ODbL 1.0. A null `source_row` identifies an OpenStreetMap-derived point. See
+[the active-list cross-check](DATA_SOURCES.md#bbmp-active-list-map-cross-check) for provenance.

@@ -25,7 +25,7 @@ export default function DataPage() {
     { file: "events.csv", what: "All flagged candidate events, with rain context", licence: "CC BY 4.0" },
     { file: "lakes.geojson", what: "Three monitored lake outlines with area and provenance", licence: "ODbL 1.0" },
     { file: "city-lakes.geojson", path: "/data/city-lakes.geojson", what: "Additional atlas outlines, names, aliases and OpenStreetMap references", licence: "ODbL 1.0" },
-    { file: "bbmp-lake-locations.geojson", path: "/data/bbmp-lake-locations.geojson", what: "BBMP lake locations reviewed against the active lake list and atlas outlines", licence: "Public domain source data" },
+    { file: "bbmp-lake-locations.geojson", path: "/data/bbmp-lake-locations.geojson", what: "BBMP lake locations reviewed against the active lake list and atlas outlines", licence: "Public domain and ODbL 1.0" },
     { file: "lake-custodians.json", path: "/data/lake-custodians.json", what: "Published custodian records with names, agencies, zones and wards", licence: "Source facts" },
     { file: "ghost_lakes.geojson", what: "Lost lakes: approximate points with the use today", licence: "CC BY-SA 4.0" },
     { file: "ground_truth.csv", what: "26 dated, sourced events used for validation", licence: "CC BY 4.0 (facts and our wording)" },

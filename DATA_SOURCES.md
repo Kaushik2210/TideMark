@@ -91,16 +91,10 @@ The source PDF has SHA-256
 
 ## BBMP active-list map cross-check
 
-`web/public/data/bbmp-lake-locations.geojson` records 44 cross-checks against the 183 lakes
-listed as active in annex 2 of the
-[Karnataka Legislative Council reply dated 13 March 2025](https://kla.kar.nic.in/council/Replies/unstarred/13032025/usq778%2813032025%29.pdf).
-The coordinates and source row numbers come from the
-[BBMP point data catalogued by OpenCity](https://data.opencity.in/dataset/bbmp-lakes/resource/b45946a5-026d-44f7-96c2-063810e54bb4),
-as republished in the [BBMP lake points CSV](https://acrenkey.com/blogs/assets/data/bengaluru-bbmp-lakes.csv).
-OpenCity lists the data as public domain and credits Ojas Shetty. Forty-two entries link to nearby
-OSM outlines whose identity was checked using the lake name, alternate name or inventory location.
-Two locations appear as point markers only. The point for Devsandra was checked against the
-[KSRSAC tanks layer](https://data.opencity.in/dataset/lakes-and-ponds-in-bengaluru-district).
-Source coordinates that were blank, conflicted with another lake, or appeared far from the
-expected zone were excluded from this batch. The register is a dated snapshot of BBMP's remit.
-It cannot establish the current status or a surveyed outline for every lake in Greater Bengaluru.
+The [Karnataka Legislative Council reply of 13 March 2025](https://kla.kar.nic.in/council/Replies/unstarred/13032025/usq778%2813032025%29.pdf) lists 183 active lakes in the former BBMP remit in Annexure 2. As of the 8 December 2026 review, this was the latest official named operational roster we could verify. December 2026 reporting cites 183 lakes in [GBA water-storage data as of 1 November 2026](https://newsable.asianetnews.com/amp/karnataka-news/bengaluru-lake-water-levels-decline-weak-monsoon-groundwater-concerns-rise-articleshow-p995no1). That report gives a total. A public, named successor register for the five corporations could not be verified.
+
+Of the 183 register entries, 157 are linked to a verified outline or reported marker in TideMark. The December review checked 95 outstanding rows and confirmed 69. It also corrected a previously linked Avalahalli Lake entry using EMPRI survey data. The other 26 need better location evidence, such as a georeferenced official inventory or survey identifiers that distinguish similarly named tanks.
+
+The atlas supplement at `web/public/data/bbmp-lake-locations.geojson` contains 114 reviewed records. Of these, 108 supply the register name as a search alias for an existing outline. For these links, a populated `source_row` identifies a point in the [BBMP lake point CSV](https://acrenkey.com/blogs/assets/data/bengaluru-bbmp-lakes.csv), and a null `source_row` indicates a reference point within the linked OpenStreetMap outline. The December entries include an `evidence` note and source link. Sources include the [historical lake masterlist](https://data.opencity.in/dataset/map-lakes-streams-bengaluru-urban-within-bbmp-area), [KSRSAC tank inventory](https://data.opencity.in/dataset/lakes-and-ponds-in-bengaluru-district), EMPRI lake surveys, and the municipal monitoring system.
+
+The other six supplement entries appear as approximate reported-location markers. The coordinates are from the [BBMP point data catalogued by OpenCity](https://data.opencity.in/dataset/bbmp-lakes/resource/b45946a5-026d-44f7-96c2-063810e54bb4), which credits Ojas Shetty and identifies the data as public domain. The atlas labels these records as reported locations. Water extent and current lake condition require separate evidence.
