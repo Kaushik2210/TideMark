@@ -45,3 +45,10 @@ test("an unnamed mapped lake opens the monthly explorer", async ({ page }) => {
   await expect(page.getByLabel("Find a mapped lake")).toHaveValue(id!);
   await expect(page.getByTestId("base-monthly")).toHaveAttribute("aria-pressed", "true");
 });
+
+test("a surveyed lake marker links to its field survey", async ({ page }) => {
+  await page.goto("/#lake=bbmp-live-156&base=monthly");
+  await expect(page.getByLabel("Find a mapped lake")).toHaveValue("bbmp-live-156");
+  await expect(page.getByRole("link", { name: "Reported location · EMPRI field survey" })).toHaveAttribute("href", /0a901419-0ec5-47cd-ac31-5e504b855ca1\.pdf#page=34$/);
+  await expect(page.getByRole("button", { name: "Focus reported lake location: Srinivasapura Lake" })).toBeVisible();
+});
