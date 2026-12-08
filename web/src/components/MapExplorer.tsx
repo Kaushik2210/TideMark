@@ -270,7 +270,7 @@ export function MapExplorer({ archive, places }: { archive: SceneArchive; places
               ) : null}
             </div>
             <div className="border-t-2 border-fg bg-surface px-4 py-2">
-              {place ? <p className="text-sm text-muted"><a className="underline" href={place.osm ?? BBMP_LOCATIONS_SOURCE}>{place.osm ? "Mapped outline · OpenStreetMap contributors" : "Reported location · BBMP lake list"}</a></p> : <SourceLegend />}
+              {place ? <p className="text-sm text-muted"><a className="underline" href={place.osm ?? place.location_source?.url ?? BBMP_LOCATIONS_SOURCE}>{place.osm ? "Mapped outline · OpenStreetMap contributors" : `Reported location · ${place.location_source?.label ?? "BBMP lake list"}`}</a></p> : <SourceLegend />}
               {basemap === "satellite" && mapStatus !== "unsupported" && <SatelliteCredit />}
             </div>
             <div className="scene-console border-t-2 border-dashed border-border px-4 py-3 sm:px-6">
@@ -353,7 +353,7 @@ export function MapExplorer({ archive, places }: { archive: SceneArchive; places
               <optgroup label="Satellite map">{places.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}</optgroup>
             </select>
             <Link href="/lakes/#atlas" className="tap mb-2 inline-flex items-center text-sm font-semibold text-accent underline decoration-wavy decoration-2 underline-offset-4">Search the Bengaluru lake atlas <span aria-hidden="true" className="ml-1">&rarr;</span></Link>
-            {place && <p className="mb-3 text-sm text-muted">{place.osm ? "Satellite imagery and a mapped outline." : "The marker shows the approximate location reported by BBMP."} Monthly area and health estimates are unavailable for this lake.</p>}
+            {place && <p className="mb-3 text-sm text-muted">{place.osm ? "Satellite imagery and a mapped outline." : "The marker shows the approximate location from the linked source."} Monthly area and health estimates are unavailable for this lake.</p>}
             <p className="text-sm font-semibold" id="focus-h">Focus the map</p>
             <div role="group" aria-labelledby="focus-h" className="chip-row mt-2 flex flex-wrap gap-2.5">
               {[{ id: "all", name: "All lakes" }, ...lakes].map((l) => (
