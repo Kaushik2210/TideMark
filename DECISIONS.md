@@ -355,6 +355,12 @@ The pipeline writes no polygon for a month measured at 0 ha. The outline views n
 rather than a failed download (it had made "Then and now" show a load error, and D-048's note about "a recorded area
 but no outline file" was wrong: every such case was 0 ha).
 
+## D-055 The footer says how current the data is
+Every page footer states "Data complete through <month>", where the month is the newest one in which every lake has a
+usable scene, and names any lake that is behind. It is computed from the series at build time, so it can never claim
+more than the data holds, and a lake with no usable scene at all means no month is called complete. Months are added
+once a month, after the month ends (D-051).
+
 ## D-054 Year-by-year ledger
 Each lake page lists every calendar year with its average, peak and lowest month, and how many months were measured.
 A month with no usable scene is left out of the average, never counted as zero; a measured 0 ha month does count. A

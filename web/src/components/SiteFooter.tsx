@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { REPO } from "@/lib/data";
+import { REPO, formatMonth } from "@/lib/data";
+import type { Freshness } from "@/lib/freshness";
 
 const FOOT_LINKS: { href: string; label: string; external?: boolean }[] = [
   { href: REPO, label: "Source code and data on GitHub", external: true },
@@ -13,7 +14,7 @@ const FOOT_LINKS: { href: string; label: string; external?: boolean }[] = [
   { href: "/moment/", label: "Your month" },
 ];
 
-export function SiteFooter() {
+export function SiteFooter({ fresh }: { fresh?: Freshness }) {
   const pathname = usePathname() ?? "/";
   if (pathname.startsWith("/embed")) return null;
   return (
@@ -23,6 +24,13 @@ export function SiteFooter() {
       <div className="relative mx-auto max-w-7xl px-4 pb-6 pt-10 sm:px-6">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
           <div className="space-y-4 text-sm text-muted">
+            {fresh ? (
+              <p data-testid="freshness" className="num text-fg">
+                {fresh.allThrough ? `Data complete through ${formatMonth(fresh.allThrough)}` : "Some lakes have no usable scene yet"}
+                {fresh.behind.length ? `; ${fresh.behind.map((b) => `${b.id} ${b.month ? "to " + formatMonth(b.month) : "has none"}`).join(", ")} is behind the others.` : "."}
+                {" "}Months are added once a month, after the month ends.
+              </p>
+            ) : null}
             <p className="max-w-3xl text-base text-fg">
               <strong className="marker">Research project, not an official assessment.</strong> Tidemark
               estimates open-water area and flags candidate signals from free satellite data. Most signals are

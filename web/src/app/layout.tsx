@@ -4,7 +4,8 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { getCityLakes, getLakes } from "@/lib/server-data";
+import { freshness } from "@/lib/freshness";
+import { getCityLakes, getLakes, getSeries } from "@/lib/server-data";
 import { SITE_URL } from "@/lib/site";
 
 // Three faces, self-hosted at build time: a soft, wonky display serif for headlines, an
@@ -47,7 +48,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="main" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>
-        <SiteFooter />
+        <SiteFooter fresh={freshness(Object.fromEntries(getLakes().map((l) => [l.id, getSeries(l.id)])))} />
       </body>
     </html>
   );
