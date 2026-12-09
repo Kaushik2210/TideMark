@@ -9,6 +9,7 @@ import { EventTimeline } from "@/components/EventTimeline";
 import { HealthCard } from "@/components/HealthCard";
 import { LakeRecords } from "@/components/LakeRecords";
 import { ListenLake } from "@/components/ListenLake";
+import { PrintButton } from "@/components/PrintButton";
 import { Reveal } from "@/components/Reveal";
 import { SeasonalWheel } from "@/components/SeasonalWheel";
 import { YearLedger } from "@/components/YearLedger";
@@ -115,6 +116,7 @@ export default async function LakePage({ params }: { params: Params }) {
           <a className="chip chip-square tone-hot" href={withBase(`/downloads/${id}_monthly.csv`)} download>
             Download monthly data (CSV)
           </a>
+          <PrintButton />
           <ShareButton title={name + " | Tidemark"} text={name + ": " + (latest?.area_ha?.toFixed(1) ?? "n/a") + " ha of open water in " + (latest ? formatMonth(latest.month) : "") + ", from Sentinel satellite data (research estimate, not official)."} />
         </div>
         <nav aria-label="On this page" className="chip-row flex flex-wrap gap-2.5 pt-2">

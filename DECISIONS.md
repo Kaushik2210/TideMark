@@ -355,6 +355,13 @@ The pipeline writes no polygon for a month measured at 0 ha. The outline views n
 rather than a failed download (it had made "Then and now" show a load error, and D-048's note about "a recorded area
 but no outline file" was wrong: every such case was 0 ha).
 
+## D-056 Printing and saving a lake page as PDF
+A "Print or save as PDF" button on each lake page opens the browser's own print dialog, and a print stylesheet
+removes the site chrome, maps, canvases and buttons, opens the "view as table" sections, and prints link addresses. A
+print-only line carries the page address and the caveat (research estimate, open water only), so a printed copy never
+loses its context. No PDF library or server: the browser does the work. Checked by emulating print media; a real
+paper or PDF render has not been inspected on every browser.
+
 ## D-055 The footer says how current the data is
 Every page footer states "Data complete through <month>", where the month is the newest one in which every lake has a
 usable scene, and names any lake that is behind. It is computed from the series at build time, so it can never claim

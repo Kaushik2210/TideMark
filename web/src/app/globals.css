@@ -533,3 +533,18 @@ main section > h2.font-serif:first-child::before {
 /* Tables: telemetry-mono column heads, dashed row rules. */
 main table thead th { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
 main tbody tr.border-t { border-top-width: 2px; border-top-style: dashed; }
+
+/* Printing: paper-friendly, no site chrome, no interactive-only widgets. */
+.print-only { display: none; }
+@media print {
+  .print-only { display: block; }
+  header.sticky, footer, .bunting, .kolam, .print-hide, canvas, .maplibregl-map, nav[aria-label="On this page"], details > summary { display: none !important; }
+  main button, main a.chip { display: none !important; }
+  details > :not(summary) { display: block !important; }
+  body, main { background: #fff !important; color: #000 !important; }
+  body::before, body::after { display: none !important; }
+  * { animation: none !important; transition: none !important; box-shadow: none !important; }
+  [style*="opacity: 0"], [style*="opacity:0"] { opacity: 1 !important; transform: none !important; }
+  section, figure, table, li { break-inside: avoid; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .75em; }
+}
