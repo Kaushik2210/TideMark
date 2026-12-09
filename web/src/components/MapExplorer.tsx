@@ -115,7 +115,11 @@ export function MapExplorer({ archive, places }: { archive: SceneArchive; places
         const hl = q.get("lake");
         const hb = q.get("base");
         if (hm && d.months.includes(hm)) setIdx(d.months.indexOf(hm));
-        if (hl && (d.lakes.some((l) => l.id === hl) || places.some(l => l.id === hl))) setFocus(hl);
+        if (hl) {
+          const sharedPlace = places.find(l => l.id === hl || l.previous_marker_id === hl);
+          if (sharedPlace) setFocus(sharedPlace.id);
+          else if (d.lakes.some(l => l.id === hl)) setFocus(hl);
+        }
         if (hb === "monthly" || hb === "map" || hb === "satellite" || hb === "none") setBasemap(hb);
         else if (hm || hl) setBasemap("map"); // Older shared links used implicit streets.
         if (q.get("ghost") === "1") setGhost(true);

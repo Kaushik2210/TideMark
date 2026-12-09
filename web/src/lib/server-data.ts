@@ -23,13 +23,14 @@ export function getCityLakes() {
     .features.map(f => f.properties);
   const locations = read<{ features: {
     geometry: { coordinates: [number, number] };
-    properties: { id: string; name: string; outline_id: string | null; location_source?: CityLake["location_source"] };
+    properties: { id: string; name: string; outline_id: string | null; location_source?: CityLake["location_source"]; previous_marker?: boolean };
   }[] }>("bbmp-lake-locations.geojson").features;
   const byId = new Map(outlines.map(place => [place.id, place]));
   const points: CityLake[] = [];
-  for (const { geometry: { coordinates: [lon, lat] }, properties: { id, name, outline_id, location_source } } of locations) {
+  for (const { geometry: { coordinates: [lon, lat] }, properties: { id, name, outline_id, location_source, previous_marker } } of locations) {
     const outline = outline_id ? byId.get(outline_id) : undefined;
     if (outline) {
+      if (previous_marker) outline.previous_marker_id = id;
       const aliases = name.split(/[()/]/).map(part => part.trim()).filter(Boolean);
       outline.aliases = [...new Set([...outline.aliases, name, ...aliases])];
     } else if (!outline_id) {

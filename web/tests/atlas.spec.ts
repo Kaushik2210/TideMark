@@ -52,3 +52,9 @@ test("a surveyed lake marker links to its field survey", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Reported location · EMPRI field survey" })).toHaveAttribute("href", /0a901419-0ec5-47cd-ac31-5e504b855ca1\.pdf#page=34$/);
   await expect(page.getByRole("button", { name: "Focus reported lake location: Srinivasapura Lake" })).toBeVisible();
 });
+
+test("the previous Devsandra marker link opens its verified outline", async ({ page }) => {
+  await page.goto("/#lake=bbmp-live-63&base=monthly");
+  await expect(page.getByLabel("Find a mapped lake")).toHaveValue("way-44999246");
+  await expect(page.getByRole("link", { name: "Mapped outline · OpenStreetMap contributors" })).toHaveAttribute("href", /openstreetmap\.org\/way\/44999246/);
+});
