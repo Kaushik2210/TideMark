@@ -355,6 +355,15 @@ The pipeline writes no polygon for a month measured at 0 ha. The outline views n
 rather than a failed download (it had made "Then and now" show a load error, and D-048's note about "a recorded area
 but no outline file" was wrong: every such case was 0 ha).
 
+## D-053 Records on each lake page
+A short set of plain records per lake: fullest month, longest dry run, biggest jump up and biggest drop between
+consecutive months, and how many months had a usable scene. Each says what it rests on. A month-to-month change only
+counts if it is larger than the two months' combined uncertainty and both months have a usable scene (a gap month is
+never bridged); a change across two sensors is flagged because it can partly be the sensors' different definitions of
+water (on the current data, most of the biggest moves are of that kind, and say so). A dry run is only consecutive
+measured-zero months, so a no-scene month ends it and the real spell may be longer. Month records link to the
+"your month" page. Pure functions with unit tests; no dependency.
+
 ## D-052 The lake's year, as a wheel
 Each lake page shows its calendar as a wheel (January at the top): the lowest-to-highest open water ever measured in each
 month as a band, the typical (median) month as a line, and any single year laid over it. A month with no usable scene
