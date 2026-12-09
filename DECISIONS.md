@@ -355,6 +355,13 @@ The pipeline writes no polygon for a month measured at 0 ha. The outline views n
 rather than a failed download (it had made "Then and now" show a load error, and D-048's note about "a recorded area
 but no outline file" was wrong: every such case was 0 ha).
 
+## D-052 The lake's year, as a wheel
+Each lake page shows its calendar as a wheel (January at the top): the lowest-to-highest open water ever measured in each
+month as a band, the typical (median) month as a line, and any single year laid over it. A month with no usable scene
+is a gap in that year's line and "no usable scene" in the table, never a zero. The band rests on at most one
+measurement per year, and the page says so, so it reads as what has happened, not what is possible. Static SVG with a
+full table alternative and a one-sentence summary; no dependency.
+
 ## D-051 The monthly update stops at the last complete month
 It used to include the current month. A run on 1 December 2026 therefore added a December with no scenes for any lake,
 and the site tests failed (so no pull request was opened). An unfinished month would otherwise be published as a partial
