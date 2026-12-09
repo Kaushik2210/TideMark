@@ -355,6 +355,13 @@ The pipeline writes no polygon for a month measured at 0 ha. The outline views n
 rather than a failed download (it had made "Then and now" show a load error, and D-048's note about "a recorded area
 but no outline file" was wrong: every such case was 0 ha).
 
+## D-057 Sitemap
+The site publishes `/sitemap.xml` listing every public page and each lake page once. `lastmod` is the newest data
+month, never the build date, so it only changes when the data does. A test checks that every listed address exists.
+There is deliberately no `robots.txt`: crawlers read it only at the host root, and the site lives under the
+`/TideMark` path of a GitHub Pages host, so one here would have no effect. Submitting the sitemap to a search console
+is the owner's step.
+
 ## D-056 Printing and saving a lake page as PDF
 A "Print or save as PDF" button on each lake page opens the browser's own print dialog, and a print stylesheet
 removes the site chrome, maps, canvases and buttons, opens the "view as table" sections, and prints link addresses. A
