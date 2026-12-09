@@ -58,3 +58,13 @@ test("the previous Devsandra marker link opens its verified outline", async ({ p
   await expect(page.getByLabel("Find a mapped lake")).toHaveValue("way-44999246");
   await expect(page.getByRole("link", { name: "Mapped outline · OpenStreetMap contributors" })).toHaveAttribute("href", /openstreetmap\.org\/way\/44999246/);
 });
+
+test("Bhimana Kuppe shows its disputed active status and the Council record", async ({ page }) => {
+  await page.goto("/lakes/");
+  const atlas = page.getByRole("region", { name: "Bengaluru lake atlas" });
+  await atlas.getByLabel("Search lakes").fill("Bhimana Kuppe");
+  await atlas.getByRole("link", { name: /Bheemanakuppa Lake.*Active status disputed/ }).click();
+  await expect(page.getByLabel("Find a mapped lake")).toHaveValue("way-253596652");
+  await expect(page.getByText("Active status disputed", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "December 2025 Council reply" })).toHaveAttribute("href", /18122025.*#page=11$/);
+});
