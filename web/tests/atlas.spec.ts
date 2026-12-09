@@ -59,14 +59,16 @@ test("the previous Devsandra marker link opens its verified outline", async ({ p
   await expect(page.getByRole("link", { name: "Mapped outline · OpenStreetMap contributors" })).toHaveAttribute("href", /openstreetmap\.org\/way\/44999246/);
 });
 
-test("Bhimana Kuppe shows both survey overlaps and its disputed active status", async ({ page }) => {
+test("Bhimana Kuppe shows dated water evidence and its disputed active status", async ({ page }) => {
   await page.goto("/lakes/");
   const atlas = page.getByRole("region", { name: "Bengaluru lake atlas" });
   await atlas.getByLabel("Search lakes").fill("Bhimana Kuppe");
   await atlas.getByRole("link", { name: /Bheemanakuppa Lake.*Active status disputed/ }).click();
   await expect(page.getByLabel("Find a mapped lake")).toHaveValue("way-253596652");
   await expect(page.getByText("Active status disputed", { exact: true })).toBeVisible();
-  await expect(page.getByText(/all of survey 130 \(1\.31 ha\) and part of survey 180 \(5\.44 ha\)/)).toBeVisible();
-  await expect(page.getByText(/its published point falls on survey 177/)).toBeVisible();
+  await expect(page.getByText(/Sentinel-2 detected about 24 ha of open water on 23 November 2026/)).toBeVisible();
+  await expect(page.getByText(/Sentinel-1 radar indicated water on 8 December/)).toBeVisible();
+  await expect(page.getByText(/survey 177 \(0\.29 ha\)/)).toBeVisible();
+  await expect(page.getByText(/the published point falls in survey 177/)).toBeVisible();
   await expect(page.getByRole("link", { name: "December 2025 Council reply" })).toHaveAttribute("href", /18122025.*#page=11$/);
 });
