@@ -355,6 +355,13 @@ The pipeline writes no polygon for a month measured at 0 ha. The outline views n
 rather than a failed download (it had made "Then and now" show a load error, and D-048's note about "a recorded area
 but no outline file" was wrong: every such case was 0 ha).
 
+## D-054 Year-by-year ledger
+Each lake page lists every calendar year with its average, peak and lowest month, and how many months were measured.
+A month with no usable scene is left out of the average, never counted as zero; a measured 0 ha month does count. A
+year with fewer than 9 measured months is marked "partial" (and its bar drawn lighter), because its average may lean
+on the wetter or drier half of the year and should not be compared directly with a full year. This covers the first
+and the current year of the record. Pure function with unit tests; no dependency.
+
 ## D-053 Records on each lake page
 A short set of plain records per lake: fullest month, longest dry run, biggest jump up and biggest drop between
 consecutive months, and how many months had a usable scene. Each says what it rests on. A month-to-month change only

@@ -11,6 +11,7 @@ import { LakeRecords } from "@/components/LakeRecords";
 import { ListenLake } from "@/components/ListenLake";
 import { Reveal } from "@/components/Reveal";
 import { SeasonalWheel } from "@/components/SeasonalWheel";
+import { YearLedger } from "@/components/YearLedger";
 import { ThenNow } from "@/components/ThenNow";
 import { TimeLapse } from "@/components/TimeLapse";
 import { RainResponseChart } from "@/components/RainResponseChart";
@@ -117,7 +118,7 @@ export default async function LakePage({ params }: { params: Params }) {
           <ShareButton title={name + " | Tidemark"} text={name + ": " + (latest?.area_ha?.toFixed(1) ?? "n/a") + " ha of open water in " + (latest ? formatMonth(latest.month) : "") + ", from Sentinel satellite data (research estimate, not official)."} />
         </div>
         <nav aria-label="On this page" className="chip-row flex flex-wrap gap-2.5 pt-2">
-          {[["#health-h", "Health index"], ["#records-h", "Records"], ["#extent-h", "Water area"], ["#wheel-h", "Seasonal wheel"], ["#tn-h", "Then and now"], ["#tl-h", "Time-lapse"], ["#landscape-h", "3D landscape"], ["#rain-h", "Rain response"], ["#bloom-h", "Bloom indicators"], ["#events-h", "Flagged events"], ["#val-h", "Validation"], ["#citizen-h", "Photos"]].map(([href, label]) => (
+          {[["#health-h", "Health index"], ["#records-h", "Records"], ["#extent-h", "Water area"], ["#wheel-h", "Seasonal wheel"], ["#ledger-h", "Year by year"], ["#tn-h", "Then and now"], ["#tl-h", "Time-lapse"], ["#landscape-h", "3D landscape"], ["#rain-h", "Rain response"], ["#bloom-h", "Bloom indicators"], ["#events-h", "Flagged events"], ["#val-h", "Validation"], ["#citizen-h", "Photos"]].map(([href, label]) => (
             <a key={href} href={href} className="chip px-3.5 text-[0.8rem]">{label}</a>
           ))}
         </nav>
@@ -141,6 +142,11 @@ export default async function LakePage({ params }: { params: Params }) {
       <Reveal as="section" aria-labelledby="wheel-h" className="space-y-4">
         <h2 id="wheel-h" className="font-serif text-2xl font-semibold">The lake&apos;s year</h2>
         <SeasonalWheel rows={rows} name={name} />
+      </Reveal>
+
+      <Reveal as="section" aria-labelledby="ledger-h" className="space-y-4">
+        <h2 id="ledger-h" className="font-serif text-2xl font-semibold">Year by year</h2>
+        <YearLedger rows={rows} name={name} />
       </Reveal>
 
       <Reveal as="section" aria-labelledby="tn-h" className="space-y-4">
