@@ -118,6 +118,7 @@ export interface CityLake {
   osm: string | null;
   location_source?: { label: string; url: string };
   previous_marker_id?: string;
+  register_status?: { label: string; detail: string; source_label: string; source_url: string };
   bbox: [number, number, number, number];
   kind: string | null;
   named: boolean;

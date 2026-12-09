@@ -275,6 +275,13 @@ export function MapExplorer({ archive, places }: { archive: SceneArchive; places
             </div>
             <div className="border-t-2 border-fg bg-surface px-4 py-2">
               {place ? <p className="text-sm text-muted"><a className="underline" href={place.osm ?? place.location_source?.url ?? BBMP_LOCATIONS_SOURCE}>{place.osm ? "Mapped outline · OpenStreetMap contributors" : `Reported location · ${place.location_source?.label ?? "BBMP lake list"}`}</a></p> : <SourceLegend />}
+              {place?.register_status && (
+                <div className="mt-2 space-y-1 text-sm">
+                  <p className="font-semibold">{place.register_status.label}</p>
+                  <p className="text-muted">{place.register_status.detail}</p>
+                  <a className="tap inline-flex items-center underline" href={place.register_status.source_url}>{place.register_status.source_label}</a>
+                </div>
+              )}
               {basemap === "satellite" && mapStatus !== "unsupported" && <SatelliteCredit />}
             </div>
             <div className="scene-console border-t-2 border-dashed border-border px-4 py-3 sm:px-6">

@@ -37,7 +37,7 @@ export function LakeAtlas({ places, monitored, custodians }: {
     })),
     ...places.map((lake) => ({
       id: lake.id, name: lake.name,
-      detail: [lake.name_kn === lake.name ? null : lake.name_kn, lake.osm ? lake.kind : "Reported location"],
+      detail: [lake.name_kn === lake.name ? null : lake.name_kn, lake.osm ? lake.kind : "Reported location", lake.register_status?.label ?? null],
       keywords: [lake.name_kn, lake.kind, ...lake.aliases],
       href: `/#lake=${lake.id}&base=monthly`,
     })),
