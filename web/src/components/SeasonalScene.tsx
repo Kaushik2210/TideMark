@@ -220,8 +220,8 @@ export default function SeasonalScene({ rows, name }: { rows: Row[]; name: strin
           dirty = false;
         }
       };
-      const io = new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
+      const io = new IntersectionObserver((entries) => {
+        visible = entries[entries.length - 1].isIntersecting; // the newest of a batch is the current state
         cancelAnimationFrame(raf);
         if (visible) tick();
       });

@@ -20,8 +20,9 @@ export function SeasonalLandscape({ rows, name }: { rows: Row[]; name: string })
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
+      (entries) => {
+        // A busy browser can deliver "not visible" and "visible" in one batch, so check them all.
+        if (entries.some((e) => e.isIntersecting)) {
           setShow(true);
           io.disconnect();
         }
