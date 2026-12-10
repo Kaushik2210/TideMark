@@ -355,6 +355,15 @@ The pipeline writes no polygon for a month measured at 0 ha. The outline views n
 rather than a failed download (it had made "Then and now" show a load error, and D-048's note about "a recorded area
 but no outline file" was wrong: every such case was 0 ha).
 
+## D-061 How do we know? A month with its working shown
+Each lake page can open any month and show which satellite produced the figure, both readings, every
+warning the data carries (haze, possible floating plants, radar only, one radar pass, stitched
+sensors, zero area) and, on request, the Sentinel-2 photo cropped to the lake with the counted water
+outlined. The sensors are called in disagreement when optical saw at least 98% of the lake, one
+reading is at least 1.5 times the other and the gap is at least 5 ha; those cut-offs are judgement
+calls. The photos are the roughly 50 m city images already in the site, so they show cover and shape,
+not detail.
+
 ## D-060 Is that a lot for the time of year?
 Each lake page ranks a month (the latest by default) against the same calendar month in other years.
 Another year counts as clearly higher or lower only when the gap exceeds the two months' combined

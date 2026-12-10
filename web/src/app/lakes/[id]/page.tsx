@@ -9,6 +9,7 @@ import { EventTimeline } from "@/components/EventTimeline";
 import { HealthCard } from "@/components/HealthCard";
 import { LakeRecords } from "@/components/LakeRecords";
 import { ListenLake } from "@/components/ListenLake";
+import { MonthEvidence } from "@/components/MonthEvidence";
 import { PrintButton } from "@/components/PrintButton";
 import { Reveal } from "@/components/Reveal";
 import { SeasonalWheel } from "@/components/SeasonalWheel";
@@ -24,7 +25,7 @@ import { ShareButton } from "@/components/ShareButton";
 import { SourceMark } from "@/components/SourceMark";
 import { formatMonth, hasExtent, repoFile, withBase } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
-import { getEvents, getHealth, getLakes, getRainResponse, getSeries, getValidation } from "@/lib/server-data";
+import { getArchive, getEvents, getHealth, getLakes, getRainResponse, getSeries, getValidation } from "@/lib/server-data";
 
 type Params = Promise<{ id: string }>;
 
@@ -122,7 +123,7 @@ export default async function LakePage({ params }: { params: Params }) {
           <ShareButton title={name + " | Tidemark"} text={name + ": " + (latest?.area_ha?.toFixed(1) ?? "n/a") + " ha of open water in " + (latest ? formatMonth(latest.month) : "") + ", from Sentinel satellite data (research estimate, not official)."} />
         </div>
         <nav aria-label="On this page" className="chip-row flex flex-wrap gap-2.5 pt-2">
-          {[["#health-h", "Health index"], ["#records-h", "Records"], ["#same-h", "Same month"], ["#extent-h", "Water area"], ["#wheel-h", "Seasonal wheel"], ["#ledger-h", "Year by year"], ["#agree-h", "Two satellites"], ["#tn-h", "Then and now"], ["#tl-h", "Time-lapse"], ["#landscape-h", "3D landscape"], ["#rain-h", "Rain response"], ["#bloom-h", "Bloom indicators"], ["#events-h", "Flagged events"], ["#val-h", "Validation"], ["#citizen-h", "Photos"]].map(([href, label]) => (
+          {[["#health-h", "Health index"], ["#records-h", "Records"], ["#same-h", "Same month"], ["#evidence-h", "How we know"], ["#extent-h", "Water area"], ["#wheel-h", "Seasonal wheel"], ["#ledger-h", "Year by year"], ["#agree-h", "Two satellites"], ["#tn-h", "Then and now"], ["#tl-h", "Time-lapse"], ["#landscape-h", "3D landscape"], ["#rain-h", "Rain response"], ["#bloom-h", "Bloom indicators"], ["#events-h", "Flagged events"], ["#val-h", "Validation"], ["#citizen-h", "Photos"]].map(([href, label]) => (
             <a key={href} href={href} className="chip px-3.5 text-[0.8rem]">{label}</a>
           ))}
         </nav>
@@ -138,6 +139,11 @@ export default async function LakePage({ params }: { params: Params }) {
       <Reveal as="section" aria-labelledby="same-h" className="space-y-4">
         <h2 id="same-h" className="font-serif text-2xl font-semibold">Is that a lot for the time of year?</h2>
         <SameMonth rows={rows} name={name} />
+      </Reveal>
+
+      <Reveal as="section" aria-labelledby="evidence-h" className="space-y-4">
+        <h2 id="evidence-h" className="font-serif text-2xl font-semibold">How do we know?</h2>
+        <MonthEvidence rows={rows} archive={getArchive()} bbox={lake.bbox} lakeId={id} name={name} />
       </Reveal>
 
       <Reveal as="section" aria-labelledby="extent-h" className="space-y-4">
