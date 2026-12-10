@@ -59,6 +59,9 @@ test("the 3D library only downloads once the section is near the viewport", asyn
   await page.goto("/lakes/ulsoor/");
   await page.waitForTimeout(1500);
   const before = bytes;
-  await page.locator("#landscape-h").scrollIntoViewIfNeeded();
-  await expect.poll(() => bytes - before, { timeout: 15_000 }).toBeGreaterThan(300_000); // three.js is ~0.5 MB
+  // Scroll again on every check: on a busy machine the page can still be settling and move the section away.
+  await expect.poll(async () => {
+    await page.locator("#landscape-h").scrollIntoViewIfNeeded();
+    return bytes - before;
+  }, { timeout: 15_000 }).toBeGreaterThan(300_000); // three.js is ~0.5 MB
 });

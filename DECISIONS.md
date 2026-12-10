@@ -355,6 +355,12 @@ The pipeline writes no polygon for a month measured at 0 ha. The outline views n
 rather than a failed download (it had made "Then and now" show a load error, and D-048's note about "a recorded area
 but no outline file" was wrong: every such case was 0 ha).
 
+## D-060 Is that a lot for the time of year?
+Each lake page ranks a month (the latest by default) against the same calendar month in other years.
+Another year counts as clearly higher or lower only when the gap exceeds the two months' combined
+uncertainty; otherwise it is "too close to tell". Years with no usable scene are named and left out,
+and rows from a different sensor are marked. No percentile is given: about ten years is too few.
+
 ## D-059 Lake pages show how far the two satellites agree
 Each lake page plots radar area against optical area for the same month. Only months where optical
 covers at least 98% of the lake (the pipeline's own rule for an "optical" month) and is not flagged
