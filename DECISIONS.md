@@ -355,6 +355,13 @@ The pipeline writes no polygon for a month measured at 0 ha. The outline views n
 rather than a failed download (it had made "Then and now" show a load error, and D-048's note about "a recorded area
 but no outline file" was wrong: every such case was 0 ha).
 
+## D-059 Lake pages show how far the two satellites agree
+Each lake page plots radar area against optical area for the same month. Only months where optical
+covers at least 98% of the lake (the pipeline's own rule for an "optical" month) and is not flagged
+hazy are compared. It reports the median gap, and says one sensor reads higher only with at least 10
+months and 65% of them pointing the same way (both cut-offs are judgement calls). The passes are on
+different days, and agreement is not validation; the page says both.
+
 ## D-058 The data page explains every CSV column
 The data page has a table giving each column of the monthly CSV its unit, meaning and caveat (for example, that
 `unc_ha` is a geometric bound and not a confidence interval, and that an empty area is "not measured" while 0 is
