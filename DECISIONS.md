@@ -355,6 +355,12 @@ The pipeline writes no polygon for a month measured at 0 ha. The outline views n
 rather than a failed download (it had made "Then and now" show a load error, and D-048's note about "a recorded area
 but no outline file" was wrong: every such case was 0 ha).
 
+## D-058 The data page explains every CSV column
+The data page has a table giving each column of the monthly CSV its unit, meaning and caveat (for example, that
+`unc_ha` is a geometric bound and not a confidence interval, and that an empty area is "not measured" while 0 is
+measured dry). Wording follows the pipeline docs. A test compares the table with the header of every CSV, so adding or
+renaming a column without documenting it fails.
+
 ## D-057 Sitemap
 The site publishes `/sitemap.xml` listing every public page and each lake page once. `lastmod` is the newest data
 month, never the build date, so it only changes when the data does. A test checks that every listed address exists.

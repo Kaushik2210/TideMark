@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { REPO, repoFile, withBase } from "@/lib/data";
+import { ColumnGuide } from "@/components/ColumnGuide";
 import { CopyBlock } from "@/components/CopyBlock";
 import { formatMonth } from "@/lib/data";
 import { getLakes, getSeries } from "@/lib/server-data";
@@ -80,6 +81,11 @@ export default function DataPage() {
           More (Parquet time series, per-date optical extents, monthly fused extents as GeoJSON, rainfall,
           health and encroachment results) is in the <a className="underline" href={REPO}>repository&apos;s data folder</a>.
         </p>
+      </section>
+
+      <section aria-labelledby="cols-h" className="space-y-3">
+        <h2 id="cols-h" className="font-serif text-2xl font-semibold">What the CSV columns mean</h2>
+        <ColumnGuide />
       </section>
 
       <section aria-labelledby="cite-h" className="space-y-4">
