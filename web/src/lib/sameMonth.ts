@@ -1,4 +1,5 @@
 import { hasExtent } from "./data";
+import { headlineWarning } from "./evidence";
 import type { Row } from "./types";
 
 export interface Entry {
@@ -8,6 +9,8 @@ export interface Entry {
   /** How this year's water compares with the chosen month's: "same" means within the combined uncertainty. */
   verdict: "this" | "more" | "less" | "same";
   crossSensor: boolean;
+  /** Short reason to doubt this year's figure, if the data gives one. */
+  doubt: string | null;
 }
 
 export interface SameMonth {
@@ -34,6 +37,7 @@ export function sameMonth(rows: Row[], month: string): SameMonth | null {
       unc: r.unc_ha ?? 0,
       verdict: r.month === month ? "this" : Math.abs(d) <= u ? "same" : d > 0 ? "more" : "less",
       crossSensor: r.source !== chosen.source,
+      doubt: headlineWarning(r)?.short ?? null,
     };
   });
   entries.sort((a, b) => b.area - a.area);

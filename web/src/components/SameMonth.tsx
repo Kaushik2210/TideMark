@@ -69,6 +69,7 @@ export function SameMonth({ rows, name }: { rows: Row[]; name: string }) {
                 </span>
                 <span className={isThis ? "font-bold" : ""}>{e.area.toFixed(1)} ha ±{e.unc.toFixed(1)}</span>
                 <span className="text-muted">{VERDICT[e.verdict]}{e.crossSensor ? ", different sensor" : ""}</span>
+                {e.doubt ? <span className="font-semibold">Caution: {e.doubt}</span> : null}
               </span>
             </li>
           );

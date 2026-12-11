@@ -355,6 +355,10 @@ The pipeline writes no polygon for a month measured at 0 ha. The outline views n
 rather than a failed download (it had made "Then and now" show a load error, and D-048's note about "a recorded area
 but no outline file" was wrong: every such case was 0 ha).
 
+## D-063 Records and the same-month ranking mark doubtful months
+A record or a ranking row that rests on a month carrying a warning (D-062) says so. The months are
+not removed: dropping them would hide data on the strength of a flag that is itself unvalidated.
+
 ## D-062 A doubtful figure carries its warning with it
 When a month's two satellites disagree (D-061), or its figure uses a hazy photo, the warning appears
 beside the figure on the lake page, in the embeddable panel, in the share text, and in the monthly

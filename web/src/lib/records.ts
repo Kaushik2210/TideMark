@@ -1,4 +1,5 @@
 import { formatMonth, hasExtent } from "./data";
+import { headlineWarning } from "./evidence";
 import type { Row } from "./types";
 
 export interface LakeRecord {
@@ -52,6 +53,15 @@ export function biggestMove(rows: Row[], dir: "rise" | "drop"): Move | null {
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
+/** A sentence for a record that rests on a month the data gives reason to doubt. */
+const doubt = (...months: Row[]) =>
+  months
+    .flatMap((r) => {
+      const w = headlineWarning(r);
+      return w ? [` Caution for ${formatMonth(r.month)}: ${w.short}.`] : [];
+    })
+    .join("");
+
 /** A few plain, checkable records for one lake, each saying what it rests on. */
 export function lakeRecords(rows: Row[]): LakeRecord[] {
   const have = rows.filter(hasExtent);
@@ -63,7 +73,7 @@ export function lakeRecords(rows: Row[]): LakeRecord[] {
       id: "fullest",
       title: "Fullest month",
       value: `${top.area_ha.toFixed(1)} ha`,
-      note: `${formatMonth(top.month)}, from ${sensor} imagery. Open water only.`,
+      note: `${formatMonth(top.month)}, from ${sensor} imagery. Open water only.${doubt(top)}`,
       month: top.month,
     });
   }
@@ -85,7 +95,7 @@ export function lakeRecords(rows: Row[]): LakeRecord[] {
         id: dir,
         title: dir === "rise" ? "Biggest jump up" : "Biggest drop",
         value: `${dir === "rise" ? "+" : "−"}${Math.abs(m.delta).toFixed(1)} ha`,
-        note: `${formatMonth(m.from.month)} to ${formatMonth(m.to.month)}, larger than the combined measurement uncertainty.${m.crossSensor ? " The two months used different sensors, so part of this may be the sensors' definitions of water." : ""}`,
+        note: `${formatMonth(m.from.month)} to ${formatMonth(m.to.month)}, larger than the combined measurement uncertainty.${m.crossSensor ? " The two months used different sensors, so part of this may be the sensors' definitions of water." : ""}${doubt(m.from, m.to)}`,
         month: m.to.month,
       });
     }
