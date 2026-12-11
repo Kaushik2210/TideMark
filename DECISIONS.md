@@ -358,7 +358,7 @@ but no outline file" was wrong: every such case was 0 ha).
 ## D-062 A doubtful figure carries its warning with it
 When a month's two satellites disagree (D-061), or its figure uses a hazy photo, the warning appears
 beside the figure on the lake page, in the embeddable panel, in the share text, and in the monthly
-updates and feed. The link preview images and report card do not carry it yet.
+updates and feed. The downloadable report card and the link preview images carry it too.
 
 ## D-061 How do we know? A month with its working shown
 Each lake page can open any month and show which satellite produced the figure, both readings, every

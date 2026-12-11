@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { formatMonth, hasExtent } from "@/lib/data";
+import { headlineWarning } from "@/lib/evidence";
 import { getHealth, getLakes, getSeries } from "@/lib/server-data";
 
 const size = { width: 1200, height: 630 };
@@ -18,8 +19,10 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const latest = [...rows].reverse().find(hasExtent);
   const name = lake.name.replace(" (Halasuru Kere)", "");
 
+  const warning = latest ? headlineWarning(latest) : null;
+
   const W = 1080;
-  const H = 150;
+  const H = warning ? 110 : 150; // the chart gives up room to the warning
   const vals = rows.map((r) => (hasExtent(r) ? r.area_ha ?? 0 : null));
   const max = Math.max(...vals.filter((v): v is number => v !== null));
   let d = "";
@@ -46,6 +49,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
             <span style={{ fontSize: 44, color: "#9db0c7", marginLeft: 14 }}>{`ha of open water, ${latest ? formatMonth(latest.month) : ""}`}</span>
           </div>
           <div style={{ fontSize: 28, color: "#9db0c7", marginTop: 6 }}>{`Health index (experimental): ${Math.round(health.score)}, range ${Math.round(health.sensitivity_range[0])}-${Math.round(health.sensitivity_range[1])}`}</div>
+          {warning ? <div style={{ fontSize: 26, fontWeight: 700, color: "#fbbf24", marginTop: 8 }}>{warning.sentence}</div> : null}
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>

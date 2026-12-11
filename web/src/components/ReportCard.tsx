@@ -11,6 +11,8 @@ export interface ReportCardData {
   score: number;
   range: [number, number];
   lowCoverage: boolean;
+  /** Set when the month's figure should not be quoted without a caveat. */
+  warning?: string;
 }
 
 const W = 1200;
@@ -69,14 +71,21 @@ export function drawReportCard(canvas: HTMLCanvasElement, d: ReportCardData) {
   ctx.font = `400 26px ${sans}`;
   ctx.fillText(`Range ${d.range[0]} to ${d.range[1]} under other weightings${d.lowCoverage ? " · low coverage" : ""}`, 720, 415);
 
+  let divider = 470;
+  if (d.warning) {
+    ctx.fillStyle = "#fbbf24";
+    ctx.font = `700 24px ${sans}`;
+    divider = Math.max(divider, wrap(ctx, d.warning, 60, 455, W - 120, 30) + 22);
+  }
+
   ctx.fillStyle = "#17233a";
-  ctx.fillRect(60, 470, W - 120, 2);
+  ctx.fillRect(60, divider, W - 120, 2);
   ctx.fillStyle = "#9db0c7";
   ctx.font = `400 24px ${sans}`;
   wrap(
     ctx,
     "Research estimate from Sentinel-1/2 satellite data, not an official assessment. The index does not measure water quality, toxicity or safety. Method and failures: see the Tidemark methodology page.",
-    60, 515, W - 120, 34,
+    60, divider + 45, W - 120, 34,
   );
 }
 

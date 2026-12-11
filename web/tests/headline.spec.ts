@@ -42,3 +42,26 @@ for (const { id } of lakes) {
     else await expect(page.getByTestId("latest-warning")).toHaveCount(0);
   });
 }
+
+for (const { id } of lakes) {
+  test(`${id}: the downloaded report card draws the warning exactly when there is one`, async ({ page }) => {
+    // The card is a canvas, so record every string drawn on it.
+    await page.addInitScript(() => {
+      const w = window as unknown as { drawn: string[] };
+      w.drawn = [];
+      const original = CanvasRenderingContext2D.prototype.fillText;
+      CanvasRenderingContext2D.prototype.fillText = function (...args) {
+        w.drawn.push(String(args[0]));
+        return original.apply(this, args);
+      };
+    });
+    await page.goto(`/lakes/${id}/`);
+    const download = page.waitForEvent("download");
+    await page.getByTestId("report-card").click();
+    await download;
+    const text = (await page.evaluate(() => (window as unknown as { drawn: string[] }).drawn)).join(" ");
+    const w = headlineWarning(latestRow(id));
+    if (w) expect(text).toContain(w.sentence); // wrapped lines rejoin into the sentence
+    else expect(text).not.toContain("Treat with caution");
+  });
+}

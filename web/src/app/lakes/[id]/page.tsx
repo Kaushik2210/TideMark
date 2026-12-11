@@ -121,6 +121,7 @@ export default async function LakePage({ params }: { params: Params }) {
               sourceLabel: latest ? { optical: "Sentinel-2 optical", fused: "optical + radar fused", radar: "Sentinel-1 radar", none: "none" }[latest.source] : "none",
               score: Math.round(health.score), range: health.sensitivity_range.map(Math.round) as [number, number],
               lowCoverage: health.low_coverage,
+              warning: warning?.sentence,
             }}
           />
           <a className="chip chip-square tone-hot" href={withBase(`/downloads/${id}_monthly.csv`)} download>

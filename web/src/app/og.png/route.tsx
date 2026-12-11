@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { formatMonth, hasExtent } from "@/lib/data";
+import { headlineWarning } from "@/lib/evidence";
 import { getLakes, getSeries } from "@/lib/server-data";
 
 const size = { width: 1200, height: 630 };
@@ -22,6 +23,7 @@ export function GET() {
             <div key={r.name} style={{ display: "flex", flexDirection: "column" }}>
               <span style={{ color: "#9db0c7", fontSize: 26 }}>{r.name}</span>
               <span style={{ color: "#38bdf8", fontWeight: 700 }}>{`${r.latest?.area_ha?.toFixed(1)} ha`}</span>
+              {r.latest && headlineWarning(r.latest) ? <span style={{ color: "#fbbf24", fontSize: 20 }}>{`Caution: ${headlineWarning(r.latest)!.short}`}</span> : null}
             </div>
           ))}
           <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", color: "#9db0c7", fontSize: 24 }}>
