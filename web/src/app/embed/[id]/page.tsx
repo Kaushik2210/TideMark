@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { SourceMark } from "@/components/SourceMark";
 import { Sparkline } from "@/components/Sparkline";
 import { formatMonth, hasExtent } from "@/lib/data";
+import { headlineWarning } from "@/lib/evidence";
 import { getLakes, getSeries } from "@/lib/server-data";
 import { siteUrl } from "@/lib/site";
 
@@ -25,6 +26,7 @@ export default async function EmbedPage({ params }: { params: Params }) {
   const rows = getSeries(id);
   const latest = [...rows].reverse().find(hasExtent);
   const name = lake.name.replace(" (Halasuru Kere)", "");
+  const warning = latest ? headlineWarning(latest) : null;
   return (
     <div className="mx-auto max-w-md space-y-3 p-4">
       <div>
@@ -35,6 +37,7 @@ export default async function EmbedPage({ params }: { params: Params }) {
         <div className="num">
           <p className="text-4xl font-semibold">{latest.area_ha?.toFixed(1)} <span className="text-lg font-normal text-muted">ha</span></p>
           <p className="text-sm text-muted">{formatMonth(latest.month)} · <SourceMark source={latest.source} /> · ± {latest.unc_ha?.toFixed(1)} ha</p>
+          {warning ? <p className="mt-1 text-sm font-semibold" data-testid="latest-warning">{warning.sentence}</p> : null}
         </div>
       ) : null}
       <div>

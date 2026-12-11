@@ -19,6 +19,23 @@ const day = (iso: string) => {
 };
 const passes = (n: number | null) => (n === null ? "radar" : `${n} radar ${n === 1 ? "pass" : "passes"}`);
 
+export interface HeadlineWarning { short: string; sentence: string }
+
+/** The warnings serious enough to travel with the figure wherever it is quoted on its own. */
+export function headlineWarning(r: Row): HeadlineWarning | null {
+  const found = monthEvidence(r).cautions;
+  if (found.some((c) => c.id === "disagree")) {
+    return {
+      short: "the two satellites disagree",
+      sentence: `Treat with caution: the two satellites disagree this month (camera ${r.optical_ha!.toFixed(1)} ha, radar ${r.radar_ha!.toFixed(1)} ha).`,
+    };
+  }
+  if (r.source !== "radar" && found.some((c) => c.id === "haze")) {
+    return { short: "hazy photo", sentence: "Treat with caution: haze or thin cloud affected this month's photo." };
+  }
+  return null;
+}
+
 /** What one month's figure rests on, and every reason in the data to be careful with it. */
 export function monthEvidence(r: Row): Evidence {
   if (!hasExtent(r)) return { how: "No usable optical or radar scene this month, so there is no figure. That is not the same as a dry lake.", cautions: [] };

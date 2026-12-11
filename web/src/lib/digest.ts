@@ -1,4 +1,5 @@
 import { EVENT_TYPES } from "./eventTypes";
+import { headlineWarning } from "./evidence";
 import { formatMonth, hasExtent } from "./data";
 import { getEvents, getLakes, getSeries } from "./server-data";
 import type { Row } from "./types";
@@ -57,6 +58,8 @@ export function buildDigests(count = 12): Digest[] {
         describeChange(cur, rows[i - 1], formatMonth(rows[i - 1]?.month ?? month)),
         describeChange(cur, rows[i - 12], `${formatMonth(rows[i - 12].month)} (a year earlier)`),
       ];
+      const warning = headlineWarning(cur);
+      if (warning) lines.splice(1, 0, warning.sentence); // before the comparisons it casts doubt on
       for (const e of events[l.id].filter((x) => x.month === month)) {
         lines.push(`Flagged: ${EVENT_TYPES[e.type]?.label ?? e.type}. This is a candidate signal, not a confirmed event.`);
       }

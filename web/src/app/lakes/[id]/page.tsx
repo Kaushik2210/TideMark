@@ -24,6 +24,7 @@ import { SeasonalLandscape } from "@/components/SeasonalLandscape";
 import { ShareButton } from "@/components/ShareButton";
 import { SourceMark } from "@/components/SourceMark";
 import { formatMonth, hasExtent, repoFile, withBase } from "@/lib/data";
+import { headlineWarning } from "@/lib/evidence";
 import { SITE_URL } from "@/lib/site";
 import { getArchive, getEvents, getHealth, getLakes, getRainResponse, getSeries, getValidation } from "@/lib/server-data";
 
@@ -66,6 +67,7 @@ export default async function LakePage({ params }: { params: Params }) {
   const name = lake.name.replace(" (Halasuru Kere)", "");
   const have = rows.filter(hasExtent);
   const latest = have[have.length - 1];
+  const warning = latest ? headlineWarning(latest) : null;
   const water = validation.water_level.filter((e) => e.lake === id);
   const foam = validation.foam.filter((e) => e.lake === id);
   const optical = have.filter((r) => r.source === "optical").length;
@@ -86,6 +88,11 @@ export default async function LakePage({ params }: { params: Params }) {
             <dt className="text-muted">Latest open water</dt>
             <dd className="text-2xl font-semibold">{latest?.area_ha != null ? <CountUp value={latest.area_ha} decimals={1} /> : "n/a"} ha</dd>
             <dd className="text-muted">{latest ? formatMonth(latest.month) : ""} · {latest ? <SourceMark source={latest.source} label={false} /> : null}</dd>
+            {warning ? (
+              <dd data-testid="latest-warning">
+                <a className="tap inline-block underline decoration-2 underline-offset-4" href="#evidence-h">Caution: {warning.short}</a>
+              </dd>
+            ) : null}
           </div>
           <div>
             <dt className="text-muted">OpenStreetMap outline</dt>
@@ -120,7 +127,7 @@ export default async function LakePage({ params }: { params: Params }) {
             Download monthly data (CSV)
           </a>
           <PrintButton />
-          <ShareButton title={name + " | Tidemark"} text={name + ": " + (latest?.area_ha?.toFixed(1) ?? "n/a") + " ha of open water in " + (latest ? formatMonth(latest.month) : "") + ", from Sentinel satellite data (research estimate, not official)."} />
+          <ShareButton title={name + " | Tidemark"} text={name + ": " + (latest?.area_ha?.toFixed(1) ?? "n/a") + " ha of open water in " + (latest ? formatMonth(latest.month) : "") + ", from Sentinel satellite data (research estimate, not official)." + (warning ? " " + warning.sentence : "")} />
         </div>
         <nav aria-label="On this page" className="chip-row flex flex-wrap gap-2.5 pt-2">
           {[["#health-h", "Health index"], ["#records-h", "Records"], ["#same-h", "Same month"], ["#evidence-h", "How we know"], ["#extent-h", "Water area"], ["#wheel-h", "Seasonal wheel"], ["#ledger-h", "Year by year"], ["#agree-h", "Two satellites"], ["#tn-h", "Then and now"], ["#tl-h", "Time-lapse"], ["#landscape-h", "3D landscape"], ["#rain-h", "Rain response"], ["#bloom-h", "Bloom indicators"], ["#events-h", "Flagged events"], ["#val-h", "Validation"], ["#citizen-h", "Photos"]].map(([href, label]) => (
