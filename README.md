@@ -17,6 +17,11 @@ foam, floating-mat and chlorophyll indicators.
 ## What is on the site
 
 - **Map** with a 2016-to-now time slider, before/after comparison and a layer of lost ("ghost") lakes.
+- **How do we know?** Any month with its working shown: which satellite, both readings, reasons to doubt it, and the
+  photo with the counted water outlined. Figures the data gives reason to doubt carry a warning everywhere they appear,
+  and are [listed with the data](https://kaushik2210.github.io/TideMark/data/#check-h).
+- **Reading a month fairly:** it is ranked against the same month in other years, radar is plotted against optical,
+  and records, a year-by-year ledger and a seasonal wheel put it in context.
 - **Lake pages:** experimental health score, area and rainfall charts, flagged candidate events, a report-card image,
   [Then and now](https://kaushik2210.github.io/TideMark/lakes/bellandur/#tn-h) swipe, a time-lapse you can save as
   video, a seasonal 3D landscape, a play-it-as-sound view and a rain-response analysis

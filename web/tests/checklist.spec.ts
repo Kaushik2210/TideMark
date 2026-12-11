@@ -43,3 +43,10 @@ test("lakes page: a lake card carries the same flag as its lake page for the new
     else await expect(flag).toHaveCount(0);
   }
 });
+
+test("method page explains when a figure is flagged and links to the list", async ({ page }) => {
+  await page.goto("/methodology/");
+  const section = page.locator('section[aria-labelledby="warnings"]');
+  await expect(section).toContainText("satellites disagree");
+  await expect(section.getByRole("link", { name: /months to double-check/ })).toHaveAttribute("href", /\/data\/#check-h/);
+});

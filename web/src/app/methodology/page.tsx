@@ -103,6 +103,21 @@ export default function MethodologyPage() {
         </p>
       </Section>
 
+      <Section id="warnings" title="When a figure gets a warning">
+        <p>
+          A figure carries a caution wherever it appears if either of two things is true. <strong>The two
+          satellites disagree:</strong> the camera saw at least 98% of the lake, one reading is at least one
+          and a half times the other, and they are at least 5 ha apart. <strong>The photo was hazy:</strong> the
+          figure uses a camera image that looks contaminated by haze or thin cloud.
+        </p>
+        <p>
+          Both cut-offs are judgement calls, and a warning does not say which reading is right. A month without
+          one has not been verified. The <Link className="underline" href="/data/#check-h">months to
+          double-check</Link> are listed with the data, and each lake page shows any month&apos;s working under
+          &ldquo;How do we know?&rdquo;.
+        </p>
+      </Section>
+
       <Section id="candidates" title="Candidate signals (bloom, foam, anomalies)">
         <p>
           <strong>Floating mats</strong> are flagged where the floating algae index is high over a quarter of
