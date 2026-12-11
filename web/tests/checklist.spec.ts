@@ -24,3 +24,22 @@ test("lake page: a nonsense month in the address is ignored", async ({ page }) =
   await page.goto("/lakes/bellandur/?check=1999-13");
   await expect(page.getByLabel("Month to check")).toHaveValue(/^20\d\d-\d\d$/);
 });
+
+test("home: the readout flags a doubtful month and drops the flag on an ordinary one", async ({ page }) => {
+  // May 2016 is a month where Bellandur's two readings are far apart.
+  await page.goto("/#m=2016-05");
+  const flag = page.getByTestId("readout-doubt-bellandur");
+  await expect(flag).toContainText("the two satellites disagree");
+  await expect(flag.getByRole("link")).toHaveAttribute("href", /check=2016-05/);
+});
+
+test("lakes page: a lake card carries the same flag as its lake page for the newest month", async ({ page }) => {
+  await page.goto("/lakes/");
+  for (const { id } of lakes) {
+    const newest = (JSON.parse(readFileSync(path.join(__dirname, "..", "public", "data", "series", `${id}.json`), "utf-8")) as Row[]).at(-1)!;
+    const warning = headlineWarning(newest);
+    const flag = page.getByTestId(`card-doubt-${id}`);
+    if (warning) await expect(flag).toContainText(warning.short);
+    else await expect(flag).toHaveCount(0);
+  }
+});

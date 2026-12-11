@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { SceneStrip } from "./SceneStrip";
+import { DoubtLink } from "./DoubtLink";
+import { headlineWarning } from "@/lib/evidence";
 import { SatelliteCredit } from "./SatelliteCredit";
 import { CompareView } from "./CompareView";
 import { LakeMap, type BaseMode, type FlyTo, type GhostProps } from "./LakeMap";
@@ -435,6 +437,11 @@ export function MapExplorer({ archive, places }: { archive: SceneArchive; places
                         <td colSpan={2} className="py-2 text-muted">No usable scene (cloud, and no radar scene)</td>
                       )}
                     </tr>
+                    {row && headlineWarning(row) ? (
+                      <tr>
+                        <td colSpan={3}><DoubtLink row={row} lakeId={lake.id} testId={`readout-doubt-${lake.id}`} /></td>
+                      </tr>
+                    ) : null}
                     <tr aria-hidden="true" className={hoverLake === lake.id ? "bg-surface-2" : ""}>
                       <td colSpan={3} className="pb-2">
                         <MiniTrend rows={series[lake.id] ?? []} months={months} idx={idx} active={hoverLake === lake.id} onScrub={(i) => { setPlaying(false); setIdx(i); }} />

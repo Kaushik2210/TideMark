@@ -6,6 +6,7 @@ import { Flip } from "gsap/Flip";
 import { AnimatedNumber } from "./AnimatedNumber";
 import { MiniTrend } from "./MiniTrend";
 import { Reveal } from "./Reveal";
+import { DoubtLink } from "./DoubtLink";
 import { SourceMark } from "./SourceMark";
 import { WaterStripes } from "./WaterStripes";
 import { fmtHa, formatMonth } from "@/lib/data";
@@ -315,6 +316,7 @@ export function LakesExplorer({ lakes, series }: { lakes: LakeIndex[]; series: R
                       {row && row.source !== "none" && row.area_ha !== null ? <><AnimatedNumber value={row.area_ha} /> ha</> : <span className="text-base font-normal text-muted">no usable scene</span>}
                     </dd>
                     {row && row.source !== "none" ? <dd><SourceMark source={row.source} /></dd> : null}
+                    <dd><DoubtLink row={row} lakeId={l.id} testId={`card-doubt-${l.id}`} /></dd>
                   </div>
                   <div>
                     <dt className="text-muted">Health index</dt>
