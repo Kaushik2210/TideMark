@@ -19,6 +19,15 @@ export function MonthEvidence({ rows, archive, bbox, lakeId, name }: { rows: Row
   const scene = archive.months[row.month];
   const wantOutline = photo && Boolean(scene) && hasExtent(row) && row.area_ha > 0;
 
+  // A link can ask for a month: /lakes/<id>/?check=YYYY-MM. Unknown values are ignored.
+  useEffect(() => {
+    const asked = new URLSearchParams(window.location.search).get("check");
+    const found = rows.findIndex((r) => r.month === asked);
+    if (found < 0) return;
+    const frame = requestAnimationFrame(() => setI(found));
+    return () => cancelAnimationFrame(frame);
+  }, [rows]);
+
   useEffect(() => {
     if (!wantOutline) return;
     let live = true;

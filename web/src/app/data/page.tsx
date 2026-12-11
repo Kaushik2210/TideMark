@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { REPO, repoFile, withBase } from "@/lib/data";
 import { ColumnGuide } from "@/components/ColumnGuide";
 import { CopyBlock } from "@/components/CopyBlock";
+import { DoubtfulMonths } from "@/components/DoubtfulMonths";
 import { formatMonth } from "@/lib/data";
 import { getLakes, getSeries } from "@/lib/server-data";
 import { SITE_URL } from "@/lib/site";
@@ -86,6 +87,11 @@ export default function DataPage() {
       <section aria-labelledby="cols-h" className="space-y-3">
         <h2 id="cols-h" className="font-serif text-2xl font-semibold">What the CSV columns mean</h2>
         <ColumnGuide />
+      </section>
+
+      <section aria-labelledby="check-h" className="space-y-3">
+        <h2 id="check-h" className="font-serif text-2xl font-semibold">Months to double-check</h2>
+        <DoubtfulMonths lakes={lakes.map((l) => ({ id: l.id, name: l.name.replace(" (Halasuru Kere)", ""), rows: getSeries(l.id) }))} />
       </section>
 
       <section aria-labelledby="cite-h" className="space-y-4">

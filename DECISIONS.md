@@ -355,6 +355,11 @@ The pipeline writes no polygon for a month measured at 0 ha. The outline views n
 rather than a failed download (it had made "Then and now" show a load error, and D-048's note about "a recorded area
 but no outline file" was wrong: every such case was 0 ha).
 
+## D-064 A list of months to double-check
+The data page lists, per lake, every month carrying a warning (D-062), each linking to that month in
+"How do we know?" (via ?check=YYYY-MM). The page says an unlisted month is not thereby verified.
+The CSV files are unchanged.
+
 ## D-063 Records and the same-month ranking mark doubtful months
 A record or a ranking row that rests on a month carrying a warning (D-062) says so. The months are
 not removed: dropping them would hide data on the strength of a flag that is itself unvalidated.
