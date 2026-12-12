@@ -12,6 +12,8 @@ export interface Evidence {
 /** The sensors "disagree" when one reads at least half as much again as the other and the gap is at least 5 ha. */
 const RATIO = 1.5;
 const MIN_GAP_HA = 5;
+/** The numbers behind the "two satellites disagree" warning, shared with the glossary so the two cannot drift apart. */
+export const DISAGREE = { coverage: 0.98, gapHa: MIN_GAP_HA, ratio: RATIO } as const;
 
 const day = (iso: string) => {
   const [y, m, d] = iso.split("-").map(Number);
@@ -47,7 +49,7 @@ export function monthEvidence(r: Row): Evidence {
 
   const cautions: Caution[] = [];
   const { optical_ha: o, radar_ha: s } = r;
-  if (o !== null && s !== null && (r.optical_coverage ?? 0) >= 0.98 && Math.abs(o - s) >= MIN_GAP_HA && Math.max(o, s) >= RATIO * Math.min(o, s)) {
+  if (o !== null && s !== null && (r.optical_coverage ?? 0) >= DISAGREE.coverage && Math.abs(o - s) >= MIN_GAP_HA && Math.max(o, s) >= RATIO * Math.min(o, s)) {
     cautions.push({ id: "disagree", title: "The two satellites disagree", text: `The camera measured ${o.toFixed(1)} ha and radar ${s.toFixed(1)} ha. Treat the figure as uncertain by far more than its stated ± range.` });
   }
   if (r.haze) cautions.push({ id: "haze", title: "Haze or thin cloud", text: "The camera's view looks contaminated, so the water may be mapped wrongly." });

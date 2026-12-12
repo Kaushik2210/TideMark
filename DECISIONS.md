@@ -355,6 +355,12 @@ The pipeline writes no polygon for a month measured at 0 ha. The outline views n
 rather than a failed download (it had made "Then and now" show a load error, and D-048's note about "a recorded area
 but no outline file" was wrong: every such case was 0 ha).
 
+## D-069 A glossary page
+A plain-language /glossary/ defines the terms used on the lake pages and says what each warning does and
+does not claim. The thresholds quoted for the "two satellites disagree" warning are read from the same
+exported constant the warning uses, and a test checks the page against it, so the two cannot drift apart.
+Linked from the footer and listed in the sitemap.
+
 ## D-068 How was each month measured?
 Each lake page shows every month of its record as a cell by source: photo, photo and radar, radar alone,
 or nothing usable, with counts in words and a table. Shape and fill both change with the source so it

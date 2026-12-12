@@ -10,6 +10,7 @@ const FOOT_LINKS: { href: string; label: string; external?: boolean }[] = [
   { href: "/data/", label: "Downloads and licences" },
   { href: "/contribute/", label: "Contribute" },
   { href: "/updates/", label: "Monthly updates" },
+  { href: "/glossary/", label: "Glossary" },
   { href: "/story/", label: "The story" },
   { href: "/moment/", label: "Your month" },
 ];

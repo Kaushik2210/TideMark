@@ -4,7 +4,7 @@ import { getLakes, getSeries } from "@/lib/server-data";
 
 export const dynamic = "force-static";
 
-const PAGES = ["/", "/lakes/", "/moment/", "/story/", "/data/", "/methodology/", "/contribute/", "/updates/"];
+const PAGES = ["/", "/lakes/", "/moment/", "/story/", "/data/", "/methodology/", "/glossary/", "/contribute/", "/updates/"];
 
 /** Every public page. lastModified is the newest data month (never the build date), so it only changes when the data does. */
 export default function sitemap(): MetadataRoute.Sitemap {
