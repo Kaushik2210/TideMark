@@ -27,3 +27,10 @@ for (const { id, name } of lakes) {
     await expect(page.getByRole("link", { name: /Follow .* \(Atom feed\)/ })).toHaveAttribute("href", new RegExp(`/lakes/${id}/feed\\.xml`));
   });
 }
+
+test("updates page links every lake's own feed", async ({ page }) => {
+  await page.goto("/updates/");
+  const box = page.getByTestId("lake-feeds");
+  await expect(box.getByRole("link")).toHaveCount(lakes.length);
+  for (const { id } of lakes) await expect(box.locator(`a[href$="/lakes/${id}/feed.xml"]`)).toHaveCount(1);
+});

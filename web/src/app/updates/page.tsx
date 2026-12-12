@@ -4,6 +4,7 @@ import { Reveal } from "@/components/Reveal";
 import { ShareButton } from "@/components/ShareButton";
 import { formatMonth, withBase } from "@/lib/data";
 import { buildDigests } from "@/lib/digest";
+import { getLakes } from "@/lib/server-data";
 import { siteUrl, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -30,6 +31,14 @@ export default function UpdatesPage() {
             Subscribe (Atom feed)
           </a>
           <span className="text-muted">Works in any feed reader; a new entry appears after each monthly data update.</span>
+        </p>
+        <p className="flex flex-wrap items-center gap-3 text-sm" data-testid="lake-feeds">
+          <span className="text-muted">Only one lake:</span>
+          {getLakes().map((l) => (
+            <a key={l.id} className="chip chip-square" href={withBase(`/lakes/${l.id}/feed.xml`)}>
+              {l.name.replace(" (Halasuru Kere)", "")} (Atom feed)
+            </a>
+          ))}
         </p>
       </header>
 
