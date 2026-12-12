@@ -21,6 +21,7 @@ import { ThenNow } from "@/components/ThenNow";
 import { TimeLapse } from "@/components/TimeLapse";
 import { RainResponseChart } from "@/components/RainResponseChart";
 import { ReportCard } from "@/components/ReportCard";
+import { SourceCoverage } from "@/components/SourceCoverage";
 import { SameMonth } from "@/components/SameMonth";
 import { SeasonalLandscape } from "@/components/SeasonalLandscape";
 import { ShareButton } from "@/components/ShareButton";
@@ -156,6 +157,11 @@ export default async function LakePage({ params }: { params: Params }) {
       <Reveal as="section" aria-labelledby="change-h" className="space-y-4">
         <h2 id="change-h" className="font-serif text-2xl font-semibold">Is there less water than there used to be?</h2>
         <LongChange rows={rows} name={name} />
+      </Reveal>
+
+      <Reveal as="section" aria-labelledby="coverage-h" className="space-y-4">
+        <h2 id="coverage-h" className="font-serif text-2xl font-semibold">How was each month measured?</h2>
+        <SourceCoverage rows={rows} name={name} />
       </Reveal>
 
       <Reveal as="section" aria-labelledby="same-h" className="space-y-4">

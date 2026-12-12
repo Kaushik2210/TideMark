@@ -355,6 +355,13 @@ The pipeline writes no polygon for a month measured at 0 ha. The outline views n
 rather than a failed download (it had made "Then and now" show a load error, and D-048's note about "a recorded area
 but no outline file" was wrong: every such case was 0 ha).
 
+## D-068 How was each month measured?
+Each lake page shows every month of its record as a cell by source: photo, photo and radar, radar alone,
+or nothing usable, with counts in words and a table. Shape and fill both change with the source so it
+does not rely on colour. Months before the record starts are left blank, not shown as missing data.
+It makes visible how much of a lake's record, mostly the monsoon, rests on radar, which defines water a
+little differently from photos (see the method page).
+
 ## D-067 A feed for each lake
 Each lake page has its own Atom feed (/lakes/<id>/feed.xml), advertised to feed readers and linked from
 the page, so someone who follows one lake does not get the other two. Entries reuse the site-wide digest
