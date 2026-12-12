@@ -355,6 +355,15 @@ The pipeline writes no polygon for a month measured at 0 ha. The outline views n
 rather than a failed download (it had made "Then and now" show a load error, and D-048's note about "a recorded area
 but no outline file" was wrong: every such case was 0 ha).
 
+## D-065 Is there less water than there used to be?
+Each lake page compares the first 36 months of the record with the latest 36, one calendar month at a
+time so the seasons cancel. A calendar month counts as changed if its median moved by at least 10%;
+"less" or "more" needs 75% of the months (at least 9 comparable) to agree, otherwise the answer is
+"about the same" or "no consistent change". The comparison is repeated without the months carrying a
+warning (D-062), and if the answer differs the page says it depends on them. The 10%, 75% and 36-month
+choices are judgement calls. Regional rain for both windows is shown beside the answer, and the page
+says these are two snapshots, not a trend, and say nothing about cause.
+
 ## D-064 A list of months to double-check
 The data page lists, per lake, every month carrying a warning (D-062), each linking to that month in
 "How do we know?" (via ?check=YYYY-MM). The page says an unlisted month is not thereby verified.
