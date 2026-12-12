@@ -355,6 +355,12 @@ The pipeline writes no polygon for a month measured at 0 ha. The outline views n
 rather than a failed download (it had made "Then and now" show a load error, and D-048's note about "a recorded area
 but no outline file" was wrong: every such case was 0 ha).
 
+## D-066 An "In short" summary on each lake page
+Each lake page opens with a few sentences built only from analyses already on the page (latest figure
+and its warning, rank against the same month, then-versus-recent answer), ending with the research
+caveat, plus a copy button for the same words so it can be quoted with its caveats attached. It adds no
+new claims and no model-written text; every sentence is a template filled from the data.
+
 ## D-065 Is there less water than there used to be?
 Each lake page compares the first 36 months of the record with the latest 36, one calendar month at a
 time so the seasons cancel. A calendar month counts as changed if its median moved by at least 10%;

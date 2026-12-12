@@ -9,6 +9,7 @@ import { EventTimeline } from "@/components/EventTimeline";
 import { HealthCard } from "@/components/HealthCard";
 import { LakeRecords } from "@/components/LakeRecords";
 import { LongChange } from "@/components/LongChange";
+import { LakeSummary } from "@/components/LakeSummary";
 import { ListenLake } from "@/components/ListenLake";
 import { MonthEvidence } from "@/components/MonthEvidence";
 import { PrintButton } from "@/components/PrintButton";
@@ -132,11 +133,16 @@ export default async function LakePage({ params }: { params: Params }) {
           <ShareButton title={name + " | Tidemark"} text={name + ": " + (latest?.area_ha?.toFixed(1) ?? "n/a") + " ha of open water in " + (latest ? formatMonth(latest.month) : "") + ", from Sentinel satellite data (research estimate, not official)." + (warning ? " " + warning.sentence : "")} />
         </div>
         <nav aria-label="On this page" className="chip-row flex flex-wrap gap-2.5 pt-2">
-          {[["#health-h", "Health index"], ["#records-h", "Records"], ["#change-h", "Less water?"], ["#same-h", "Same month"], ["#evidence-h", "How we know"], ["#extent-h", "Water area"], ["#wheel-h", "Seasonal wheel"], ["#ledger-h", "Year by year"], ["#agree-h", "Two satellites"], ["#tn-h", "Then and now"], ["#tl-h", "Time-lapse"], ["#landscape-h", "3D landscape"], ["#rain-h", "Rain response"], ["#bloom-h", "Bloom indicators"], ["#events-h", "Flagged events"], ["#val-h", "Validation"], ["#citizen-h", "Photos"]].map(([href, label]) => (
+          {[["#summary-h", "In short"], ["#health-h", "Health index"], ["#records-h", "Records"], ["#change-h", "Less water?"], ["#same-h", "Same month"], ["#evidence-h", "How we know"], ["#extent-h", "Water area"], ["#wheel-h", "Seasonal wheel"], ["#ledger-h", "Year by year"], ["#agree-h", "Two satellites"], ["#tn-h", "Then and now"], ["#tl-h", "Time-lapse"], ["#landscape-h", "3D landscape"], ["#rain-h", "Rain response"], ["#bloom-h", "Bloom indicators"], ["#events-h", "Flagged events"], ["#val-h", "Validation"], ["#citizen-h", "Photos"]].map(([href, label]) => (
             <a key={href} href={href} className="chip px-3.5 text-[0.8rem]">{label}</a>
           ))}
         </nav>
       </header>
+
+      <Reveal as="section" aria-labelledby="summary-h" className="space-y-4">
+        <h2 id="summary-h" className="font-serif text-2xl font-semibold">In short</h2>
+        <LakeSummary rows={rows} name={name} />
+      </Reveal>
 
       <Reveal><HealthCard health={health} name={name} /></Reveal>
 
