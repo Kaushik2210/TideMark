@@ -43,6 +43,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const card = SITE_URL + "/lakes/" + id + "/og.png";
   return {
     title: name,
+    alternates: { types: { "application/atom+xml": SITE_URL + "/lakes/" + id + "/feed.xml" } },
     openGraph: { title: name + " | Tidemark", images: [{ url: card, width: 1200, height: 630, alt: name + ": open water from satellite data" }] },
     twitter: { card: "summary_large_image", images: [card] },
   };
@@ -130,6 +131,7 @@ export default async function LakePage({ params }: { params: Params }) {
             Download monthly data (CSV)
           </a>
           <PrintButton />
+          <a className="chip chip-square" href={withBase(`/lakes/${id}/feed.xml`)}>Follow {name} (Atom feed)</a>
           <ShareButton title={name + " | Tidemark"} text={name + ": " + (latest?.area_ha?.toFixed(1) ?? "n/a") + " ha of open water in " + (latest ? formatMonth(latest.month) : "") + ", from Sentinel satellite data (research estimate, not official)." + (warning ? " " + warning.sentence : "")} />
         </div>
         <nav aria-label="On this page" className="chip-row flex flex-wrap gap-2.5 pt-2">

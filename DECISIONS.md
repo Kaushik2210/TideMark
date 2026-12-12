@@ -355,6 +355,12 @@ The pipeline writes no polygon for a month measured at 0 ha. The outline views n
 rather than a failed download (it had made "Then and now" show a load error, and D-048's note about "a recorded area
 but no outline file" was wrong: every such case was 0 ha).
 
+## D-067 A feed for each lake
+Each lake page has its own Atom feed (/lakes/<id>/feed.xml), advertised to feed readers and linked from
+the page, so someone who follows one lake does not get the other two. Entries reuse the site-wide digest
+lines (including the warning from D-062) and link to that month's evidence. Dates come from the data month,
+never from build time, as in the site-wide feed.
+
 ## D-066 An "In short" summary on each lake page
 Each lake page opens with a few sentences built only from analyses already on the page (latest figure
 and its warning, rank against the same month, then-versus-recent answer), ending with the research
