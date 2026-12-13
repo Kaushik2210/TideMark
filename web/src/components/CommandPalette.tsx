@@ -14,6 +14,7 @@ const PAGES: Omit<Item, "id" | "keys">[] = [
   { label: "The story so far", hint: "Guided tour", href: "/story/" },
   { label: "Updates", hint: "Monthly changes", href: "/updates/" },
   { label: "Method and validation", hint: "How it works, where it fails", href: "/methodology/" },
+  { label: "Glossary", hint: "What each term and warning means, in plain words", href: "/glossary/" },
   { label: "Data and downloads", hint: "Open data", href: "/data/" },
   { label: "Contribute", hint: "Report a photo or an observation", href: "/contribute/" },
 ];

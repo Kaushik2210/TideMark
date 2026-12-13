@@ -43,3 +43,13 @@ test("evidence cautions each link to a glossary entry that exists", async ({ pag
   await page.goto(href!);
   await expect(page.locator("#disagree")).toBeVisible();
 });
+
+test("Ctrl+K finds the glossary, by its name and by a word in its description", async ({ page }) => {
+  for (const q of ["glossary", "warning"]) {
+    await page.goto("/lakes/");
+    await page.getByRole("button", { name: "Search pages and lakes" }).click();
+    await page.getByRole("combobox", { name: "Search pages and lakes" }).fill(q);
+    await page.getByTestId("palette").getByRole("option", { name: /Glossary/ }).first().click();
+    await expect(page).toHaveURL(/\/glossary\/$/);
+  }
+});

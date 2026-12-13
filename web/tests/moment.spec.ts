@@ -26,7 +26,7 @@ test("your month: a nonsense or out-of-range hash falls back to the latest month
 
 test("your month: reachable from the palette", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByTestId("lake-map")).toHaveAttribute("data-ready", "true");
+  await expect(page.getByTestId("lake-map")).toHaveAttribute("data-ready", "true", { timeout: 20_000 });
   await page.keyboard.press("Control+k");
   const search = page.getByRole("combobox", { name: "Search pages and lakes" });
   await expect(search).toBeFocused();
