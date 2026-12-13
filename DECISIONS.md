@@ -360,6 +360,7 @@ A plain-language /glossary/ defines the terms used on the lake pages and says wh
 does not claim. The thresholds quoted for the "two satellites disagree" warning are read from the same
 exported constant the warning uses, and a test checks the page against it, so the two cannot drift apart.
 Linked from the footer and listed in the sitemap.
+Each reason to be careful under "How do we know?" links to its entry.
 
 ## D-068 How was each month measured?
 Each lake page shows every month of its record as a cell by source: photo, photo and radar, radar alone,

@@ -2,8 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { formatMonth, hasExtent, withBase } from "@/lib/data";
-import { monthEvidence } from "@/lib/evidence";
+import { monthEvidence, type Caution } from "@/lib/evidence";
 import type { Row, SceneArchive } from "@/lib/types";
+
+/** Which glossary entry explains each reason to be careful. */
+const GLOSSARY: Record<Caution["id"], string> = {
+  disagree: "disagree", haze: "haze", plants: "floating-mat", "radar-only": "radar", "one-pass": "radar", mixed: "fused", zero: "open-water",
+};
 
 type Box = [number, number, number, number];
 type Ring = [number, number][];
@@ -81,7 +86,9 @@ export function MonthEvidence({ rows, archive, bbox, lakeId, name }: { rows: Row
             <h3 className="font-semibold">Reasons to be careful</h3>
             <ul className="mt-2 space-y-2">
               {cautions.map((c) => (
-                <li key={c.id} className="note text-sm"><strong>{c.title}.</strong> {c.text}</li>
+                <li key={c.id} className="note text-sm"><strong>{c.title}.</strong> {c.text}{" "}
+                  <a className="tap inline-flex items-center underline underline-offset-4" href={withBase(`/glossary/#${GLOSSARY[c.id]}`)}>What does this mean?<span className="sr-only"> ({c.title})</span></a>
+                </li>
               ))}
             </ul>
           </>

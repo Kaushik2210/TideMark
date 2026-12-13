@@ -32,3 +32,14 @@ test("glossary: the warning thresholds quoted match the code's", async ({ page }
   expect(text).toContain(`${DISAGREE.gapHa} ha`);
   expect(text).toContain(`${DISAGREE.ratio} times`);
 });
+
+test("evidence cautions each link to a glossary entry that exists", async ({ page }) => {
+  // Bellandur May 2019 is a month where the two satellites disagree.
+  await page.goto("/lakes/bellandur/?check=2019-05#evidence-h");
+  const links = page.getByTestId("evidence-cautions").getByRole("link", { name: /What does this mean/ });
+  await expect(links.first()).toBeVisible();
+  const href = await links.first().getAttribute("href");
+  expect(href).toMatch(/\/glossary\/#disagree$/);
+  await page.goto(href!);
+  await expect(page.locator("#disagree")).toBeVisible();
+});
